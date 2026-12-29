@@ -202,6 +202,19 @@ ck('audit atoms subset of genuine',
 ck('audit conditional atoms 5', len(ea['conditional_atoms']) == 5)
 ck('audit conditional in packman 0',
    ea['conditional_atoms_in_packman'] == [])
+ck('audit conditional atoms match summary examples',
+   sorted(ea['conditional_atoms']) == sorted(
+       {a for e in s['conditional_examples'] for a in e[3]}))
+ck('audit fully explained examples count',
+   len(ea['fully_explained_examples'])
+   == ea['declarants_fully_explained_by_packman'])
+ck('audit packman list count',
+   len(ea['genuine_dead_atoms_in_packman_list'])
+   == ea['genuine_dead_atoms_in_packman'])
+ck('audit sensitivity arithmetic',
+   ea['genuine_declarants']
+   - ea['declarants_fully_explained_by_packman']
+   == ea['genuine_excluding_packman_fully_explained'])
 
 REQUIRED = ('733', '15,746', '4/36', '7/240', '691', '1,173', '719')
 STALE = ('741', '1,180', '1,514', '8,345', '8,341', 'namespace 8,341',
@@ -226,7 +239,7 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 72/72','semantic root witness','r1-r17', '212/263', '262/733',
+                       'Tests 73/73','semantic root witness','r1-r18', '212/263', '262/733',
                        '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional',
                        'not claimed invariant'),
@@ -234,7 +247,7 @@ for doc, needles in {
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'semantic root witness', 'role-changing',
-                      '72 tests', 'r1--r17', '212 have every component',
+                      '73 tests', 'r1--r18', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -274,7 +287,7 @@ import io
 import unittest
 _suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
 _n_tests = _suite.countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 72)
+ck(f'live test count {_n_tests}', _n_tests == 73)
 _result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
 ck(f'unit tests run {_result.testsRun}/{_n_tests}',
    _result.testsRun == _n_tests and _result.wasSuccessful())
@@ -291,7 +304,8 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'dead modalias/\npackageand trigger', '68 tests',
                   'r1--r13', 'Tests 68', '69 tests', 'Tests 69',
                   'r1--r14', 'r1-r13', 'minimal-subset check', '71 tests',
-                  'Tests 71', 'r1--r16', 'r1-r16'):
+                  'Tests 71', 'r1--r16', 'r1-r16', '72 tests',
+                  'Tests 72', 'r1--r17', 'r1-r17'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
     for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)

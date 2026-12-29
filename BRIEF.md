@@ -64,7 +64,7 @@ name-reachable in snapshot, exactly 3 version-reachable
 Packman audit: 14/733 genuine declarants fully explained;
 sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.
 
-Conditional rot (r17) is a semantic root witness: minimal
+Conditional rot (r18) is a semantic root witness: minimal
 dead-plain revival, entry false in reality and under every
 installation subset of available alternatives (live/native
 atoms with a positive outside-condition occurrence, even if

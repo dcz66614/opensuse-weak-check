@@ -845,6 +845,49 @@ class EvalTest(unittest.TestCase):
                 + ' and '.join(conj % (a, a) for a in live) + ')',
                 U2), ['dead1'], conj)
 
+    def test_r18_ite_hijack_negated_without_revival_freq(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y'}
+        # _ite_dnf hijack guard: overlapping/incomplete DNF and
+        # condition atoms reused in a branch rest are ordinary
+        # DNF (installable targets), not ite writings; the
+        # exact partitions still count.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (not foo and bar) or '
+            '(foo and baz))', U), [])
+        for expr in ('(dead1 if foo else bar)',
+                     '((foo and dead1) or (not foo and bar))',
+                     '(((foo and bar) and baz) or '
+                     '((not foo or not bar) and dead1))',
+                     '(((foo or bar) and baz) or '
+                     '(not foo and not bar and dead1))',
+                     '((foo and baz) or (not foo and bar and qux) '
+                     'or (not foo and not bar and dead1))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        # Negated-without condition forms.
+        for expr, want in (
+                ('not (foo without dead1)', ['dead1']),
+                ('not ((foo and bar) without dead1)', ['dead1']),
+                ('not (foo without (dead1 and bar))', ['dead1']),
+                ('not (foo without (dead1 or bar))', []),
+                ('not ((foo and dead1) without bar)', []),
+                ('not (foo without (bar without dead1))', [])):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             want, expr)
+        # Revival-frequency: high-frequency dead atom plus many
+        # masked pairs decides immediately; dead-cycle minimal
+        # sets are shrunk and covered atoms stop the search.
+        live = [f'live{i}' for i in range(25)]
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 if foo) and '
+            + ' and '.join(f'(dead1 or {a})' for a in live) + ')',
+            U | set(live)), ['dead1'])
+        n = 16
+        expr = ('((' + ' and '.join(
+            f'(dead{i} or dead{(i + 1) % n})' for i in range(n))
+            + ') if foo)')
+        self.assertEqual(len(conditional_dead_plain(expr, U)), n)
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

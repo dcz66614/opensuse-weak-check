@@ -315,3 +315,16 @@ version r17 and invariance claim narrowed: only tested
 role-preserving forms, arbitrary equivalent rewrites not
 claimed invariant. Census unchanged: genuine 733, strict 691,
 conditional 4. Tests 72.
+
+r18 (Gemini CONDITIONAL): _ite_dnf hijack guard -- branch
+conditions must form an exact partition (pairwise disjoint,
+jointly exhaustive over condition atoms) and condition atoms
+must not recur inside a branch rest; overlapping/incomplete
+DNF is ordinary DNF with installable targets. Negated-without
+condition forms tested. Revival variables ordered by
+descending frequency, witness sets shrunk to minimal subsets,
+search stops once every revival candidate is covered.
+Verify stale guards updated (r17/72) and EXTERNAL_AUDIT
+cross-checked against summary (conditional atoms, example
+counts, sensitivity arithmetic). Census unchanged: genuine
+733, strict 691, conditional 4. Tests 73.

@@ -703,29 +703,62 @@ def _ite_dnf(node):
                     break
     if not cond:
         return None
-    rests = []
+    rests, branch_conds = [], []
     for i, cs in enumerate(conj):
-        rest, seen = [], {}
+        rest, seen, cubes = [], {}, [{}]
         for c in cs:
             if (i, c) in comp_or:
+                lits = [_literal(d) for d in _flatten(c, 'or')]
+                cubes = [{**cube, a: p} for cube in cubes
+                         for a, p in lits
+                         if cube.get(a, p) == p]
                 for a in comp_or[(i, c)]:
                     seen.setdefault(a, set()).add('comp')
                 continue
             lit = _literal(c)
             if lit and lit[0] in cond:
                 seen.setdefault(lit[0], set()).add(lit[1])
+                cubes = [{**cube, lit[0]: lit[1]} for cube in cubes
+                         if cube.get(lit[0], lit[1]) == lit[1]]
                 continue
             rest.append(c)
-        if not seen:
-            return None  # branch carries no condition: not a partition
+        if not seen or not cubes:
+            return None  # no condition, or contradictory branch
         if any(len(v - {'comp'}) > 1 for v in seen.values()):
             return None
+        # Hijack guard (r18): a condition atom occurring again
+        # inside a branch rest (e.g. (not foo and (bar or foo)))
+        # is a target there, not a pure observed condition.
+        if any(a in cond for c in rest for a in _atoms(c)):
+            return None
         rests.append(rest)
+        branch_conds.append(cubes)
     # Each condition atom must actually partition: both
     # polarities as literals, or via a complementary disjunction.
     for a in cond:
         ps = pol.get(a, set())
         if len(ps) < 2 and not any(a in v for v in comp_or.values()):
+            return None
+    # Exact partition (r18 hijack guard): branch conditions must
+    # be pairwise disjoint and jointly exhaustive over the
+    # condition atoms. Overlapping/incomplete DNF such as
+    # ((foo and dead) or (not foo and bar) or (foo and baz)),
+    # ((foo and bar and dead) or (not foo and baz) or
+    # (not bar and qux)) or ((foo and dead) or (not foo and
+    # bar) or (not bar and baz)) is ordinary DNF whose
+    # both-polarity atoms are installable targets, not an ite
+    # writing; normalising it hijacked them into observed
+    # conditions and unmasked dead alternatives.
+    cond_list = sorted(cond)
+    if len(cond_list) > 16:
+        return None
+    for mask in range(1 << len(cond_list)):
+        assign = {a: bool(mask >> k & 1)
+                  for k, a in enumerate(cond_list)}
+        hits = sum(any(all(assign[a] == p for a, p in cube.items())
+                       for cube in cubes)
+                   for cubes in branch_conds)
+        if hits != 1:
             return None
     return cond, rests
 
@@ -936,6 +969,11 @@ def conditional_dead_plain(expr, universe):
     freq = {}
     for a in _atoms(search_ast):
         freq[a] = freq.get(a, 0) + 1
+    # Revival variables by descending frequency (r18): a
+    # high-frequency dead atom decided late made the subset
+    # search enumerate combinations of low-frequency atoms
+    # first (revival-frequency explosion).
+    revival_atoms.sort(key=lambda a: -freq.get(a, 0))
     # Atoms simplified away (tautology/factored conjuncts, r17)
     # cannot affect the witness: never branch on them, even
     # though _roles marked them condition atoms.
@@ -1028,11 +1066,28 @@ def conditional_dead_plain(expr, universe):
         return sat(0)
 
     def record(true_revived):
-        minimal[:] = [m for m in minimal
-                      if not true_revived < m]
-        minimal.append(true_revived)
+        # Shrink to a minimal subset (r18): greedily drop atoms
+        # whose revival is not needed under this scenario, so
+        # covered-atom early exit is sound even when the search
+        # reaches a non-minimal witness first.
+        shrunk = set(true_revived)
+        for a in sorted(true_revived, key=lambda x: freq.get(x, 0)):
+            trial = shrunk - {a}
+            if not trial:
+                continue
+            _, revival, _ = envs3()
+            for b in revival_atoms:
+                revival[b] = b in trial
+            if _eval3(search_ast, revival) is True:
+                shrunk = trial
+        if any(m <= shrunk for m in minimal):
+            return
+        minimal[:] = [m for m in minimal if not shrunk < m]
+        minimal.append(shrunk)
 
     def search(i):
+        if minimal and set().union(*minimal) >= set(revival_atoms):
+            return  # every candidate already in a minimal set
         true_revived = {a for a in revival_atoms
                         if assign.get(('r', a)) is True}
         if any(m <= true_revived for m in minimal):
