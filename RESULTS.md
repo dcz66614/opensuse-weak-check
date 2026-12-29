@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1/r2/r3 review corrections
+NO-GO 2/36, which explicitly required this). r1/r2/r3/r4 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -49,7 +49,7 @@ in the headline; a dead atom masked by a live OR alternative in the
 same branch (`(dead or foo) if bar`) is not conditional rot.
 
 ## Result
-- **Pilot genuine-F 4/36 (11.1%, Wilson 4.4-25.3%) — gate >=3/36 GO.**
+- **Pilot genuine-F 4/36 (11.1%, Wilson 95% 4.4-25.3%) — gate >=3/36 GO.**
   Pilot F 7/36, strict 4/36, conditional 0/36, 5 distinct dead atoms.
   Genuine cases: python313-dask-image Suggests python313-cupy;
   python314-uproot Suggests python314-cupy + python314-hist;
@@ -58,14 +58,16 @@ same branch (`(dead or foo) if bar`) is not conditional rot.
   — versioned-name rot).
   kinit audit: no package or Provide named kinit exists in the frame.
   weakremover(kinit) on the *-release packages is the product
-  droplist (67,043 dropped names; libzypp Product::droplist), so
-  kinit is intentionally dropped, not silently rotted. Counted under
-  the frozen estimand; excluding that single case pilot genuine is
-  3/36, still meeting the >=3/36 gate exactly. Census-wide, 248
+  droplist (67,043 dropped names; libzypp Product::droplist). The
+  removal is official and the weak reference was never cleaned:
+  that is confirmed stale rot, not an intentional-target excuse
+  and not a sensitivity to subtract (r4 framing correction; the
+  earlier 634/15,746 subtraction is withdrawn). Census-wide, 248
   distinct genuine atoms (285 occurrences, 144 declarants) are on
-  the droplist and 99 declarants have only droplist atoms:
-  genuine excluding only-droplist declarants is 634/15,746 (4.0%).
-- **Main240 genuine-F 7/240 (2.9%, Wilson 1.4-5.9%)**, F 11/240,
+  the droplist and 99 declarants have only droplist atoms: at
+  least 99/15,746 (0.63%) census declarants are confirmed rot on
+  this evidence alone, inside the 733 upper bound.
+- **Main240 genuine-F 7/240 (2.9%, Wilson 95% 1.4-5.9%)**, F 11/240,
   strict 7/240, conditional 0/240, 6 distinct dead atoms
   (texlive-collection-genericrecommended appears for 2 declarants).
   Cases: gap-hap->gap-homology,
@@ -77,13 +79,14 @@ same branch (`(dead or foo) if bar`) is not conditional rot.
 - Census (exploratory): F 1,173/15,746 (7.4%), genuine 733/15,746
   (4.7%), strict 692/15,746 (4.4%), conditional 4/15,746,
   genuine-or-conditional 737/15,746.
-- Wilson caveat (cluster): intervals treat declarants as independent.
+- Wilson 95% caveat (cluster): intervals treat declarants as independent.
   They are not: declarants cluster on shared dead atoms and source
   families (main: one atom x2; census: 126/1,202 genuine atoms are
   shared by >=2 declarants, 238/733 genuine declarants have only
   shared atoms, top atom texlive-collection-genericrecommended x87,
-  python313/314-sphinx x22 occurrences each). Effective sample size is smaller
-  than n, so Wilson intervals understate generalisation uncertainty.
+  python313/314-sphinx x22 occurrences each). Effective sample
+  size is smaller than n, so Wilson 95% intervals understate
+  generalisation uncertainty.
   The census proportion itself is exact for this snapshot.
 
 ## Per-field rates (census)
@@ -103,7 +106,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 51/51 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 55/55 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -119,9 +122,17 @@ product(openSUSE), user(nobody)-32bit): ordinary capability
 namespaces, not triggers. Raw F must never be quoted without the
 modalias/packageand exclusion.
 Named genuine categories (distinct atoms/occurrences/declarants
-any/only): cupy 2/8/8/6 (python313/314-cupy, GPU-optional Suggests,
-no cupy anywhere in universe); sphinx 24/78/46/24
-(python313/314-sphinx x22 occurrences each — python3-Sphinx exists,
+any/only; segment filters, r4): cupy 2/8/8/6 (python313/314-cupy,
+all GPU-optional Suggests, no cupy anywhere in universe or
+Packman — unresolved category: possibly intentional external-CUDA
+targeting rather than rot; excluding cupy-only declarants census
+genuine is 727/15,746, and pilot genuine excluding the cupy-only
+python313-dask-image is 3/36, still at gate, since
+python314-uproot also has dead python314-hist); sphinx 24/78/46/24
+(segment+case-insensitive filter: pocketsphinx-python excluded as
+unrelated speech software, capitalised Sphinx-doc-man included —
+totals coincidentally unchanged from the substring filter;
+python313/314-sphinx x22 occurrences each — python3-Sphinx exists,
 the per-flavor names do not); -32bit 246/259/26/24, atom-inflated
 by patterns-*-32bit meta-bundles. Patterns declarants overall:
 70/149 eligible patterns are genuine with 507 dead plain atoms;
@@ -168,14 +179,14 @@ Headline universe remains the frozen default oss+non-oss set.
 Detail: EXTERNAL_AUDIT.json, scripts/external_audit.py.
 
 ## Verdict
-GO. Pilot passed the frozen gate (and still passes at 3/36 excluding
-the contested kinit case) and main240 confirms a real, if modest,
+GO. Pilot passed the frozen gate (kinit is confirmed droplist
+rot, not a contested exclusion) and main240 confirms a real, if modest,
 genuine rate (2.9% main, 4.7% census, 4.6% after Packman
 sensitivity), concentrated in Recommends (13.0% of declarants).
 Caveats: dead-name rate is an upper bound on unintentional rot;
 F headline must never be quoted without the modalias/packageand
 exclusion; genuine is plain-name only (lower bound, conditional rot
-additional); Wilson intervals ignore clustering; Tumbleweed rolling
+additional); Wilson 95% intervals ignore clustering; Tumbleweed rolling
 snapshot, not Leap; static resolvability, not measured install
 impact.
 

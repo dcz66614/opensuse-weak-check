@@ -224,6 +224,47 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(atom_kind('foo(bar>=1)'), 'namespace')
 
 
+    def test_single_live_atom_paren_and_version(self):
+        # r4: (foo) / foo>=1.0 with live foo was returned dead.
+        for expr in ('(foo)', 'foo>=1.0', 'foo >= 1.0', '((foo))'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertTrue(sat, expr)
+            self.assertEqual(dead, [], expr)
+            self.assertEqual(live, ['foo'], expr)
+        self.assertFalse(self.sat('(deadpkg)'))
+        self.assertFalse(self.sat('deadpkg>=1.0'))
+
+    def test_comparator_empty_and_nonversion_rhs(self):
+        # r4: depth-0 comparator stripped even with empty (foo>=)
+        # or non-numeric (foo=de) RHS; never a dead plain foo>= atom.
+        self.assertEqual(parts_of('foo>='), ['foo'])
+        self.assertEqual(parts_of('foo=de'), ['foo'])
+        self.assertTrue(self.sat('foo>='))
+        sat, dead, live = eval_expr('deadpkg>=', U)
+        self.assertEqual(dead, ['deadpkg'])
+
+    def test_bare_spaced_comparator_fails_closed(self):
+        # r4: comparator must not eat the following operator/atom.
+        self.assertFalse(self.sat('(foo >= and bar)'))
+        self.assertFalse(self.sat('foo >='))
+        self.assertEqual(parts_of('(foo = x11 if bar)'),
+                         ['(', 'foo', 'if', 'bar', ')'])
+        self.assertEqual(parts_of('(foo >= and bar)'),
+                         ['(', 'foo', '>=', 'and', 'bar', ')'])
+
+    def test_conditional_sat_guard_no_double_count(self):
+        # r4: already-unsatisfiable entry is headline F, not also
+        # conditional rot.
+        self.assertFalse(self.sat('(deadpkg unless alsodead)'))
+        self.assertEqual(
+            conditional_dead_plain('(deadpkg unless alsodead)', U), [])
+        self.assertEqual(
+            conditional_dead_plain(
+                '((deadpkg if foo) and dead2)', U), [])
+        self.assertEqual(
+            conditional_dead_plain('(deadpkg if foo)', U), ['deadpkg'])
+
+
 class KindTest(unittest.TestCase):
     def test_plain(self):
         self.assertEqual(atom_kind('deadpkg'), 'plain-name')

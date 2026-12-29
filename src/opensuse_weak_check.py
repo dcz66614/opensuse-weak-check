@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -103,18 +104,26 @@ def analyze(raw_dir):
         rows = []
         for p in sample:
             de, g, s, cond = classify(p)
-            rows.append(dict(name=p['name'], arch=p['arch'], repo=p['repo'],
-                             F=bool(de), genuine=bool(g), strict=bool(s),
-                             conditional=bool(cond),
-                             dead=de[:10], dead_count=len(de),
-                             conditional_dead=cond[:10]))
+            row = dict(name=p['name'], arch=p['arch'], repo=p['repo'],
+                       F=bool(de), genuine=bool(g), strict=bool(s),
+                       conditional=bool(cond),
+                       dead=de[:10], dead_count=len(de),
+                       conditional_dead=cond[:10])
+            if len(de) > 10:
+                row['dead_truncated'] = True
+            if len(cond) > 10:
+                row['conditional_count'] = len(cond)
+            rows.append(row)
         out = {lab: sum(r[lab] for r in rows)
                for lab in ('F', 'genuine', 'strict', 'conditional')}
         out['n'] = len(rows)
-        out['genuine_wilson'] = wilson(out['genuine'], len(rows))
+        out['genuine_wilson_95'] = wilson(out['genuine'], len(rows))
+        # Distinct atoms from the full classification, not the
+        # dead[:10]-truncated rows shipped in summary.json (r4:
+        # pilot kernel-firmware-iwlwifi has 463 dead entries).
         out['genuine_atoms_distinct'] = len({
-            a for r in rows for e in r['dead'] for a in e['dead_atoms']
-            if is_plain(a)})
+            a for p in sample for e in classify(p)[1]
+            for a in e['dead_atoms'] if is_plain(a)})
         out['rows'] = rows
         return out
 
@@ -219,9 +228,10 @@ def analyze(raw_dir):
 
     # r3 audits: category sensitivities behind the headline.
     # weakremover(X) provides on the *-release packages are the
-    # product droplist (packages dropped from the product); a dead
-    # name on it is intentional removal, not silent rot. kinit is on
-    # it. patterns-* declarants are meta-pattern bundles whose dead
+    # product droplist (packages dropped from the product); a weak
+    # dep still pointing at a droplisted name is confirmed stale
+    # rot (the removal is official, the reference was not cleaned),
+    # not an excuse to subtract. kinit is on it. patterns-* declarants are meta-pattern bundles whose dead
     # atoms (esp. -32bit pattern variants) inflate atom counts far
     # beyond their declarant count. cupy/sphinx/-32bit are the
     # largest named genuine categories.
@@ -265,14 +275,20 @@ def analyze(raw_dir):
             non_patterns_eligible=sum(
                 1 for p in elig
                 if not p['name'].startswith('patterns-'))),
-        cupy=category(lambda a: 'cupy' in a),
-        sphinx=category(lambda a: 'sphinx' in a),
+        # Segment filters (r4): substring 'sphinx' counted
+        # pocketsphinx (speech, unrelated) and missed capitalised
+        # Sphinx-doc-man; segment+case-insensitive swaps those and
+        # totals coincidentally stay 24/78/46/24.
+        cupy=category(lambda a: bool(
+            re.search(r'(^|[-_])cupy($|[-_])', a))),
+        sphinx=category(lambda a: bool(
+            re.search(r'(?i)(^|[-_])sphinx', a))),
         bit32=category(lambda a: a.endswith('-32bit')),
     )
+    # Confirmed-rot subset, not a sensitivity subtraction (r4).
     audits['weakremover_droplist'][
-        'genuine_excluding_only_droplist'] = (
-            census['genuine']
-            - audits['weakremover_droplist']['declarants_only'])
+        'confirmed_rot_only_droplist_declarants'] = (
+            audits['weakremover_droplist']['declarants_only'])
 
     def hard_dead(p):
         return [t for t in p['requires'] if not t.startswith('rpmlib(')

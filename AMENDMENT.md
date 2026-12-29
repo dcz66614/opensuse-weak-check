@@ -79,3 +79,27 @@ r3 review corrections (2026-12-29, estimand/headline unchanged):
    (user(nobody)-32bit single namespace atom, no plain -32bit leak).
    Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
    Tests 51.
+
+r4 review corrections (2026-12-29, estimand/headline unchanged):
+1. Droplist framing reversed: a weak dep on a weakremover droplist
+   name is confirmed stale rot (official removal, reference never
+   cleaned), not a sensitivity subtraction. The 634/15,746 figure
+   is withdrawn; 99 only-droplist declarants are a confirmed-rot
+   subset of the 733 upper bound, kinit included in pilot 4/36.
+2. cupy category: GPU-optional Suggests, unresolved external-CUDA
+   category; excluding cupy-only declarants census 727/15,746,
+   pilot 3/36 (uproot retains dead hist).
+3. Wilson intervals labelled 95% everywhere (genuine_wilson_95).
+4. Sphinx/cupy segment filters: pocketsphinx excluded,
+   Sphinx-doc-man included; sphinx totals coincidentally unchanged
+   24/78/46/24, cupy unchanged 2/8/8/6.
+5. eval single live atom: (foo)/foo>=1.0 with live foo was dead.
+6. Comparator empty/non-numeric RHS (foo>=, foo=de) stripped at
+   depth 0; bare spaced comparator fails closed, never eats the
+   next operator.
+7. Conditional sat guard: already-unsatisfiable entries are
+   headline F, not also conditional rot.
+8. Dead-list truncation: genuine_atoms_distinct computed from full
+   classification, not dead[:10] summary rows (pilot max 463).
+   Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
+   Tests 55.

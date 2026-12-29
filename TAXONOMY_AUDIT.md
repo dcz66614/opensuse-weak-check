@@ -22,17 +22,22 @@ Suggests 543/8,563; Enhances 253/733; Supplements 8,136/14,387
 Rot framing: a dead plain name is not automatically unintentional
 rot. Categories seen: renamed/removed (python313-cupy,
 texlive-collection-genericrecommended x87 declarants),
-versioned-name (FlightGear-docs-2024.1.7), intentionally dropped
-(kinit is on the release weakremover droplist of 67,043 names;
-pilot still 3/36 without it; census 248 genuine atoms/144
-declarants on droplist, 99 only-droplist, sensitivity 634/15,746),
+versioned-name (FlightGear-docs-2024.1.7), confirmed droplist rot
+(kinit is on the release weakremover droplist of 67,043 names —
+officially removed, weak reference never cleaned; census 248
+genuine atoms/144 declarants on droplist, 99 only-droplist
+confirmed-rot declarants inside the 733 upper bound, not a
+subtraction),
 external-repo (Packman
 fully explains 14/733), other-product (openSUSE-repos-Aeon/Kalpa),
 conditional/version-gated (below), hardware-triggered masked
 (suse-prime modalias + nvidia_driver version marker; 1 of 733
 genuine declarants has no single pivotal dead plain atom).
 Named categories (distinct/occurrences/declarants any/only):
-cupy 2/8/8/6; sphinx 24/78/46/24 (python313/314-sphinx x22 each,
+cupy 2/8/8/6 (GPU-optional Suggests, unresolved external-CUDA
+category; excluding cupy-only census 727/15,746); sphinx
+24/78/46/24 (segment filter: pocketsphinx excluded, Sphinx-doc-man
+included, totals unchanged; python313/314-sphinx x22 each,
 python3-Sphinx exists); -32bit 246/259/26/24 (patterns-*-32bit
 bundles inflate atoms). Patterns: 70/149 eligible genuine, 507
 atoms; non-pattern genuine 663/15,597.

@@ -69,10 +69,10 @@ def _strip_unspaced_version(tok):
         elif depth == 0:
             for comp in ('>=', '<=', '!=', '=', '>', '<'):
                 if tok.startswith(comp, i):
-                    rhs = tok[i + len(comp):]
-                    if rhs and rhs[0].isdigit():
-                        return tok[:i]
-                    return tok
+                    # Depth-0 comparator is never part of a package
+                    # name: strip it with any RHS, including empty
+                    # (foo>=) or non-numeric (foo=de) version text.
+                    return tok[:i]
     return tok
 
 
@@ -85,7 +85,18 @@ def parts_of(expr):
     i = 0
     while i < len(toks):
         if toks[i] in COMPARATORS:
-            i += 2
+            # Strip comparator+version only if a version token
+            # (numeric or named, e.g. pattern() = x11) follows;
+            # follows; a bare/trailing comparator (foo >=, foo >= and
+            # bar) stays, so the parser fails closed instead of the
+            # comparator silently eating the next operator/atom.
+            if (i + 1 < len(toks) and toks[i + 1] not in OPS
+                    and toks[i + 1] not in ('(', ')')
+                    and toks[i + 1] not in COMPARATORS):
+                i += 2
+                continue
+            out.append(toks[i])
+            i += 1
             continue
         out.append(_strip_unspaced_version(toks[i]))
         i += 1
@@ -262,6 +273,11 @@ def eval_expr(expr, universe, extra_live=frozenset()):
     parts = parts_of(expr)
     atoms = [p for p in parts if p not in OPS and p not in ('(', ')')]
     if len(atoms) <= 1 and not any(p in OPS for p in parts):
+        # Single atom, possibly parenthesised or version-stripped:
+        # live iff in universe (r4: (foo) / foo>=1.0 with live foo
+        # was wrongly returned dead).
+        if atoms and (atoms[0] in universe or atoms[0] in extra_live):
+            return True, [], atoms
         return False, atoms, []
     live = [a for a in atoms if a in universe or a in extra_live]
     dead = [a for a in atoms if a not in universe and a not in extra_live]
@@ -279,6 +295,11 @@ def conditional_dead_plain(expr, universe):
     trigger is reachable: satisfiable entry, silently dead target when
     the condition holds. Reported separately from the headline."""
     if expr in universe:
+        return []
+    # Conditional rot is separate from the headline: an entry that
+    # is already unsatisfiable is F, not conditional (r4 sat guard;
+    # e.g. (dead unless alsodead) must not double-count).
+    if not eval_expr(expr, universe)[0]:
         return []
     parts = parts_of(expr)
     if not any(p in ('if', 'unless') for p in parts):

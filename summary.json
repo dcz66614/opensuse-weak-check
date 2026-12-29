@@ -431,7 +431,8 @@
     }
    ],
    "dead_count": 463,
-   "conditional_dead": []
+   "conditional_dead": [],
+   "dead_truncated": true
   },
   {
    "name": "python313-gobject",
@@ -1054,7 +1055,8 @@
     }
    ],
    "dead_count": 18,
-   "conditional_dead": []
+   "conditional_dead": [],
+   "dead_truncated": true
   },
   {
    "name": "gap-hap",
@@ -3640,7 +3642,7 @@
   "strict": 4,
   "conditional": 0,
   "n": 36,
-  "genuine_wilson": [
+  "genuine_wilson_95": [
    0.0441,
    0.2532
   ],
@@ -3652,7 +3654,7 @@
   "strict": 7,
   "conditional": 0,
   "n": 240,
-  "genuine_wilson": [
+  "genuine_wilson_95": [
    0.0142,
    0.059
   ],
@@ -4190,7 +4192,7 @@
    "occurrences": 285,
    "declarants_any": 144,
    "declarants_only": 99,
-   "genuine_excluding_only_droplist": 634
+   "confirmed_rot_only_droplist_declarants": 99
   },
   "patterns": {
    "eligible": 149,

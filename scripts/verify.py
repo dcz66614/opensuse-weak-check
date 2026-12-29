@@ -39,11 +39,11 @@ ck('gate GO', r['gate_go'] is True)
 ck('pilot F 7/36', (r['pilot']['F'], r['pilot']['n']) == (7, 36))
 ck('pilot genuine 4/36', r['pilot']['genuine'] == 4)
 ck('pilot strict 4/36', r['pilot']['strict'] == 4)
-ck('pilot wilson', r['pilot']['genuine_wilson'] == [0.0441, 0.2532])
+ck('pilot wilson', r['pilot']['genuine_wilson_95'] == [0.0441, 0.2532])
 ck('main F 11/240', (r['main']['F'], r['main']['n']) == (11, 240))
 ck('main genuine 7/240', r['main']['genuine'] == 7)
 ck('main strict 7/240', r['main']['strict'] == 7)
-ck('main wilson', r['main']['genuine_wilson'] == [0.0142, 0.059])
+ck('main wilson', r['main']['genuine_wilson_95'] == [0.0142, 0.059])
 ck('census F 1173', r['census']['F'] == 1173)
 ck('census genuine 733', r['census']['genuine'] == 733)
 ck('census strict 692', r['census']['strict'] == 692)
@@ -145,7 +145,7 @@ ck('summary audits', s['audits'] == r['audits'])
 ck('audit weakremover droplist', r['audits']['weakremover_droplist'] == dict(
     droplist_names=67043, kinit_on_droplist=True, distinct_atoms=248,
     occurrences=285, declarants_any=144, declarants_only=99,
-    genuine_excluding_only_droplist=634))
+    confirmed_rot_only_droplist_declarants=99))
 ck('audit patterns', r['audits']['patterns'] == dict(
     eligible=149, genuine_declarants=70, genuine_atoms=507,
     non_patterns_genuine=663, non_patterns_eligible=15597))

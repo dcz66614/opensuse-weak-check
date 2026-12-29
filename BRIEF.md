@@ -13,11 +13,13 @@ Frozen frame: Tumbleweed 20261227 oss+non-oss primary metadata
 15,746 declarants. Estimand per PROTOCOL.md (rich-dep aware,
 versions ignored; genuine = dead plain name only).
 
-Pilot genuine-F 4/36 (Wilson 4.4-25.3%; 3/36 excluding kinit,
-which is on the release weakremover droplist — intentionally
-dropped — still at gate), gate >=3/36 GO. Census genuine excluding
-only-droplist declarants: 634/15,746.
-Main240 genuine-F 7/240 (2.9%, Wilson 1.4-5.9%). Wilson intervals
+Pilot genuine-F 4/36 (Wilson 95% 4.4-25.3%), gate >=3/36 GO.
+kinit is on the release weakremover droplist: the removal is
+official, the weak reference was never cleaned — confirmed rot,
+not a sensitivity subtraction. Census confirmed-rot subset:
+99 only-droplist declarants (144 any-droplist).
+Main240 genuine-F 7/240 (2.9%, Wilson 95% 1.4-5.9%). Wilson 95%
+intervals
 ignore declarant clustering on shared dead atoms (census top atom
 x87 declarants), so they understate generalisation uncertainty.
 Census genuine 733/15,746 (4.7%), strict 692/15,746, F 1,173/15,746.
@@ -29,7 +31,10 @@ Supplements triggers are solver-native and excluded from genuine by
 design; never quote raw F without that exclusion. Namespace atoms
 (139/102) are ordinary capability namespaces, one kind colon or not.
 Patterns declarants: 70/149 genuine, 507 atoms; non-pattern genuine
-663/15,597. Categories: cupy 8 declarants, sphinx 46, -32bit 246
+663/15,597. Categories: cupy 8 declarants (6 only; GPU-optional Suggests,
+unresolved external-CUDA category, census sensitivity excluding
+cupy-only 727/15,746), sphinx 46 (segment filter: pocketsphinx
+excluded, Sphinx-doc-man included), -32bit 246
 atoms but only 26 declarants.
 Hard plain-name dead census 2/15,746, both the intentional
 `this-is-only-for-build-envs` sentinel (apparent hard rot 0).

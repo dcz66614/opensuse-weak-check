@@ -11,11 +11,11 @@ fail installation when their target name no longer exists, so renamed
 or removed targets silently stop firing. On frozen openSUSE Tumbleweed
 20261227 oss+non-oss primary metadata (universe 599,458 names and
 Provides; 15,746 eligible declarants), a preregistered pilot found
-genuine dead plain names in 4/36 declarants (11.1\%, Wilson
-4.4--25.3\%), a disjoint main sample in 7/240 (2.9\%, Wilson
+genuine dead plain names in 4/36 declarants (11.1\%, Wilson 95\%
+4.4--25.3\%), a disjoint main sample in 7/240 (2.9\%, Wilson 95\%
 1.4--5.9\%), and the full census in 733/15,746 (4.7\%; strict
 692/15,746; raw F 1,173/15,746; census is the full frame, exact
-for this snapshot, no interval). Wilson intervals ignore clustering
+for this snapshot, no interval). Wilson 95\% intervals ignore clustering
 on shared dead atoms and understate generalisation uncertainty. Genuine dead names
 concentrate in the forward fields: Recommends 408/3,144 declarants
 (13.0\%) and Suggests 291/6,204 (4.7\%), against Enhances 3/468 and
@@ -109,7 +109,7 @@ cluster caveat: declarants share dead atoms and source families
 (census: 126/1,202 genuine atoms shared by $\ge$2 declarants,
 238/733 genuine declarants have only shared atoms, top atom
 \texttt{texlive-collection-genericrecommended} in 87 declarants), so
-effective sample size is below $n$ and Wilson intervals understate
+effective sample size is below $n$ and Wilson 95\% intervals understate
 generalisation uncertainty. The census proportion is exact for this
 snapshot.
 
@@ -119,8 +119,8 @@ snapshot.
 \hline
 Sample & $n$ & F & Genuine & Strict \\
 \hline
-Pilot & 36 & 7 & 4 (11.1\%, Wilson 4.4--25.3\%) & 4 \\
-Main & 240 & 11 & 7 (2.9\%, Wilson 1.4--5.9\%) & 7 \\
+Pilot & 36 & 7 & 4 (11.1\%, Wilson 95\% 4.4--25.3\%) & 4 \\
+Main & 240 & 11 & 7 (2.9\%, Wilson 95\% 1.4--5.9\%) & 7 \\
 Census & 15,746 & 1,173 (7.4\%) & 733 (4.7\%) & 692 (4.4\%) \\
 \hline
 \end{tabular}
@@ -133,15 +133,19 @@ FlightGear-docs-2024.1.7 where only unversioned FlightGear-docs
 exists (versioned-name rot). The kinit case has no package or
 Provide in the frame, and \texttt{weakremover(kinit)} on the
 release packages is the product droplist (67,043 dropped names):
-kinit is intentionally dropped, not silently rotted. Excluding it,
-pilot genuine is 3/36, still meeting the gate. Census-wide 248
+the removal is official, the weak reference was never cleaned, so
+this is confirmed stale rot, not an exclusion. Census-wide 248
 genuine atoms (144 declarants) are on the droplist, 99 declarants
-only so; genuine excluding only-droplist declarants is
-634/15,746 (4.0\%). Patterns meta-bundles are 70/149 eligible
+only so: at least 99/15,746 (0.63\%) declarants are confirmed rot
+on droplist evidence alone, inside the 733 upper bound. Patterns meta-bundles are 70/149 eligible
 patterns genuine with 507 dead atoms; non-pattern genuine is
-663/15,597 (4.3\%). Named categories: cupy 8 declarants (6 only),
-sphinx 46 (24 only; \texttt{python3-Sphinx} exists, per-flavor
-names do not), -32bit 246 atoms but 26 declarants (24 only).
+663/15,597 (4.3\%). Named categories (segment filters): cupy 8 declarants (6 only;
+GPU-optional Suggests, unresolved external-CUDA category,
+excluding cupy-only census genuine is 727/15,746), sphinx 46
+(24 only; segment filter excludes pocketsphinx and includes
+\texttt{Sphinx-doc-man}, totals unchanged;
+\texttt{python3-Sphinx} exists, per-flavor names do not), -32bit
+246 atoms but 26 declarants (24 only).
 Main-sample cases include
 texlive-collection-genericrecommended (two declarants),
 python313-dataclasses, xfce4-session-doc, python314-rasterio, and
@@ -198,7 +202,7 @@ deadness against the default repository set a fresh install sees.
 
 \section{Limitations}
 A dead plain name is not automatically unintentional rot: categories
-include renamed/removed, versioned-name, intentionally dropped names (kinit, droplist),
+include renamed/removed, versioned-name, external-CUDA targets (cupy); droplist names (kinit) are confirmed rot,
 external-repo, other-product, and conditional/version-gated targets,
 so the genuine rate bounds unintentional rot from above. Static
 name resolvability, not measured install impact: a dead
@@ -223,9 +227,10 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (51 tests, including a synthetic
+\texttt{tests/test\_cli.py} (55 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1/r2/r3 regressions (exact wide-expression SAT, comparator
-truncation, capability suffixes). \texttt{scripts/external\_audit.py}
+r1--r4 regressions (exact wide-expression SAT, comparator
+truncation/empty-RHS, capability suffixes, single live atom,
+conditional sat guard, dead-list truncation). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}
