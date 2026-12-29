@@ -5424,6 +5424,5925 @@
   "FZSongTi": 1,
   "iscan-firmware": 1
  },
+ "genuine_declarants": [
+  {
+   "name": "Aeon-release",
+   "arch": "x86_64",
+   "atoms": [
+    "openSUSE-repos-Aeon"
+   ]
+  },
+  {
+   "name": "Cadence",
+   "arch": "x86_64",
+   "atoms": [
+    "zita-a2jbridge"
+   ]
+  },
+  {
+   "name": "FlightGear-data",
+   "arch": "noarch",
+   "atoms": [
+    "FlightGear-docs-2024.1.7"
+   ]
+  },
+  {
+   "name": "Kalpa-release",
+   "arch": "x86_64",
+   "atoms": [
+    "openSUSE-repos-Kalpa"
+   ]
+  },
+  {
+   "name": "MozillaFirefox",
+   "arch": "x86_64",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "MozillaThunderbird",
+   "arch": "x86_64",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "OpenColorIO-devel",
+   "arch": "x86_64",
+   "atoms": [
+    "OpenColorIO-doc"
+   ]
+  },
+  {
+   "name": "OpenColorIO-tools",
+   "arch": "x86_64",
+   "atoms": [
+    "OpenColorIO-doc"
+   ]
+  },
+  {
+   "name": "OpenImageIO-devel",
+   "arch": "x86_64",
+   "atoms": [
+    "OpenImageIO-devel-doc"
+   ]
+  },
+  {
+   "name": "PackageKit-backend-dnf5",
+   "arch": "x86_64",
+   "atoms": [
+    "PackageKit-command-not-found",
+    "libdnf5"
+   ]
+  },
+  {
+   "name": "a2ps",
+   "arch": "x86_64",
+   "atoms": [
+    "acroread"
+   ]
+  },
+  {
+   "name": "amarok",
+   "arch": "x86_64",
+   "atoms": [
+    "moodbar"
+   ]
+  },
+  {
+   "name": "ansible-navigator",
+   "arch": "noarch",
+   "atoms": [
+    "python3-darglint",
+    "python3-mkdocs-ansible"
+   ]
+  },
+  {
+   "name": "atool",
+   "arch": "noarch",
+   "atoms": [
+    "nomarch",
+    "rar",
+    "unace",
+    "unalz",
+    "unarj"
+   ]
+  },
+  {
+   "name": "audex",
+   "arch": "x86_64",
+   "atoms": [
+    "faac",
+    "python-eyeD3"
+   ]
+  },
+  {
+   "name": "avr-libc",
+   "arch": "noarch",
+   "atoms": [
+    "avr-example"
+   ]
+  },
+  {
+   "name": "aytests-tests",
+   "arch": "noarch",
+   "atoms": [
+    "rubygem-aytests"
+   ]
+  },
+  {
+   "name": "backupninja",
+   "arch": "x86_64",
+   "atoms": [
+    "sfdisk"
+   ]
+  },
+  {
+   "name": "bat-extras",
+   "arch": "noarch",
+   "atoms": [
+    "delta"
+   ]
+  },
+  {
+   "name": "bcachefs-kmp-default",
+   "arch": "x86_64",
+   "atoms": [
+    "bcachefs-tools-ueficert",
+    "zfs"
+   ]
+  },
+  {
+   "name": "bcc-examples",
+   "arch": "noarch",
+   "atoms": [
+    "netperf"
+   ]
+  },
+  {
+   "name": "beets",
+   "arch": "noarch",
+   "atoms": [
+    "mp3val"
+   ]
+  },
+  {
+   "name": "bibletime",
+   "arch": "x86_64",
+   "atoms": [
+    "sword-bible",
+    "sword-commentary"
+   ]
+  },
+  {
+   "name": "bluerig",
+   "arch": "x86_64",
+   "atoms": [
+    "libX11"
+   ]
+  },
+  {
+   "name": "bugzilla",
+   "arch": "noarch",
+   "atoms": [
+    "perl-DBD-Oracle"
+   ]
+  },
+  {
+   "name": "bumblebee",
+   "arch": "x86_64",
+   "atoms": [
+    "VirtualGL-32bit",
+    "primus-32bit"
+   ]
+  },
+  {
+   "name": "bumblebee-status-module-brightness",
+   "arch": "noarch",
+   "atoms": [
+    "light"
+   ]
+  },
+  {
+   "name": "byobu",
+   "arch": "noarch",
+   "atoms": [
+    "sensible-utils"
+   ]
+  },
+  {
+   "name": "calamares",
+   "arch": "x86_64",
+   "atoms": [
+    "reiserfs"
+   ]
+  },
+  {
+   "name": "cdemu-daemon",
+   "arch": "x86_64",
+   "atoms": [
+    "cdemu-daemon-lang"
+   ]
+  },
+  {
+   "name": "ceph-mgr",
+   "arch": "x86_64",
+   "atoms": [
+    "python3-influxdb"
+   ]
+  },
+  {
+   "name": "chrony-pool-suse",
+   "arch": "noarch",
+   "atoms": [
+    "branding-SLE"
+   ]
+  },
+  {
+   "name": "cinnamon",
+   "arch": "x86_64",
+   "atoms": [
+    "blueberry",
+    "gnome-themes-standard"
+   ]
+  },
+  {
+   "name": "clamtk",
+   "arch": "noarch",
+   "atoms": [
+    "clamav-db"
+   ]
+  },
+  {
+   "name": "cockpit-machines",
+   "arch": "noarch",
+   "atoms": [
+    "python3-gobject-base"
+   ]
+  },
+  {
+   "name": "cockpit-networkmanager",
+   "arch": "noarch",
+   "atoms": [
+    "NetworkManager-team"
+   ]
+  },
+  {
+   "name": "cockpit-packagekit",
+   "arch": "noarch",
+   "atoms": [
+    "python3-tracer"
+   ]
+  },
+  {
+   "name": "cockpit-ws",
+   "arch": "x86_64",
+   "atoms": [
+    "sscg",
+    "system-logos"
+   ]
+  },
+  {
+   "name": "compiz",
+   "arch": "x86_64",
+   "atoms": [
+    "compicc"
+   ]
+  },
+  {
+   "name": "compiz-branding-SLED",
+   "arch": "x86_64",
+   "atoms": [
+    "branding-SLED"
+   ]
+  },
+  {
+   "name": "coolercontrold",
+   "arch": "x86_64",
+   "atoms": [
+    "python3-liquidctl"
+   ]
+  },
+  {
+   "name": "cppunit-devel",
+   "arch": "x86_64",
+   "atoms": [
+    "devel-doc"
+   ]
+  },
+  {
+   "name": "cri-o",
+   "arch": "x86_64",
+   "atoms": [
+    "katacontainers"
+   ]
+  },
+  {
+   "name": "dapl-debug-utils",
+   "arch": "x86_64",
+   "atoms": [
+    "dapl-doc"
+   ]
+  },
+  {
+   "name": "dapl-utils",
+   "arch": "x86_64",
+   "atoms": [
+    "dapl-doc"
+   ]
+  },
+  {
+   "name": "daps",
+   "arch": "noarch",
+   "atoms": [
+    "ditaa",
+    "epubcheck",
+    "perl-checkbot",
+    "suse-documentation-dicts-en"
+   ]
+  },
+  {
+   "name": "datovka",
+   "arch": "x86_64",
+   "atoms": [
+    "datovka-lang"
+   ]
+  },
+  {
+   "name": "deco",
+   "arch": "x86_64",
+   "atoms": [
+    "nomarch",
+    "rar",
+    "unace",
+    "unalz",
+    "unarj"
+   ]
+  },
+  {
+   "name": "dehydrated",
+   "arch": "noarch",
+   "atoms": [
+    "dehydrated-acmeresponder"
+   ]
+  },
+  {
+   "name": "deluge",
+   "arch": "noarch",
+   "atoms": [
+    "python3-GeoIP",
+    "python3-notify"
+   ]
+  },
+  {
+   "name": "desktop-translations",
+   "arch": "noarch",
+   "atoms": [
+    "bundle-lang-other",
+    "kdelibs3",
+    "libkde4"
+   ]
+  },
+  {
+   "name": "diffoscope",
+   "arch": "noarch",
+   "atoms": [
+    "cdrkit-cdrtools-compat"
+   ]
+  },
+  {
+   "name": "dolphin",
+   "arch": "x86_64",
+   "atoms": [
+    "kio-extras6"
+   ]
+  },
+  {
+   "name": "dolphin-part-lang",
+   "arch": "noarch",
+   "atoms": [
+    "bundle-lang-other"
+   ]
+  },
+  {
+   "name": "dynamic-wallpapers-11x",
+   "arch": "noarch",
+   "atoms": [
+    "dynamic-wallpaper-branding-openSUSE"
+   ]
+  },
+  {
+   "name": "easyeffects",
+   "arch": "x86_64",
+   "atoms": [
+    "lv2-calf",
+    "lv2-x42-plugins",
+    "rakarrack-plus"
+   ]
+  },
+  {
+   "name": "enchant-1-backend-zemberek",
+   "arch": "x86_64",
+   "atoms": [
+    "zemberek-server"
+   ]
+  },
+  {
+   "name": "enlightenment",
+   "arch": "x86_64",
+   "atoms": [
+    "NetworkManager-appindicator",
+    "libddcutil3",
+    "sni-qt",
+    "udisks"
+   ]
+  },
+  {
+   "name": "epy",
+   "arch": "noarch",
+   "atoms": [
+    "mimic"
+   ]
+  },
+  {
+   "name": "eric",
+   "arch": "noarch",
+   "atoms": [
+    "python3-cx_Freeze",
+    "python3-cyclonedx-bom",
+    "python3-cyclonedx-python-lib",
+    "python3-pyyaml"
+   ]
+  },
+  {
+   "name": "exaile",
+   "arch": "noarch",
+   "atoms": [
+    "python3-CDDB",
+    "python3-gpod"
+   ]
+  },
+  {
+   "name": "feroxbuster",
+   "arch": "x86_64",
+   "atoms": [
+    "seclists"
+   ]
+  },
+  {
+   "name": "firefox-esr",
+   "arch": "x86_64",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "flac2all",
+   "arch": "noarch",
+   "atoms": [
+    "fdkaac"
+   ]
+  },
+  {
+   "name": "flacon",
+   "arch": "x86_64",
+   "atoms": [
+    "faac",
+    "ttaenc"
+   ]
+  },
+  {
+   "name": "flare",
+   "arch": "x86_64",
+   "atoms": [
+    "python"
+   ]
+  },
+  {
+   "name": "folks-tools",
+   "arch": "x86_64",
+   "atoms": [
+    "libfolks1"
+   ]
+  },
+  {
+   "name": "framework-inputmodule-control",
+   "arch": "x86_64",
+   "atoms": [
+    "python-framework16_inputmodule"
+   ]
+  },
+  {
+   "name": "galera-4-wsrep-provider",
+   "arch": "x86_64",
+   "atoms": [
+    "xtrabackup"
+   ]
+  },
+  {
+   "name": "gamemoded",
+   "arch": "x86_64",
+   "atoms": [
+    "libgamemode",
+    "libgamemodeauto"
+   ]
+  },
+  {
+   "name": "ganglia-web",
+   "arch": "noarch",
+   "atoms": [
+    "ganglia-gmetad"
+   ]
+  },
+  {
+   "name": "gap-atlasrep",
+   "arch": "noarch",
+   "atoms": [
+    "gap-ctblocks",
+    "gap-mfer"
+   ]
+  },
+  {
+   "name": "gap-cap",
+   "arch": "noarch",
+   "atoms": [
+    "gap-compilerforcap"
+   ]
+  },
+  {
+   "name": "gap-ctbllib",
+   "arch": "noarch",
+   "atoms": [
+    "gap-chevie"
+   ]
+  },
+  {
+   "name": "gap-digraphs",
+   "arch": "x86_64",
+   "atoms": [
+    "gap-nautytracesinterface"
+   ]
+  },
+  {
+   "name": "gap-hap",
+   "arch": "noarch",
+   "atoms": [
+    "gap-homology"
+   ]
+  },
+  {
+   "name": "gap-images",
+   "arch": "noarch",
+   "atoms": [
+    "gap-vole"
+   ]
+  },
+  {
+   "name": "gap-lpres",
+   "arch": "noarch",
+   "atoms": [
+    "gap-pargap"
+   ]
+  },
+  {
+   "name": "gap-majoranaalgebras",
+   "arch": "x86_64",
+   "atoms": [
+    "gap-char0gauss"
+   ]
+  },
+  {
+   "name": "gap-nconvex",
+   "arch": "x86_64",
+   "atoms": [
+    "gap-topcominterface"
+   ]
+  },
+  {
+   "name": "gap-semigroups",
+   "arch": "x86_64",
+   "atoms": [
+    "gap-autodic"
+   ]
+  },
+  {
+   "name": "gap-simpcomp",
+   "arch": "x86_64",
+   "atoms": [
+    "gap-homology"
+   ]
+  },
+  {
+   "name": "gfs2-utils",
+   "arch": "x86_64",
+   "atoms": [
+    "gfs2-kmp"
+   ]
+  },
+  {
+   "name": "ghostwriter",
+   "arch": "x86_64",
+   "atoms": [
+    "multimarkdown"
+   ]
+  },
+  {
+   "name": "git-annex",
+   "arch": "x86_64",
+   "atoms": [
+    "ssh"
+   ]
+  },
+  {
+   "name": "git-buildpackage-common",
+   "arch": "noarch",
+   "atoms": [
+    "pristine-tar"
+   ]
+  },
+  {
+   "name": "gitslave",
+   "arch": "noarch",
+   "atoms": [
+    "perl-Parallel-Iterator"
+   ]
+  },
+  {
+   "name": "glade-catalog-gitg",
+   "arch": "x86_64",
+   "atoms": [
+    "gitg-devel"
+   ]
+  },
+  {
+   "name": "glucat-devel",
+   "arch": "noarch",
+   "atoms": [
+    "glucat-main-doc"
+   ]
+  },
+  {
+   "name": "gmock",
+   "arch": "x86_64",
+   "atoms": [
+    "googletest"
+   ]
+  },
+  {
+   "name": "gnome-browser-connector",
+   "arch": "x86_64",
+   "atoms": [
+    "google-chrome-stable"
+   ]
+  },
+  {
+   "name": "gnome-control-center",
+   "arch": "x86_64",
+   "atoms": [
+    "ppd-server"
+   ]
+  },
+  {
+   "name": "gnome-nettool",
+   "arch": "x86_64",
+   "atoms": [
+    "finger"
+   ]
+  },
+  {
+   "name": "gnuchess",
+   "arch": "x86_64",
+   "atoms": [
+    "xboard"
+   ]
+  },
+  {
+   "name": "goaccess",
+   "arch": "x86_64",
+   "atoms": [
+    "goaccess-lang"
+   ]
+  },
+  {
+   "name": "grilo-plugins",
+   "arch": "x86_64",
+   "atoms": [
+    "gupnp-plugin-dleyna"
+   ]
+  },
+  {
+   "name": "growlight",
+   "arch": "x86_64",
+   "atoms": [
+    "ipmctl"
+   ]
+  },
+  {
+   "name": "grub2-branding-kalpa",
+   "arch": "noarch",
+   "atoms": [
+    "branding-kalpa"
+   ]
+  },
+  {
+   "name": "gtest",
+   "arch": "x86_64",
+   "atoms": [
+    "googlemock"
+   ]
+  },
+  {
+   "name": "gtk2-engine-cleanice",
+   "arch": "x86_64",
+   "atoms": [
+    "gtk2-engine-cleanice-32bit"
+   ]
+  },
+  {
+   "name": "gtk2-engines",
+   "arch": "x86_64",
+   "atoms": [
+    "gtk2-engines-32bit"
+   ]
+  },
+  {
+   "name": "gtk2-metatheme-breeze6",
+   "arch": "noarch",
+   "atoms": [
+    "breeze4-style"
+   ]
+  },
+  {
+   "name": "gtk3-metatheme-breeze6",
+   "arch": "noarch",
+   "atoms": [
+    "breeze4-style"
+   ]
+  },
+  {
+   "name": "gtk4-metatheme-breeze6",
+   "arch": "noarch",
+   "atoms": [
+    "breeze4-style"
+   ]
+  },
+  {
+   "name": "gucharmap",
+   "arch": "x86_64",
+   "atoms": [
+    "gucharmap-doc"
+   ]
+  },
+  {
+   "name": "gvfs",
+   "arch": "x86_64",
+   "atoms": [
+    "gvfs-common"
+   ]
+  },
+  {
+   "name": "haveged",
+   "arch": "x86_64",
+   "atoms": [
+    "php5"
+   ]
+  },
+  {
+   "name": "headless-gaming",
+   "arch": "x86_64",
+   "atoms": [
+    "sunshine"
+   ]
+  },
+  {
+   "name": "himmelblau-sso",
+   "arch": "x86_64",
+   "atoms": [
+    "google-chrome-stable",
+    "microsoft-edge-stable"
+   ]
+  },
+  {
+   "name": "hollywood",
+   "arch": "noarch",
+   "atoms": [
+    "mplayer",
+    "openssh-client",
+    "speedometer"
+   ]
+  },
+  {
+   "name": "hugin",
+   "arch": "x86_64",
+   "atoms": [
+    "autopano-sift-C"
+   ]
+  },
+  {
+   "name": "human-theme-gtk",
+   "arch": "noarch",
+   "atoms": [
+    "libqt5-qtsvg",
+    "qt6-svg"
+   ]
+  },
+  {
+   "name": "icewm-theme-yast-installation",
+   "arch": "noarch",
+   "atoms": [
+    "yast-installation"
+   ]
+  },
+  {
+   "name": "icingaweb2",
+   "arch": "noarch",
+   "atoms": [
+    "icingaweb2-module-pdfexport"
+   ]
+  },
+  {
+   "name": "incus",
+   "arch": "x86_64",
+   "atoms": [
+    "zfs"
+   ]
+  },
+  {
+   "name": "inst-source-utils",
+   "arch": "noarch",
+   "atoms": [
+    "create-repo-utils"
+   ]
+  },
+  {
+   "name": "instsource-susedata",
+   "arch": "noarch",
+   "atoms": [
+    "kiwi-instsource"
+   ]
+  },
+  {
+   "name": "inxi",
+   "arch": "noarch",
+   "atoms": [
+    "hddtemp"
+   ]
+  },
+  {
+   "name": "jp2a-zsh-completion",
+   "arch": "noarch",
+   "atoms": [
+    "zsh-completion"
+   ]
+  },
+  {
+   "name": "jupyter-docprovider",
+   "arch": "noarch",
+   "atoms": [
+    "python3-docprovider"
+   ]
+  },
+  {
+   "name": "kaffeine",
+   "arch": "x86_64",
+   "atoms": [
+    "vlc-codecs"
+   ]
+  },
+  {
+   "name": "kcm-mddm",
+   "arch": "x86_64",
+   "atoms": [
+    "mddm-conf"
+   ]
+  },
+  {
+   "name": "kdbg",
+   "arch": "x86_64",
+   "atoms": [
+    "kdbg-doc"
+   ]
+  },
+  {
+   "name": "kdevelop-plugin-php-lang",
+   "arch": "noarch",
+   "atoms": [
+    "bundle-lang-other"
+   ]
+  },
+  {
+   "name": "kdevelop-plugin-python3-lang",
+   "arch": "noarch",
+   "atoms": [
+    "bundle-lang-other"
+   ]
+  },
+  {
+   "name": "kf6-kservice",
+   "arch": "x86_64",
+   "atoms": [
+    "kded6"
+   ]
+  },
+  {
+   "name": "kid3-core",
+   "arch": "x86_64",
+   "atoms": [
+    "kid3-trans-lang"
+   ]
+  },
+  {
+   "name": "kile",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-doc"
+   ]
+  },
+  {
+   "name": "kio",
+   "arch": "x86_64",
+   "atoms": [
+    "kinit"
+   ]
+  },
+  {
+   "name": "kiwi-bash-completion",
+   "arch": "noarch",
+   "atoms": [
+    "python-kiwi"
+   ]
+  },
+  {
+   "name": "kiwi-templates-Minimal",
+   "arch": "noarch",
+   "atoms": [
+    "kiwi-templates"
+   ]
+  },
+  {
+   "name": "knights",
+   "arch": "x86_64",
+   "atoms": [
+    "crafty"
+   ]
+  },
+  {
+   "name": "kubecui",
+   "arch": "noarch",
+   "atoms": [
+    "tmuxp"
+   ]
+  },
+  {
+   "name": "kwave",
+   "arch": "x86_64",
+   "atoms": [
+    "toolame"
+   ]
+  },
+  {
+   "name": "labwc",
+   "arch": "x86_64",
+   "atoms": [
+    "rofi-wayland"
+   ]
+  },
+  {
+   "name": "ladish",
+   "arch": "x86_64",
+   "atoms": [
+    "laditools"
+   ]
+  },
+  {
+   "name": "lector",
+   "arch": "noarch",
+   "atoms": [
+    "python3-poppler-qt5"
+   ]
+  },
+  {
+   "name": "leechcraft-azoth-abbrev",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-acetamide",
+    "leechcraft-xoox"
+   ]
+  },
+  {
+   "name": "leechcraft-azoth-mucommands",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-acetamide",
+    "leechcraft-xoox"
+   ]
+  },
+  {
+   "name": "leechcraft-dumbeep",
+   "arch": "x86_64",
+   "atoms": [
+    "mplayer"
+   ]
+  },
+  {
+   "name": "libKF6IconThemes6",
+   "arch": "x86_64",
+   "atoms": [
+    "breeze6-icons"
+   ]
+  },
+  {
+   "name": "libKF6IconWidgets6",
+   "arch": "x86_64",
+   "atoms": [
+    "breeze6-icons"
+   ]
+  },
+  {
+   "name": "libcompizconfig",
+   "arch": "x86_64",
+   "atoms": [
+    "libcompizconfig-backend"
+   ]
+  },
+  {
+   "name": "libconfig-devel",
+   "arch": "x86_64",
+   "atoms": [
+    "libconfig-doc"
+   ]
+  },
+  {
+   "name": "libdlm",
+   "arch": "x86_64",
+   "atoms": [
+    "dlm-kmp"
+   ]
+  },
+  {
+   "name": "libdnf2",
+   "arch": "x86_64",
+   "atoms": [
+    "libdnf-lang"
+   ]
+  },
+  {
+   "name": "libfm",
+   "arch": "x86_64",
+   "atoms": [
+    "lxshortcut-1.4.1"
+   ]
+  },
+  {
+   "name": "libgcr-4-4",
+   "arch": "x86_64",
+   "atoms": [
+    "gcr-ask-pass"
+   ]
+  },
+  {
+   "name": "libgnuradio-funcube3_10_0",
+   "arch": "x86_64",
+   "atoms": [
+    "fuuncube-udev"
+   ]
+  },
+  {
+   "name": "libgviewv4l2core-lang",
+   "arch": "noarch",
+   "atoms": [
+    "bundle-lang-other"
+   ]
+  },
+  {
+   "name": "libksane-lang",
+   "arch": "noarch",
+   "atoms": [
+    "libKF5Sane6"
+   ]
+  },
+  {
+   "name": "libopenslide-devel",
+   "arch": "x86_64",
+   "atoms": [
+    "libopenslide-doc"
+   ]
+  },
+  {
+   "name": "libparlatype7",
+   "arch": "x86_64",
+   "atoms": [
+    "libparlatype-lang"
+   ]
+  },
+  {
+   "name": "libpeas-2-0",
+   "arch": "x86_64",
+   "atoms": [
+    "libpeas-loader-gjs",
+    "libpeas-loader-python"
+   ]
+  },
+  {
+   "name": "libreoffice-gdb-pretty-printers",
+   "arch": "noarch",
+   "atoms": [
+    "libreoffice-debuginfo"
+   ]
+  },
+  {
+   "name": "libstorage-ng-lang",
+   "arch": "noarch",
+   "atoms": [
+    "libstorage-ng"
+   ]
+  },
+  {
+   "name": "libwx_baseu-suse-nostl16_0_0",
+   "arch": "x86_64",
+   "atoms": [
+    "wxWidgets-lang"
+   ]
+  },
+  {
+   "name": "libwx_baseu-suse16_0_0",
+   "arch": "x86_64",
+   "atoms": [
+    "wxWidgets-lang"
+   ]
+  },
+  {
+   "name": "libxine2",
+   "arch": "x86_64",
+   "atoms": [
+    "libxine2-codecs",
+    "opensuse-codecs-installer"
+   ]
+  },
+  {
+   "name": "libyang3",
+   "arch": "x86_64",
+   "atoms": [
+    "libyang-extentions"
+   ]
+  },
+  {
+   "name": "lighttpd-mod_authn_dbi",
+   "arch": "x86_64",
+   "atoms": [
+    "libdbi-drivers-dbd-sqlite"
+   ]
+  },
+  {
+   "name": "lighttpd-mod_maxminddb",
+   "arch": "x86_64",
+   "atoms": [
+    "GeoLite2"
+   ]
+  },
+  {
+   "name": "lighttpd-mod_vhostdb_dbi",
+   "arch": "x86_64",
+   "atoms": [
+    "libdbi-drivers-dbd-sqlite"
+   ]
+  },
+  {
+   "name": "lollypop",
+   "arch": "noarch",
+   "atoms": [
+    "python3-textblob"
+   ]
+  },
+  {
+   "name": "looking-glass-kvmfr-kmp-default",
+   "arch": "x86_64",
+   "atoms": [
+    "looking-glass"
+   ]
+  },
+  {
+   "name": "lttng-tools",
+   "arch": "x86_64",
+   "atoms": [
+    "lttng-modules-kmp"
+   ]
+  },
+  {
+   "name": "lua53-luarepl",
+   "arch": "noarch",
+   "atoms": [
+    "lua53-filesystem"
+   ]
+  },
+  {
+   "name": "lua54-luarepl",
+   "arch": "noarch",
+   "atoms": [
+    "lua54-filesystem"
+   ]
+  },
+  {
+   "name": "lua55-luarepl",
+   "arch": "noarch",
+   "atoms": [
+    "lua55-filesystem"
+   ]
+  },
+  {
+   "name": "luajit-luarepl",
+   "arch": "noarch",
+   "atoms": [
+    "luajit-filesystem"
+   ]
+  },
+  {
+   "name": "lyx",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-bezos",
+    "texlive-collection-htmlxml"
+   ]
+  },
+  {
+   "name": "maliit-keyboard",
+   "arch": "x86_64",
+   "atoms": [
+    "maliit-keyboard-styles-ubuntu",
+    "maliit-keyboard-themes"
+   ]
+  },
+  {
+   "name": "mate-applet-dock",
+   "arch": "x86_64",
+   "atoms": [
+    "libunity"
+   ]
+  },
+  {
+   "name": "mate-applet-sensors",
+   "arch": "x86_64",
+   "atoms": [
+    "libXNVCtrl"
+   ]
+  },
+  {
+   "name": "mate-tweak",
+   "arch": "noarch",
+   "atoms": [
+    "mate-hud"
+   ]
+  },
+  {
+   "name": "matomo",
+   "arch": "noarch",
+   "atoms": [
+    "php-geoip"
+   ]
+  },
+  {
+   "name": "matomo-apache",
+   "arch": "noarch",
+   "atoms": [
+    "apache2-mod_geoip"
+   ]
+  },
+  {
+   "name": "meld",
+   "arch": "noarch",
+   "atoms": [
+    "bzr",
+    "darcs",
+    "monotone",
+    "tla"
+   ]
+  },
+  {
+   "name": "minikube",
+   "arch": "x86_64",
+   "atoms": [
+    "docker-machine-driver-kvm2"
+   ]
+  },
+  {
+   "name": "mkosi",
+   "arch": "x86_64",
+   "atoms": [
+    "edk2-ovmf"
+   ]
+  },
+  {
+   "name": "monitoring-plugins",
+   "arch": "x86_64",
+   "atoms": [
+    "monitoring-plugins-bgpstate",
+    "monitoring-plugins-linux_raid"
+   ]
+  },
+  {
+   "name": "monitoring-plugins-all",
+   "arch": "x86_64",
+   "atoms": [
+    "monitoring-plugins-apt",
+    "monitoring-plugins-bgpstate",
+    "monitoring-plugins-diskio",
+    "monitoring-plugins-game",
+    "monitoring-plugins-hpasm",
+    "monitoring-plugins-linux_raid",
+    "monitoring-plugins-maintenance",
+    "monitoring-plugins-nfsmounts",
+    "monitoring-plugins-ups_alarm",
+    "nagios-xen-host"
+   ]
+  },
+  {
+   "name": "monitoring-plugins-extras",
+   "arch": "x86_64",
+   "atoms": [
+    "monitoring-plugins-apt",
+    "monitoring-plugins-game"
+   ]
+  },
+  {
+   "name": "monitoring-plugins-mrtg",
+   "arch": "x86_64",
+   "atoms": [
+    "mrtg"
+   ]
+  },
+  {
+   "name": "monitoring-plugins-mrtgtraf",
+   "arch": "x86_64",
+   "atoms": [
+    "mrtg"
+   ]
+  },
+  {
+   "name": "mugshot",
+   "arch": "noarch",
+   "atoms": [
+    "mugshot-lang"
+   ]
+  },
+  {
+   "name": "mumble",
+   "arch": "x86_64",
+   "atoms": [
+    "mumble-32bit"
+   ]
+  },
+  {
+   "name": "nagios",
+   "arch": "x86_64",
+   "atoms": [
+    "icinga-monitoring-tools",
+    "monitoring-tools"
+   ]
+  },
+  {
+   "name": "nemo",
+   "arch": "x86_64",
+   "atoms": [
+    "xplayer"
+   ]
+  },
+  {
+   "name": "nemo-extensions-lang",
+   "arch": "noarch",
+   "atoms": [
+    "nemo-extension-file-roller",
+    "nemo-extension-gtkhash"
+   ]
+  },
+  {
+   "name": "nextcloud",
+   "arch": "noarch",
+   "atoms": [
+    "php-ffmpeg"
+   ]
+  },
+  {
+   "name": "nheko",
+   "arch": "x86_64",
+   "atoms": [
+    "qt-jdenticon"
+   ]
+  },
+  {
+   "name": "noctalia-qs",
+   "arch": "x86_64",
+   "atoms": [
+    "libqt6svg6"
+   ]
+  },
+  {
+   "name": "obs-studio",
+   "arch": "x86_64",
+   "atoms": [
+    "obs-aitum-multistream",
+    "obs-pipewire-audio-capture"
+   ]
+  },
+  {
+   "name": "obs-vkcapture",
+   "arch": "x86_64",
+   "atoms": [
+    "obs-vkcapture-32bit"
+   ]
+  },
+  {
+   "name": "ocfs2-tools",
+   "arch": "x86_64",
+   "atoms": [
+    "ocfs2-kmp"
+   ]
+  },
+  {
+   "name": "octave-cli",
+   "arch": "x86_64",
+   "atoms": [
+    "epstool"
+   ]
+  },
+  {
+   "name": "opencode-desktop",
+   "arch": "x86_64",
+   "atoms": [
+    "Mesa-libGLESv2_2"
+   ]
+  },
+  {
+   "name": "openmpi4-testsuite",
+   "arch": "noarch",
+   "atoms": [
+    "openmpi4-testsuite-config"
+   ]
+  },
+  {
+   "name": "openmpi5-testsuite",
+   "arch": "noarch",
+   "atoms": [
+    "openmpi5-testsuite-config"
+   ]
+  },
+  {
+   "name": "openmpi6-testsuite",
+   "arch": "noarch",
+   "atoms": [
+    "openmpi6-testsuite-config"
+   ]
+  },
+  {
+   "name": "openvpn",
+   "arch": "x86_64",
+   "atoms": [
+    "ovpn-kmp"
+   ]
+  },
+  {
+   "name": "os-autoinst",
+   "arch": "x86_64",
+   "atoms": [
+    "dumponlyconsole"
+   ]
+  },
+  {
+   "name": "osc",
+   "arch": "noarch",
+   "atoms": [
+    "powerpc32"
+   ]
+  },
+  {
+   "name": "osc-plugin-collab",
+   "arch": "noarch",
+   "atoms": [
+    "rpm-python3"
+   ]
+  },
+  {
+   "name": "pantheon-sideload",
+   "arch": "x86_64",
+   "atoms": [
+    "pantheon-appcenter",
+    "pantheon-session"
+   ]
+  },
+  {
+   "name": "pass-import",
+   "arch": "noarch",
+   "atoms": [
+    "python3-secretstorage"
+   ]
+  },
+  {
+   "name": "pasystray",
+   "arch": "x86_64",
+   "atoms": [
+    "paman"
+   ]
+  },
+  {
+   "name": "patterns-base-apparmor-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "apparmor-abstractions-32bit",
+    "apparmor-docs-32bit",
+    "apparmor-parser-32bit",
+    "apparmor-profiles-32bit",
+    "apparmor-utils-32bit",
+    "audit-32bit"
+   ]
+  },
+  {
+   "name": "patterns-base-base-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "SUSEConnect-32bit",
+    "aaa_base-32bit",
+    "aaa_base-malloccheck-32bit",
+    "bash-32bit",
+    "btrfsprogs-32bit",
+    "ca-certificates-mozilla-32bit",
+    "coreutils-32bit",
+    "coreutils-systemd-32bit",
+    "e2fsprogs-32bit",
+    "ntp-daemon-32bit",
+    "pam-config-32bit",
+    "ppc64-diag-32bit",
+    "procps-32bit",
+    "rollback-helper-32bit",
+    "shadow-32bit",
+    "terminfo-base-32bit",
+    "timezone-32bit",
+    "util-linux-32bit",
+    "wtmpdb-32bit",
+    "xfsprogs-32bit"
+   ]
+  },
+  {
+   "name": "patterns-base-console",
+   "arch": "x86_64",
+   "atoms": [
+    "convert",
+    "ncftp",
+    "slrn"
+   ]
+  },
+  {
+   "name": "patterns-base-enhanced_base",
+   "arch": "x86_64",
+   "atoms": [
+    "sudo-rpm"
+   ]
+  },
+  {
+   "name": "patterns-base-enhanced_base-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "aaa_base-extras-32bit",
+    "acl-32bit",
+    "acpica-32bit",
+    "attr-32bit",
+    "bash-completion-32bit",
+    "bind-utils-32bit",
+    "blog-plymouth-32bit",
+    "cifs-utils-32bit",
+    "command-not-found-32bit",
+    "cpio-32bit",
+    "cpupower-32bit",
+    "cryptsetup-32bit",
+    "diffutils-32bit",
+    "dmidecode-32bit",
+    "dos2unix-32bit",
+    "dosfstools-32bit",
+    "e2fsprogs-32bit",
+    "ethtool-32bit",
+    "file-32bit",
+    "fillup-32bit",
+    "findutils-32bit",
+    "firewalld-32bit",
+    "fuse-32bit",
+    "fwupd-32bit",
+    "gawk-32bit",
+    "glibc-locale-32bit",
+    "gpg2-32bit",
+    "gpm-32bit",
+    "grep-32bit",
+    "gzip-32bit",
+    "hdparm-32bit",
+    "hfsutils-32bit",
+    "hwinfo-32bit",
+    "info-32bit",
+    "iputils-32bit",
+    "irqbalance-32bit",
+    "iw-32bit",
+    "kmod-32bit",
+    "kpartx-32bit",
+    "less-32bit",
+    "logrotate-32bit",
+    "lsscsi-32bit",
+    "lvm2-32bit",
+    "man-32bit",
+    "mcelog-32bit",
+    "mdadm-32bit",
+    "mouseemu-32bit",
+    "multipath-tools-32bit",
+    "nano-32bit",
+    "ncurses-utils-32bit",
+    "netcat-openbsd-32bit",
+    "netcfg-32bit",
+    "ntfs-3g-32bit",
+    "ntfsprogs-32bit",
+    "openssh-32bit",
+    "pam-config-32bit",
+    "parted-32bit",
+    "pciutils-ids-32bit",
+    "pdisk-32bit",
+    "pinentry-32bit",
+    "plymouth-32bit",
+    "powerpc32-32bit",
+    "prctl-32bit",
+    "procinfo-32bit",
+    "psmisc-32bit",
+    "rsync-32bit",
+    "rsyslog-32bit",
+    "screen-32bit",
+    "sed-32bit",
+    "sg3_utils-32bit",
+    "sharutils-32bit",
+    "smartmontools-32bit",
+    "smp_utils-32bit",
+    "spax-32bit",
+    "strace-32bit",
+    "sudo-32bit",
+    "supportutils-32bit",
+    "systemd-coredump-32bit",
+    "systemd-logger-32bit",
+    "terminfo-32bit",
+    "time-32bit",
+    "timezone-32bit",
+    "tnftp-32bit",
+    "tuned-32bit",
+    "udev-extra-rules-32bit",
+    "update-bootloader-32bit",
+    "usbutils-32bit",
+    "vim-32bit",
+    "vlan-32bit",
+    "wget-32bit",
+    "wireless-regdb-32bit",
+    "wol-32bit",
+    "xz-32bit"
+   ]
+  },
+  {
+   "name": "patterns-base-immutable_base",
+   "arch": "x86_64",
+   "atoms": [
+    "sudo-rpm"
+   ]
+  },
+  {
+   "name": "patterns-base-minimal_base-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "branding-32bit",
+    "build-key-32bit",
+    "distribution-release-32bit",
+    "filesystem-32bit"
+   ]
+  },
+  {
+   "name": "patterns-base-sw_management-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "cockpit-packages-32bit",
+    "lifecycle-data-32bit",
+    "suse-lifecycle-32bit",
+    "zypper-32bit",
+    "zypper-lifecycle-plugin-32bit"
+   ]
+  },
+  {
+   "name": "patterns-base-x11-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "dejavu-fonts-32bit",
+    "noto-sans-fonts-32bit",
+    "x11-tools-32bit",
+    "xdmbgrd-32bit",
+    "xf86-input-libinput-32bit",
+    "xf86-input-vmmouse-32bit",
+    "xf86-input-wacom-32bit",
+    "xorg-x11-Xvnc-32bit",
+    "xorg-x11-driver-video-32bit",
+    "xorg-x11-essentials-32bit",
+    "xorg-x11-fonts-32bit",
+    "xorg-x11-fonts-core-32bit",
+    "xorg-x11-server-32bit",
+    "xorg-x11-server-extra-32bit",
+    "xterm-32bit",
+    "xtermset-32bit"
+   ]
+  },
+  {
+   "name": "patterns-base-x11_enhanced",
+   "arch": "x86_64",
+   "atoms": [
+    "WindowMaker-applets"
+   ]
+  },
+  {
+   "name": "patterns-base-x11_enhanced-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "MozillaFirefox-branding-SLE-32bit",
+    "cabextract-32bit",
+    "command-not-found-32bit",
+    "desktop-data-SLE-32bit",
+    "dialog-32bit",
+    "fonts-config-32bit",
+    "fribidi-32bit",
+    "ghostscript-x11-32bit",
+    "glibc-locale-32bit",
+    "myrlyn-32bit",
+    "numlockx-32bit",
+    "opensuse-welcome-launcher-32bit",
+    "susepaste-32bit",
+    "susepaste-screenshot-32bit",
+    "udev-configure-printer-32bit",
+    "web_browser-32bit",
+    "x11-tools-32bit",
+    "xauth-32bit",
+    "xdmbgrd-32bit",
+    "xkeyboard-config-32bit",
+    "xorg-x11-essentials-32bit",
+    "xorg-x11-fonts-32bit",
+    "xorg-x11-fonts-core-32bit",
+    "xorg-x11-libX11-ccache-32bit"
+   ]
+  },
+  {
+   "name": "patterns-budgie-budgie",
+   "arch": "x86_64",
+   "atoms": [
+    "gnome-documents"
+   ]
+  },
+  {
+   "name": "patterns-budgie-budgie_applets",
+   "arch": "x86_64",
+   "atoms": [
+    "budgie-app-launcher-applet",
+    "budgie-applications-menu-applet",
+    "budgie-brightness-controller-applet",
+    "budgie-clockworks-applet",
+    "budgie-countdown-applet",
+    "budgie-dropby-applet",
+    "budgie-fuzzyclock-applet",
+    "budgie-hotcorners-applet",
+    "budgie-kangaroo-applet",
+    "budgie-keyboard-autoswitch-applet",
+    "budgie-network-manager-applet",
+    "budgie-previews",
+    "budgie-quickchar",
+    "budgie-quicknote-applet",
+    "budgie-recentlyused-applet",
+    "budgie-rotation-lock-applet",
+    "budgie-showtime-applet",
+    "budgie-takeabreak-applet",
+    "budgie-visualspace-applet",
+    "budgie-wallstreet",
+    "budgie-weathershow-applet",
+    "budgie-window-shuffler",
+    "budgie-workspace-stopwatch-applet",
+    "budgie-workspace-wallpaper-applet"
+   ]
+  },
+  {
+   "name": "patterns-desktop-technical_writing",
+   "arch": "x86_64",
+   "atoms": [
+    "libmxml1"
+   ]
+  },
+  {
+   "name": "patterns-devel-base-devel_basis",
+   "arch": "x86_64",
+   "atoms": [
+    "bin86",
+    "libgcj-devel",
+    "libgssglue-devel"
+   ]
+  },
+  {
+   "name": "patterns-devel-base-devel_basis-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "autoconf-32bit",
+    "automake-32bit",
+    "bin86-32bit",
+    "binutils-32bit",
+    "cpp-32bit",
+    "db-devel-32bit",
+    "e2fsprogs-devel-32bit",
+    "fdupes-32bit",
+    "flex-32bit",
+    "gcc-info-32bit",
+    "gettext-tools-32bit",
+    "git-32bit",
+    "glibc-info-32bit",
+    "gperf-32bit",
+    "libapparmor-devel-32bit",
+    "libgcj-devel-32bit",
+    "libosip2-devel-32bit",
+    "m4-32bit",
+    "make-32bit",
+    "makeinfo-32bit",
+    "patch-32bit",
+    "pkg-config-32bit",
+    "subversion-32bit"
+   ]
+  },
+  {
+   "name": "patterns-devel-base-devel_kernel",
+   "arch": "x86_64",
+   "atoms": [
+    "kernel-debug"
+   ]
+  },
+  {
+   "name": "patterns-devel-base-devel_kernel-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "ctags-32bit",
+    "diffstat-32bit",
+    "git-core-32bit",
+    "git-email-32bit",
+    "gitk-32bit",
+    "indent-32bit",
+    "kernel-source-32bit",
+    "kernel-syms-32bit",
+    "patchutils-32bit",
+    "quilt-32bit"
+   ]
+  },
+  {
+   "name": "patterns-devel-base-devel_web",
+   "arch": "x86_64",
+   "atoms": [
+    "apache2-mod_tidy",
+    "html-dtd",
+    "kde3-quanta",
+    "kfilereplace",
+    "klinkstatus",
+    "kompozer",
+    "perl-HTML-Template-Expr",
+    "perl-HTML-Template-JIT",
+    "php8-imap",
+    "php8-mcrypt",
+    "php8-wddx",
+    "xhtml-dtd"
+   ]
+  },
+  {
+   "name": "patterns-devel-mono-devel_mono",
+   "arch": "x86_64",
+   "atoms": [
+    "boo",
+    "dbus-1-mono",
+    "gsf-sharp",
+    "gtksourceview2-sharp",
+    "mono-data-postgresql",
+    "mono-debugger",
+    "mono-tools",
+    "monodevelop",
+    "rsvg2-sharp",
+    "vte016-sharp"
+   ]
+  },
+  {
+   "name": "patterns-devel-perl-devel_perl",
+   "arch": "x86_64",
+   "atoms": [
+    "perl-Apache-AuthNetLDAP",
+    "perl-Authen-SASL-Cyrus",
+    "perl-Getopt-Mixed",
+    "perl-Gtk2",
+    "perl-HTML-Template-Expr",
+    "perl-HTML-Template-JIT",
+    "perl-Mcrypt",
+    "perl-PDA-Pilot",
+    "perl-PDL",
+    "perl-ldap-ssl"
+   ]
+  },
+  {
+   "name": "patterns-devel-tcl-devel_tcl",
+   "arch": "x86_64",
+   "atoms": [
+    "frink",
+    "scotty",
+    "snack",
+    "tclplug",
+    "tktable"
+   ]
+  },
+  {
+   "name": "patterns-gnome-devel_gnome",
+   "arch": "x86_64",
+   "atoms": [
+    "libgdata-devel",
+    "libgweather-devel",
+    "libwebkitgtk-devel"
+   ]
+  },
+  {
+   "name": "patterns-gnome-gnome_basic",
+   "arch": "x86_64",
+   "atoms": [
+    "gnome-papers"
+   ]
+  },
+  {
+   "name": "patterns-gnome-gnome_games",
+   "arch": "x86_64",
+   "atoms": [
+    "gnome-games-extra-data"
+   ]
+  },
+  {
+   "name": "patterns-gnome-gnome_internet",
+   "arch": "x86_64",
+   "atoms": [
+    "evolution-plugin-rss"
+   ]
+  },
+  {
+   "name": "patterns-gnome-gnome_utilities",
+   "arch": "x86_64",
+   "atoms": [
+    "gdk-pixbuf-thumbnailer"
+   ]
+  },
+  {
+   "name": "patterns-hyprland-hyprland",
+   "arch": "noarch",
+   "atoms": [
+    "rofi-wayland"
+   ]
+  },
+  {
+   "name": "patterns-kde-devel_kde_frameworks",
+   "arch": "noarch",
+   "atoms": [
+    "baloo5-devel",
+    "bluez-qt-devel",
+    "kactivities-stats-devel",
+    "kactivities5-devel",
+    "kcalendarcore-devel",
+    "kcontacts-devel",
+    "kdav-devel",
+    "kdelibs4support-devel",
+    "kdesignerplugin-devel",
+    "kdesu-devel",
+    "kdnssd-framework-devel",
+    "kemoticons-devel",
+    "kfilemetadata5-devel",
+    "kholidays-devel",
+    "khotkeys5-devel",
+    "khtml-devel",
+    "kidletime-devel",
+    "kinit-devel",
+    "kirigami-devel",
+    "knotifyconfig-devel",
+    "kpeople5-devel",
+    "kplotting-devel",
+    "kpty-devel",
+    "kquickcharts-devel",
+    "kwayland-server-devel",
+    "kxmlrpcclient5-devel",
+    "libAppStreamQt-devel",
+    "libkdecoration2-devel",
+    "plasma-framework-devel",
+    "plasma5-integration-devel",
+    "prison-qt5-devel",
+    "threadweaver-devel"
+   ]
+  },
+  {
+   "name": "patterns-kde-devel_kde_frameworks6",
+   "arch": "noarch",
+   "atoms": [
+    "libkexiv2-devel"
+   ]
+  },
+  {
+   "name": "patterns-kde-devel_qt5",
+   "arch": "noarch",
+   "atoms": [
+    "libqt5-qtpdf-devel",
+    "libqt5-qtwebengine-devel",
+    "libqt5-qtwebview-devel"
+   ]
+  },
+  {
+   "name": "patterns-kde-kde",
+   "arch": "noarch",
+   "atoms": [
+    "kiosktool",
+    "kipi-plugins"
+   ]
+  },
+  {
+   "name": "patterns-kde-kde_ide",
+   "arch": "noarch",
+   "atoms": [
+    "cervisia"
+   ]
+  },
+  {
+   "name": "patterns-kde-kde_imaging",
+   "arch": "noarch",
+   "atoms": [
+    "kipi-plugins"
+   ]
+  },
+  {
+   "name": "patterns-kde-kde_pim",
+   "arch": "noarch",
+   "atoms": [
+    "knotes"
+   ]
+  },
+  {
+   "name": "patterns-kde-kde_plasma",
+   "arch": "noarch",
+   "atoms": [
+    "kio-extras6",
+    "kwrited6"
+   ]
+  },
+  {
+   "name": "patterns-kde-kde_utilities",
+   "arch": "noarch",
+   "atoms": [
+    "k4dirstat"
+   ]
+  },
+  {
+   "name": "patterns-leechcraft-leechcraft_browser",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-newlife",
+    "leechcraft-poshuku-dcac",
+    "leechcraft-poshuku-onlinebookmarks-delicious",
+    "leechcraft-poshuku-onlinebookmarks-readitlater",
+    "leechcraft-poshuku-qrd"
+   ]
+  },
+  {
+   "name": "patterns-leechcraft-leechcraft_media",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-lmp-mp3tunes",
+    "leechcraft-vgrabber",
+    "leechcraft-vtyulc"
+   ]
+  },
+  {
+   "name": "patterns-leechcraft-leechcraft_messenger",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-azoth-adiumstyles",
+    "leechcraft-azoth-astrality",
+    "leechcraft-azoth-juick",
+    "leechcraft-azoth-metacontacts",
+    "leechcraft-azoth-murm",
+    "leechcraft-azoth-vader",
+    "leechcraft-azoth-velvetbird",
+    "leechcraft-azoth-woodpecker",
+    "leechcraft-azoth-zheet",
+    "leechcraft-netstoremanager-googledrive",
+    "leechcraft-newlife"
+   ]
+  },
+  {
+   "name": "patterns-leechcraft-leechcraft_netutils",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-aggregator-bodyfetch",
+    "leechcraft-blasq-vangog",
+    "leechcraft-netstoremanager-googledrive",
+    "leechcraft-newlife"
+   ]
+  },
+  {
+   "name": "patterns-leechcraft-leechcraft_office",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-popishu"
+   ]
+  },
+  {
+   "name": "patterns-leechcraft-leechcraft_utilities",
+   "arch": "x86_64",
+   "atoms": [
+    "leechcraft-harbinger",
+    "leechcraft-newlife"
+   ]
+  },
+  {
+   "name": "patterns-lxde-lxde",
+   "arch": "x86_64",
+   "atoms": [
+    "galculator",
+    "gconf2-branding-openSUSE",
+    "gmixer",
+    "lxcc",
+    "lxmusic",
+    "mtpaint",
+    "pk-update-icon",
+    "totem-browser-plugin",
+    "uget",
+    "xarchiver"
+   ]
+  },
+  {
+   "name": "patterns-lxqt-lxqt",
+   "arch": "x86_64",
+   "atoms": [
+    "apper",
+    "kdesu",
+    "pk-update-icon"
+   ]
+  },
+  {
+   "name": "patterns-lxqt-lxqt_wayland",
+   "arch": "x86_64",
+   "atoms": [
+    "apper",
+    "kdesu",
+    "pk-update-icon"
+   ]
+  },
+  {
+   "name": "patterns-mate-mate",
+   "arch": "x86_64",
+   "atoms": [
+    "galculator",
+    "totem-browser-plugin"
+   ]
+  },
+  {
+   "name": "patterns-mate-mate_basis",
+   "arch": "x86_64",
+   "atoms": [
+    "libsocialweb-branding-openSUSE",
+    "susehelp"
+   ]
+  },
+  {
+   "name": "patterns-mate-mate_internet",
+   "arch": "x86_64",
+   "atoms": [
+    "gftp",
+    "linphone",
+    "smuxi"
+   ]
+  },
+  {
+   "name": "patterns-mate-mate_laptop",
+   "arch": "x86_64",
+   "atoms": [
+    "xournal"
+   ]
+  },
+  {
+   "name": "patterns-mate-mate_utilities",
+   "arch": "x86_64",
+   "atoms": [
+    "conduit",
+    "galculator",
+    "kerneloops-applet",
+    "pdfmod",
+    "synapse",
+    "tasque",
+    "the-board"
+   ]
+  },
+  {
+   "name": "patterns-media-rest_cd_core",
+   "arch": "x86_64",
+   "atoms": [
+    "bundle-lang-common-en",
+    "dvb",
+    "grub2-arm64-efi-bls",
+    "grub2-riscv64-efi-bls",
+    "insserv",
+    "irda",
+    "libatm1",
+    "pam_ldap",
+    "smpppd",
+    "sssd-32bit",
+    "susehelp_en",
+    "suspend",
+    "virtualbox-guest-x11",
+    "xf86-video-fbdev",
+    "xf86-video-glint",
+    "xf86-video-tga"
+   ]
+  },
+  {
+   "name": "patterns-media-rest_dvd",
+   "arch": "x86_64",
+   "atoms": [
+    "apport-gtk",
+    "apport-qt",
+    "capi4hylafax",
+    "capisuite",
+    "cellwriter",
+    "clicfs",
+    "isns",
+    "kernel-firmware-nvidia-gsp-G06",
+    "kiwi",
+    "kiwi-config-openSUSE",
+    "kiwi-desc-isoboot",
+    "kiwi-desc-netboot",
+    "kiwi-desc-oemboot",
+    "kiwi-desc-vmxboot",
+    "kiwi-media-requires",
+    "kiwi-templates",
+    "libopensync-plugin-google-calendar",
+    "libopensync-plugin-moto",
+    "libopensync-plugin-python-module",
+    "libstdc++33",
+    "libsyncml-tools",
+    "msynctool",
+    "nbd-doc",
+    "nss_ldap-32bit",
+    "omnibook-kmp-default",
+    "omnibook-kmp-desktop",
+    "pam_krb5-32bit",
+    "pam_ldap-32bit",
+    "qinternet",
+    "tsclient",
+    "vboxgtk",
+    "virtualbox-guest-kmp-default",
+    "virtualbox-guest-kmp-desktop",
+    "vmware-guest-kmp-default",
+    "vmware-guest-kmp-desktop",
+    "wacom-kmp",
+    "xournal",
+    "yast2-add-on-creator",
+    "yast2-iscsi-server",
+    "yast2-live-installer",
+    "yast2-nis-server",
+    "yast2-product-creator"
+   ]
+  },
+  {
+   "name": "patterns-microos-base-dnf5",
+   "arch": "x86_64",
+   "atoms": [
+    "libdnf-repo-config-zypp"
+   ]
+  },
+  {
+   "name": "patterns-microos-base-packagekit",
+   "arch": "x86_64",
+   "atoms": [
+    "libdnf-repo-config-zypp"
+   ]
+  },
+  {
+   "name": "patterns-server-dhcp_dns_server-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "bind-32bit",
+    "bind-doc-32bit",
+    "kea-32bit",
+    "kea-hooks-32bit"
+   ]
+  },
+  {
+   "name": "patterns-server-directory_server-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "389-ds-32bit",
+    "sssd-32bit",
+    "sssd-ldap-32bit"
+   ]
+  },
+  {
+   "name": "patterns-server-file_server-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "nfs-kernel-server-32bit",
+    "samba-32bit",
+    "tftp-32bit",
+    "vsftpd-32bit"
+   ]
+  },
+  {
+   "name": "patterns-server-gateway_server-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "ddclient-32bit",
+    "fetchmail-32bit",
+    "fetchmailconf-32bit",
+    "frr-32bit",
+    "radvd-32bit",
+    "squid-32bit",
+    "whois-32bit",
+    "wireshark-32bit"
+   ]
+  },
+  {
+   "name": "patterns-server-lamp_server-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "apache2-32bit",
+    "apache2-manual-32bit",
+    "apache2-mod_php8-32bit",
+    "apache2-prefork-32bit",
+    "libapr-util1-0-32bit",
+    "libapr1-0-32bit",
+    "mariadb-32bit"
+   ]
+  },
+  {
+   "name": "patterns-server-mail_server-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "amavisd-new-32bit",
+    "clamav-32bit",
+    "dovecot-32bit",
+    "postfix-32bit",
+    "spamassassin-32bit",
+    "vacation-32bit"
+   ]
+  },
+  {
+   "name": "patterns-server-printing-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "OpenPrintingPPDs-ghostscript-32bit",
+    "OpenPrintingPPDs-hpijs-32bit",
+    "OpenPrintingPPDs-postscript-32bit",
+    "cups-32bit",
+    "cups-backends-32bit",
+    "cups-filters-32bit",
+    "cups-filters-cups-browsed-32bit",
+    "epson-inkjet-printer-escpr-32bit",
+    "gutenprint-32bit",
+    "hplip-driver-hpcups-32bit",
+    "manufacturer-PPDs-32bit",
+    "samba-32bit",
+    "splix-32bit"
+   ]
+  },
+  {
+   "name": "patterns-xfce-xfce",
+   "arch": "x86_64",
+   "atoms": [
+    "galculator",
+    "xfce4-timeout-plugin"
+   ]
+  },
+  {
+   "name": "patterns-xfce-xfce_basis",
+   "arch": "x86_64",
+   "atoms": [
+    "dbus-1-x11",
+    "exo-branding-openSUSE",
+    "gconf2-branding-openSUSE"
+   ]
+  },
+  {
+   "name": "patterns-xfce-xfce_wayland",
+   "arch": "x86_64",
+   "atoms": [
+    "galculator"
+   ]
+  },
+  {
+   "name": "patterns-yast-devel_yast",
+   "arch": "x86_64",
+   "atoms": [
+    "yast2-libyui-devel"
+   ]
+  },
+  {
+   "name": "patterns-yast-yast2_desktop",
+   "arch": "x86_64",
+   "atoms": [
+    "yast2-printer"
+   ]
+  },
+  {
+   "name": "patterns-yast-yast2_install_wf",
+   "arch": "x86_64",
+   "atoms": [
+    "yast2-ldap-client",
+    "yast2-printer"
+   ]
+  },
+  {
+   "name": "patterns-yast-yast2_server",
+   "arch": "x86_64",
+   "atoms": [
+    "yast2-ldap-client"
+   ]
+  },
+  {
+   "name": "pdfquirk",
+   "arch": "x86_64",
+   "atoms": [
+    "deskew"
+   ]
+  },
+  {
+   "name": "pdsh",
+   "arch": "x86_64",
+   "atoms": [
+    "mrsh"
+   ]
+  },
+  {
+   "name": "perl-Audio-RPLD",
+   "arch": "noarch",
+   "atoms": [
+    "roarpld"
+   ]
+  },
+  {
+   "name": "perl-File-Unpack",
+   "arch": "x86_64",
+   "atoms": [
+    "antiword"
+   ]
+  },
+  {
+   "name": "pgadmin4",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mod_wsgi"
+   ]
+  },
+  {
+   "name": "pidgin",
+   "arch": "x86_64",
+   "atoms": [
+    "purple-import-empathy"
+   ]
+  },
+  {
+   "name": "plasma-branding-Kalpa",
+   "arch": "noarch",
+   "atoms": [
+    "plasma"
+   ]
+  },
+  {
+   "name": "plasma6-browser-integration",
+   "arch": "x86_64",
+   "atoms": [
+    "GoogleChrome",
+    "vivaldi"
+   ]
+  },
+  {
+   "name": "plasma6-desktop",
+   "arch": "x86_64",
+   "atoms": [
+    "plasma6-addons"
+   ]
+  },
+  {
+   "name": "plasma6-nm-ssh",
+   "arch": "x86_64",
+   "atoms": [
+    "NetworkManager-ssh"
+   ]
+  },
+  {
+   "name": "plasma6-nm-sstp",
+   "arch": "x86_64",
+   "atoms": [
+    "NetworkManager-sstp"
+   ]
+  },
+  {
+   "name": "podman",
+   "arch": "x86_64",
+   "atoms": [
+    "katacontainers"
+   ]
+  },
+  {
+   "name": "polkit-default-privs",
+   "arch": "noarch",
+   "atoms": [
+    "PolicyKit",
+    "libpolkit0"
+   ]
+  },
+  {
+   "name": "postfixadmin",
+   "arch": "noarch",
+   "atoms": [
+    "php-imap",
+    "php5-ZendFramework"
+   ]
+  },
+  {
+   "name": "pulseeffects",
+   "arch": "x86_64",
+   "atoms": [
+    "lv2-calf"
+   ]
+  },
+  {
+   "name": "pybugz-common",
+   "arch": "noarch",
+   "atoms": [
+    "python2-pybugz"
+   ]
+  },
+  {
+   "name": "python-beautifulsoup4-doc",
+   "arch": "noarch",
+   "atoms": [
+    "python-beautifulsoup4"
+   ]
+  },
+  {
+   "name": "python-flake8-doc",
+   "arch": "noarch",
+   "atoms": [
+    "python-flake8"
+   ]
+  },
+  {
+   "name": "python-khal-bash-completion",
+   "arch": "noarch",
+   "atoms": [
+    "khal"
+   ]
+  },
+  {
+   "name": "python-khal-fish-completion",
+   "arch": "noarch",
+   "atoms": [
+    "khal"
+   ]
+  },
+  {
+   "name": "python-khal-zsh-completion",
+   "arch": "noarch",
+   "atoms": [
+    "khal"
+   ]
+  },
+  {
+   "name": "python-magic-wormhole-bash-completion",
+   "arch": "noarch",
+   "atoms": [
+    "python-magic-wormhole"
+   ]
+  },
+  {
+   "name": "python-magic-wormhole-fish-completion",
+   "arch": "noarch",
+   "atoms": [
+    "python-magic-wormhole"
+   ]
+  },
+  {
+   "name": "python-magic-wormhole-zsh-completion",
+   "arch": "noarch",
+   "atoms": [
+    "python-magic-wormhole"
+   ]
+  },
+  {
+   "name": "python3-SoapySDR",
+   "arch": "x86_64",
+   "atoms": [
+    "python-numpy"
+   ]
+  },
+  {
+   "name": "python310",
+   "arch": "x86_64",
+   "atoms": [
+    "python310-pip"
+   ]
+  },
+  {
+   "name": "python313-Beaker",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pycryptopp"
+   ]
+  },
+  {
+   "name": "python313-CherryPy",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flup"
+   ]
+  },
+  {
+   "name": "python313-Paste",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flup"
+   ]
+  },
+  {
+   "name": "python313-PyOgg",
+   "arch": "noarch",
+   "atoms": [
+    "libvorbis"
+   ]
+  },
+  {
+   "name": "python313-RTFDE",
+   "arch": "noarch",
+   "atoms": [
+    "python313-extract_msg",
+    "python313-pdoc3"
+   ]
+  },
+  {
+   "name": "python313-SpeechRecognition",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pocketsphinx-python"
+   ]
+  },
+  {
+   "name": "python313-Sphinx",
+   "arch": "noarch",
+   "atoms": [
+    "python313-Sphinx-doc-man"
+   ]
+  },
+  {
+   "name": "python313-StrEnum",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-agent-client-protocol",
+   "arch": "noarch",
+   "atoms": [
+    "python313-logfire"
+   ]
+  },
+  {
+   "name": "python313-aiohttp",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-aiohttp-doc",
+    "python313-cChardet"
+   ]
+  },
+  {
+   "name": "python313-aiohttp_cors",
+   "arch": "noarch",
+   "atoms": [
+    "python313-aiohttp_cors-doc"
+   ]
+  },
+  {
+   "name": "python313-allpairspy",
+   "arch": "noarch",
+   "atoms": [
+    "python313-releasecmd"
+   ]
+  },
+  {
+   "name": "python313-altair",
+   "arch": "noarch",
+   "atoms": [
+    "python313-vega_datasets"
+   ]
+  },
+  {
+   "name": "python313-apache-libcloud",
+   "arch": "noarch",
+   "atoms": [
+    "python313-fastners",
+    "python313-pysphere"
+   ]
+  },
+  {
+   "name": "python313-apprise",
+   "arch": "noarch",
+   "atoms": [
+    "python313-PGPy",
+    "python313-gntp"
+   ]
+  },
+  {
+   "name": "python313-arviz-base",
+   "arch": "noarch",
+   "atoms": [
+    "python313-netcdf4"
+   ]
+  },
+  {
+   "name": "python313-astral",
+   "arch": "noarch",
+   "atoms": [
+    "python313-dataclasses"
+   ]
+  },
+  {
+   "name": "python313-asv",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-python-hglib"
+   ]
+  },
+  {
+   "name": "python313-audible",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-awkward",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-cupy"
+   ]
+  },
+  {
+   "name": "python313-aws-xray-sdk-all",
+   "arch": "noarch",
+   "atoms": [
+    "python313-aws-xray-sdk-Flask-SQLAlchemy",
+    "python313-aws-xray-sdk-aiobotocore"
+   ]
+  },
+  {
+   "name": "python313-azure-ai-ml",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mldesigner"
+   ]
+  },
+  {
+   "name": "python313-azure-ai-projects",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mldesigner"
+   ]
+  },
+  {
+   "name": "python313-beartype",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx",
+    "python313-sphinx-rtd-theme"
+   ]
+  },
+  {
+   "name": "python313-behave",
+   "arch": "noarch",
+   "atoms": [
+    "python313-argparse",
+    "python313-enum34",
+    "python313-importlib",
+    "python313-modernize",
+    "python313-ordereddict",
+    "python313-pathlib",
+    "python313-pycmd",
+    "python313-sphinx",
+    "python313-sphinx_bootstrap_theme",
+    "python313-traceback2"
+   ]
+  },
+  {
+   "name": "python313-commented-configparser",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flake8-pep585"
+   ]
+  },
+  {
+   "name": "python313-cotengra",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cotengrust",
+    "python313-kahypar",
+    "python313-optuna",
+    "python313-ray"
+   ]
+  },
+  {
+   "name": "python313-dask",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cityhash",
+    "python313-crick",
+    "python313-s3fs"
+   ]
+  },
+  {
+   "name": "python313-dask-image",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cupy"
+   ]
+  },
+  {
+   "name": "python313-django-taggit",
+   "arch": "noarch",
+   "atoms": [
+    "python313-django-taggit-lang"
+   ]
+  },
+  {
+   "name": "python313-django-tagulous",
+   "arch": "noarch",
+   "atoms": [
+    "python313-jasmine",
+    "python313-unidecode"
+   ]
+  },
+  {
+   "name": "python313-docker",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pywin32"
+   ]
+  },
+  {
+   "name": "python313-dparse",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pipenv"
+   ]
+  },
+  {
+   "name": "python313-drf-standardized-errors",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx",
+    "python313-tbump"
+   ]
+  },
+  {
+   "name": "python313-ecdsa",
+   "arch": "noarch",
+   "atoms": [
+    "python313-gmpy"
+   ]
+  },
+  {
+   "name": "python313-fastjsonschema",
+   "arch": "noarch",
+   "atoms": [
+    "python313-json-spec",
+    "python313-validictory"
+   ]
+  },
+  {
+   "name": "python313-flake8-noqa",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flake8-annotations",
+    "python313-flake8-bandit",
+    "python313-flake8-commas",
+    "python313-flake8-continuation",
+    "python313-flake8-datetimez",
+    "python313-flake8-literal",
+    "python313-flake8-modern-annotations",
+    "python313-flake8-pyproject",
+    "python313-flake8-requirements",
+    "python313-flake8-typechecking-import",
+    "python313-flake8-use-fstring"
+   ]
+  },
+  {
+   "name": "python313-flexx",
+   "arch": "noarch",
+   "atoms": [
+    "python313-vispy"
+   ]
+  },
+  {
+   "name": "python313-fsspec",
+   "arch": "noarch",
+   "atoms": [
+    "python313-adlfs",
+    "python313-dropboxdrivefs",
+    "python313-s3fs"
+   ]
+  },
+  {
+   "name": "python313-gcsfs",
+   "arch": "noarch",
+   "atoms": [
+    "dask"
+   ]
+  },
+  {
+   "name": "python313-grpcio",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-enum34",
+    "python313-futures"
+   ]
+  },
+  {
+   "name": "python313-gunicorn",
+   "arch": "noarch",
+   "atoms": [
+    "python313-gthread"
+   ]
+  },
+  {
+   "name": "python313-gwpy",
+   "arch": "noarch",
+   "atoms": [
+    "python313-inspiral-range"
+   ]
+  },
+  {
+   "name": "python313-holoviews",
+   "arch": "noarch",
+   "atoms": [
+    "python313-ibis-framework"
+   ]
+  },
+  {
+   "name": "python313-httpx2",
+   "arch": "noarch",
+   "atoms": [
+    "python313-brotli"
+   ]
+  },
+  {
+   "name": "python313-hvplot",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cartopy",
+    "python313-duckdb",
+    "python313-geoviews",
+    "python313-intake-parquet",
+    "python313-intake-xarray",
+    "python313-nbsite",
+    "python313-phantomjs",
+    "python313-rasterio",
+    "python313-s3fs",
+    "python313-scikit-mage",
+    "python313-spatialpandas"
+   ]
+  },
+  {
+   "name": "python313-imageio",
+   "arch": "noarch",
+   "atoms": [
+    "python313-simpleitk"
+   ]
+  },
+  {
+   "name": "python313-jaraco.mongodb",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cherrypy",
+    "python313-pytest-checkdocs",
+    "python313-pytest-enabler",
+    "python313-pytest-ruff",
+    "python313-sphinx",
+    "python313-sphinx-lint",
+    "python313-types-cachetools"
+   ]
+  },
+  {
+   "name": "python313-jaraco.test",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx",
+    "python313-sphinx-lint"
+   ]
+  },
+  {
+   "name": "python313-lalpulsar",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-lalpulsar-data"
+   ]
+  },
+  {
+   "name": "python313-lark",
+   "arch": "noarch",
+   "atoms": [
+    "python313-atomicwrites"
+   ]
+  },
+  {
+   "name": "python313-libeconf",
+   "arch": "noarch",
+   "atoms": [
+    "python313-libeconf-doc"
+   ]
+  },
+  {
+   "name": "python313-makefun",
+   "arch": "noarch",
+   "atoms": [
+    "python313-funcsigs"
+   ]
+  },
+  {
+   "name": "python313-mando",
+   "arch": "noarch",
+   "atoms": [
+    "python313-rst2ansi"
+   ]
+  },
+  {
+   "name": "python313-marshmallow",
+   "arch": "noarch",
+   "atoms": [
+    "python313-marshmallow-doc"
+   ]
+  },
+  {
+   "name": "python313-matrix-nio",
+   "arch": "noarch",
+   "atoms": [
+    "python313-atomicwrites",
+    "python313-dataclasses",
+    "python313-python-olm"
+   ]
+  },
+  {
+   "name": "python313-meshtastic",
+   "arch": "noarch",
+   "atoms": [
+    "python313-dbus-fast"
+   ]
+  },
+  {
+   "name": "python313-mkdocs",
+   "arch": "noarch",
+   "atoms": [
+    "python313-babel"
+   ]
+  },
+  {
+   "name": "python313-mkdocstrings",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mkdocstrings-crystal",
+    "python313-mkdocstrings-python",
+    "python313-mkdocstrings-python-legacy"
+   ]
+  },
+  {
+   "name": "python313-moban",
+   "arch": "noarch",
+   "atoms": [
+    "python313-ansible",
+    "python313-gitfs2",
+    "python313-pypifs"
+   ]
+  },
+  {
+   "name": "python313-msgspec",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-pyyaml",
+    "python313-tomli_w"
+   ]
+  },
+  {
+   "name": "python313-nbconvert",
+   "arch": "noarch",
+   "atoms": [
+    "python313-nbconvert-latex",
+    "python313-qtwebengine-qt5"
+   ]
+  },
+  {
+   "name": "python313-nltk",
+   "arch": "noarch",
+   "atoms": [
+    "python313-gensim"
+   ]
+  },
+  {
+   "name": "python313-nogil",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-nogil-pip"
+   ]
+  },
+  {
+   "name": "python313-normflows",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mkdocs-jupyter"
+   ]
+  },
+  {
+   "name": "python313-ntfy",
+   "arch": "noarch",
+   "atoms": [
+    "python313-dnspython3",
+    "python313-instapush",
+    "python313-rocketchat-API",
+    "python313-sleekxmpp",
+    "python313-telegram-send"
+   ]
+  },
+  {
+   "name": "python313-numcodecs",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-pcodec",
+    "python313-zfpy"
+   ]
+  },
+  {
+   "name": "python313-nwdiag",
+   "arch": "noarch",
+   "atoms": [
+    "python313-nose"
+   ]
+  },
+  {
+   "name": "python313-ocrmypdf",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx",
+    "python313-sphinx-rtd-theme"
+   ]
+  },
+  {
+   "name": "python313-openTSNE",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-hnswlib",
+    "python313-pynndescent"
+   ]
+  },
+  {
+   "name": "python313-pcodedmp",
+   "arch": "noarch",
+   "atoms": [
+    "python313-win_unicode_console"
+   ]
+  },
+  {
+   "name": "python313-pegen",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flask",
+    "python313-flask-wtf",
+    "python313-sphinx",
+    "python313-sphinx-copybutton"
+   ]
+  },
+  {
+   "name": "python313-photutils",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-rasterio"
+   ]
+  },
+  {
+   "name": "python313-pillow-heif",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-pillow-heif-doc"
+   ]
+  },
+  {
+   "name": "python313-pillow-jxl-plugin",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-cmake"
+   ]
+  },
+  {
+   "name": "python313-pplpy",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-prance",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flex"
+   ]
+  },
+  {
+   "name": "python313-primecountpy",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-myst_parser",
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-psygnal",
+   "arch": "noarch",
+   "atoms": [
+    "python313-qtpy"
+   ]
+  },
+  {
+   "name": "python313-pydata-sphinx-theme",
+   "arch": "noarch",
+   "atoms": [
+    "python313-codecov"
+   ]
+  },
+  {
+   "name": "python313-pymisp",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pydeep",
+    "python313-pymisp-doc"
+   ]
+  },
+  {
+   "name": "python313-pymongo",
+   "arch": "x86_64",
+   "atoms": [
+    "mongodb"
+   ]
+  },
+  {
+   "name": "python313-pynput",
+   "arch": "noarch",
+   "atoms": [
+    "python313-enum34",
+    "python313-pyobjc-framework-ApplicationServices",
+    "python313-pyobjc-framework-Quartz"
+   ]
+  },
+  {
+   "name": "python313-pyocr",
+   "arch": "noarch",
+   "atoms": [
+    "cuneiform"
+   ]
+  },
+  {
+   "name": "python313-pypi-attestations",
+   "arch": "noarch",
+   "atoms": [
+    "python313-interrogate",
+    "python313-pdoc",
+    "python313-types-html5lib"
+   ]
+  },
+  {
+   "name": "python313-pyproject-parser",
+   "arch": "noarch",
+   "atoms": [
+    "python313-readme-renderer"
+   ]
+  },
+  {
+   "name": "python313-pyqtgraph",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cupy"
+   ]
+  },
+  {
+   "name": "python313-pytest-djangoapp",
+   "arch": "noarch",
+   "atoms": [
+    "python313-ipdb"
+   ]
+  },
+  {
+   "name": "python313-pytest-flake8",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pytest-checkdocs",
+    "python313-pytest-enabler",
+    "python313-pytest-ruff",
+    "python313-sphinx",
+    "python313-sphinx-lint"
+   ]
+  },
+  {
+   "name": "python313-pytest-home",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pytest-checkdocs",
+    "python313-pytest-enabler",
+    "python313-pytest-ruff",
+    "python313-sphinx",
+    "python313-sphinx-lint"
+   ]
+  },
+  {
+   "name": "python313-python-doi",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-python-ipware",
+   "arch": "noarch",
+   "atoms": [
+    "python313-coveralls"
+   ]
+  },
+  {
+   "name": "python313-pyvo",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pillow",
+    "python313-sphinx-astropy"
+   ]
+  },
+  {
+   "name": "python313-pywbem",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pywebmtools"
+   ]
+  },
+  {
+   "name": "python313-pywinrm",
+   "arch": "noarch",
+   "atoms": [
+    "python313-requests-credssp"
+   ]
+  },
+  {
+   "name": "python313-quimb",
+   "arch": "noarch",
+   "atoms": [
+    "python313-petsc4py",
+    "python313-slepc4py"
+   ]
+  },
+  {
+   "name": "python313-requests-cache",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mongodb",
+    "python313-pyyaml"
+   ]
+  },
+  {
+   "name": "python313-resampy",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-rnginline",
+   "arch": "noarch",
+   "atoms": [
+    "python313-mock"
+   ]
+  },
+  {
+   "name": "python313-rstcheck-core",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pyyaml",
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-salt",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-timelib"
+   ]
+  },
+  {
+   "name": "python313-scikit-dsp-comm",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pyrtlsdr"
+   ]
+  },
+  {
+   "name": "python313-scikit-image",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-SimpleITK",
+    "python313-pyamg"
+   ]
+  },
+  {
+   "name": "python313-screeninfo",
+   "arch": "noarch",
+   "atoms": [
+    "python313-dataclasses",
+    "python313-pyobjc-framework-Cocoa"
+   ]
+  },
+  {
+   "name": "python313-sglang",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-outlines",
+    "python313-py-spy",
+    "python313-smg-grpc-servicer"
+   ]
+  },
+  {
+   "name": "python313-simple-websocket",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-soundcloud-v2",
+   "arch": "noarch",
+   "atoms": [
+    "python313-coveralls",
+    "python313-pdoc"
+   ]
+  },
+  {
+   "name": "python313-sphinx-book-theme",
+   "arch": "noarch",
+   "atoms": [
+    "python313-ablog",
+    "python313-myst-nb",
+    "python313-myst_nb",
+    "python313-sphinx-copybutton",
+    "python313-sphinx-thebe",
+    "python313-sphinx-togglebutton",
+    "python313-sphinx_thebe",
+    "python313-sphinxcontrib-bibtex",
+    "python313-web-compile"
+   ]
+  },
+  {
+   "name": "python313-sphinx-design",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx-immaterial",
+    "python313-sphinx-rtd-theme"
+   ]
+  },
+  {
+   "name": "python313-sphinxcontrib-copybutton",
+   "arch": "noarch",
+   "atoms": [
+    "python313-myst-nb",
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-sse-starlette",
+   "arch": "noarch",
+   "atoms": [
+    "python313-daphne"
+   ]
+  },
+  {
+   "name": "python313-stestr",
+   "arch": "noarch",
+   "atoms": [
+    "python313-subunit2sql"
+   ]
+  },
+  {
+   "name": "python313-sunpy",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-itables",
+    "python313-spiceypy"
+   ]
+  },
+  {
+   "name": "python313-sympy",
+   "arch": "noarch",
+   "atoms": [
+    "python313-symengine"
+   ]
+  },
+  {
+   "name": "python313-systemd",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-systemd-doc"
+   ]
+  },
+  {
+   "name": "python313-textdistance",
+   "arch": "noarch",
+   "atoms": [
+    "python313-distance",
+    "python313-python-Levenshtein",
+    "python313-pyxDamerauLevenshtein"
+   ]
+  },
+  {
+   "name": "python313-textual",
+   "arch": "noarch",
+   "atoms": [
+    "python313-tree-sitter-languages"
+   ]
+  },
+  {
+   "name": "python313-tifffile",
+   "arch": "noarch",
+   "atoms": [
+    "python313-kerchunk"
+   ]
+  },
+  {
+   "name": "python313-tinyhtml5",
+   "arch": "noarch",
+   "atoms": [
+    "python313-sphinx"
+   ]
+  },
+  {
+   "name": "python313-translate-toolkit",
+   "arch": "noarch",
+   "atoms": [
+    "python313-translate-toolkit-doc"
+   ]
+  },
+  {
+   "name": "python313-translate-toolkit-man",
+   "arch": "noarch",
+   "atoms": [
+    "python313-translate-toolkit-man-doc",
+    "python313-translate-toolkit-man-man"
+   ]
+  },
+  {
+   "name": "python313-uproot",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cupy",
+    "python313-hist"
+   ]
+  },
+  {
+   "name": "python313-valkey",
+   "arch": "noarch",
+   "atoms": [
+    "python313-PyOpenSSL"
+   ]
+  },
+  {
+   "name": "python313-versioningit",
+   "arch": "noarch",
+   "atoms": [
+    "python313-dataclasses"
+   ]
+  },
+  {
+   "name": "python313-watermark",
+   "arch": "noarch",
+   "atoms": [
+    "python313-py3nvml"
+   ]
+  },
+  {
+   "name": "python313-wheezy.template",
+   "arch": "x86_64",
+   "atoms": [
+    "python313-mock",
+    "python313-pytest-pep8"
+   ]
+  },
+  {
+   "name": "python313-xarray-accel",
+   "arch": "noarch",
+   "atoms": [
+    "python313-flox",
+    "python313-numbagg"
+   ]
+  },
+  {
+   "name": "python313-xarray-io",
+   "arch": "noarch",
+   "atoms": [
+    "python313-pydap"
+   ]
+  },
+  {
+   "name": "python313-xarray-viz",
+   "arch": "noarch",
+   "atoms": [
+    "python313-cartopy",
+    "python313-nc-time-axis"
+   ]
+  },
+  {
+   "name": "python313-zarr",
+   "arch": "noarch",
+   "atoms": [
+    "python313-ipytree"
+   ]
+  },
+  {
+   "name": "python314-Beaker",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pycryptopp"
+   ]
+  },
+  {
+   "name": "python314-CherryPy",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flup"
+   ]
+  },
+  {
+   "name": "python314-Paste",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flup"
+   ]
+  },
+  {
+   "name": "python314-PyOgg",
+   "arch": "noarch",
+   "atoms": [
+    "libvorbis"
+   ]
+  },
+  {
+   "name": "python314-RTFDE",
+   "arch": "noarch",
+   "atoms": [
+    "python314-extract_msg",
+    "python314-pdoc3"
+   ]
+  },
+  {
+   "name": "python314-SpeechRecognition",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pocketsphinx-python"
+   ]
+  },
+  {
+   "name": "python314-Sphinx",
+   "arch": "noarch",
+   "atoms": [
+    "python314-Sphinx-doc-man"
+   ]
+  },
+  {
+   "name": "python314-StrEnum",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-agent-client-protocol",
+   "arch": "noarch",
+   "atoms": [
+    "python314-logfire"
+   ]
+  },
+  {
+   "name": "python314-aiohttp",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-aiohttp-doc",
+    "python314-cChardet"
+   ]
+  },
+  {
+   "name": "python314-aiohttp_cors",
+   "arch": "noarch",
+   "atoms": [
+    "python314-aiohttp_cors-doc"
+   ]
+  },
+  {
+   "name": "python314-allpairspy",
+   "arch": "noarch",
+   "atoms": [
+    "python314-releasecmd"
+   ]
+  },
+  {
+   "name": "python314-altair",
+   "arch": "noarch",
+   "atoms": [
+    "python314-vega_datasets"
+   ]
+  },
+  {
+   "name": "python314-apache-libcloud",
+   "arch": "noarch",
+   "atoms": [
+    "python314-fastners",
+    "python314-pysphere"
+   ]
+  },
+  {
+   "name": "python314-apprise",
+   "arch": "noarch",
+   "atoms": [
+    "python314-PGPy",
+    "python314-gntp"
+   ]
+  },
+  {
+   "name": "python314-arviz-base",
+   "arch": "noarch",
+   "atoms": [
+    "python314-netcdf4"
+   ]
+  },
+  {
+   "name": "python314-astral",
+   "arch": "noarch",
+   "atoms": [
+    "python314-dataclasses"
+   ]
+  },
+  {
+   "name": "python314-asv",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-python-hglib"
+   ]
+  },
+  {
+   "name": "python314-audible",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-awkward",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-cupy"
+   ]
+  },
+  {
+   "name": "python314-aws-xray-sdk-all",
+   "arch": "noarch",
+   "atoms": [
+    "python314-aws-xray-sdk-Flask-SQLAlchemy",
+    "python314-aws-xray-sdk-aiobotocore"
+   ]
+  },
+  {
+   "name": "python314-azure-ai-ml",
+   "arch": "noarch",
+   "atoms": [
+    "python314-mldesigner"
+   ]
+  },
+  {
+   "name": "python314-azure-ai-projects",
+   "arch": "noarch",
+   "atoms": [
+    "python314-mldesigner"
+   ]
+  },
+  {
+   "name": "python314-beartype",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx",
+    "python314-sphinx-rtd-theme"
+   ]
+  },
+  {
+   "name": "python314-behave",
+   "arch": "noarch",
+   "atoms": [
+    "python314-argparse",
+    "python314-enum34",
+    "python314-importlib",
+    "python314-modernize",
+    "python314-ordereddict",
+    "python314-pathlib",
+    "python314-pycmd",
+    "python314-sphinx",
+    "python314-sphinx_bootstrap_theme",
+    "python314-traceback2"
+   ]
+  },
+  {
+   "name": "python314-commented-configparser",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flake8-pep585"
+   ]
+  },
+  {
+   "name": "python314-cotengra",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cotengrust",
+    "python314-kahypar",
+    "python314-optuna",
+    "python314-ray"
+   ]
+  },
+  {
+   "name": "python314-dask",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cityhash",
+    "python314-crick",
+    "python314-s3fs"
+   ]
+  },
+  {
+   "name": "python314-dask-image",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cupy"
+   ]
+  },
+  {
+   "name": "python314-django-taggit",
+   "arch": "noarch",
+   "atoms": [
+    "python314-django-taggit-lang"
+   ]
+  },
+  {
+   "name": "python314-django-tagulous",
+   "arch": "noarch",
+   "atoms": [
+    "python314-jasmine",
+    "python314-unidecode"
+   ]
+  },
+  {
+   "name": "python314-docker",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pywin32"
+   ]
+  },
+  {
+   "name": "python314-dparse",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pipenv"
+   ]
+  },
+  {
+   "name": "python314-drf-standardized-errors",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx",
+    "python314-tbump"
+   ]
+  },
+  {
+   "name": "python314-ecdsa",
+   "arch": "noarch",
+   "atoms": [
+    "python314-gmpy"
+   ]
+  },
+  {
+   "name": "python314-fastjsonschema",
+   "arch": "noarch",
+   "atoms": [
+    "python314-json-spec",
+    "python314-validictory"
+   ]
+  },
+  {
+   "name": "python314-flake8-noqa",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flake8-annotations",
+    "python314-flake8-bandit",
+    "python314-flake8-commas",
+    "python314-flake8-continuation",
+    "python314-flake8-datetimez",
+    "python314-flake8-literal",
+    "python314-flake8-modern-annotations",
+    "python314-flake8-pyproject",
+    "python314-flake8-requirements",
+    "python314-flake8-typechecking-import",
+    "python314-flake8-use-fstring"
+   ]
+  },
+  {
+   "name": "python314-flexx",
+   "arch": "noarch",
+   "atoms": [
+    "python314-vispy"
+   ]
+  },
+  {
+   "name": "python314-fsspec",
+   "arch": "noarch",
+   "atoms": [
+    "python314-adlfs",
+    "python314-dropboxdrivefs",
+    "python314-s3fs"
+   ]
+  },
+  {
+   "name": "python314-gcsfs",
+   "arch": "noarch",
+   "atoms": [
+    "dask"
+   ]
+  },
+  {
+   "name": "python314-grpcio",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-enum34",
+    "python314-futures"
+   ]
+  },
+  {
+   "name": "python314-gunicorn",
+   "arch": "noarch",
+   "atoms": [
+    "python314-gthread"
+   ]
+  },
+  {
+   "name": "python314-gwpy",
+   "arch": "noarch",
+   "atoms": [
+    "python314-inspiral-range"
+   ]
+  },
+  {
+   "name": "python314-holoviews",
+   "arch": "noarch",
+   "atoms": [
+    "python314-ibis-framework"
+   ]
+  },
+  {
+   "name": "python314-httpx2",
+   "arch": "noarch",
+   "atoms": [
+    "python314-brotli"
+   ]
+  },
+  {
+   "name": "python314-hvplot",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cartopy",
+    "python314-duckdb",
+    "python314-geoviews",
+    "python314-intake-parquet",
+    "python314-intake-xarray",
+    "python314-nbsite",
+    "python314-phantomjs",
+    "python314-rasterio",
+    "python314-s3fs",
+    "python314-scikit-mage",
+    "python314-spatialpandas"
+   ]
+  },
+  {
+   "name": "python314-imageio",
+   "arch": "noarch",
+   "atoms": [
+    "python314-simpleitk"
+   ]
+  },
+  {
+   "name": "python314-jaraco.mongodb",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cherrypy",
+    "python314-pytest-checkdocs",
+    "python314-pytest-enabler",
+    "python314-pytest-ruff",
+    "python314-sphinx",
+    "python314-sphinx-lint",
+    "python314-types-cachetools"
+   ]
+  },
+  {
+   "name": "python314-jaraco.test",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx",
+    "python314-sphinx-lint"
+   ]
+  },
+  {
+   "name": "python314-lalpulsar",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-lalpulsar-data"
+   ]
+  },
+  {
+   "name": "python314-lark",
+   "arch": "noarch",
+   "atoms": [
+    "python314-atomicwrites"
+   ]
+  },
+  {
+   "name": "python314-libeconf",
+   "arch": "noarch",
+   "atoms": [
+    "python314-libeconf-doc"
+   ]
+  },
+  {
+   "name": "python314-makefun",
+   "arch": "noarch",
+   "atoms": [
+    "python314-funcsigs"
+   ]
+  },
+  {
+   "name": "python314-mando",
+   "arch": "noarch",
+   "atoms": [
+    "python314-rst2ansi"
+   ]
+  },
+  {
+   "name": "python314-marshmallow",
+   "arch": "noarch",
+   "atoms": [
+    "python314-marshmallow-doc"
+   ]
+  },
+  {
+   "name": "python314-matrix-nio",
+   "arch": "noarch",
+   "atoms": [
+    "python314-atomicwrites",
+    "python314-dataclasses",
+    "python314-python-olm"
+   ]
+  },
+  {
+   "name": "python314-meshtastic",
+   "arch": "noarch",
+   "atoms": [
+    "python314-dbus-fast"
+   ]
+  },
+  {
+   "name": "python314-mkdocs",
+   "arch": "noarch",
+   "atoms": [
+    "python314-babel"
+   ]
+  },
+  {
+   "name": "python314-mkdocstrings",
+   "arch": "noarch",
+   "atoms": [
+    "python314-mkdocstrings-crystal",
+    "python314-mkdocstrings-python",
+    "python314-mkdocstrings-python-legacy"
+   ]
+  },
+  {
+   "name": "python314-moban",
+   "arch": "noarch",
+   "atoms": [
+    "python314-ansible",
+    "python314-gitfs2",
+    "python314-pypifs"
+   ]
+  },
+  {
+   "name": "python314-msgspec",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-pyyaml",
+    "python314-tomli_w"
+   ]
+  },
+  {
+   "name": "python314-nbconvert",
+   "arch": "noarch",
+   "atoms": [
+    "python314-nbconvert-latex",
+    "python314-qtwebengine-qt5"
+   ]
+  },
+  {
+   "name": "python314-nltk",
+   "arch": "noarch",
+   "atoms": [
+    "python314-gensim"
+   ]
+  },
+  {
+   "name": "python314-nogil",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-nogil-pip"
+   ]
+  },
+  {
+   "name": "python314-normflows",
+   "arch": "noarch",
+   "atoms": [
+    "python314-mkdocs-jupyter"
+   ]
+  },
+  {
+   "name": "python314-ntfy",
+   "arch": "noarch",
+   "atoms": [
+    "python314-dnspython3",
+    "python314-instapush",
+    "python314-rocketchat-API",
+    "python314-sleekxmpp",
+    "python314-telegram-send"
+   ]
+  },
+  {
+   "name": "python314-numcodecs",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-pcodec",
+    "python314-zfpy"
+   ]
+  },
+  {
+   "name": "python314-nwdiag",
+   "arch": "noarch",
+   "atoms": [
+    "python314-nose"
+   ]
+  },
+  {
+   "name": "python314-ocrmypdf",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx",
+    "python314-sphinx-rtd-theme"
+   ]
+  },
+  {
+   "name": "python314-openTSNE",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-hnswlib",
+    "python314-pynndescent"
+   ]
+  },
+  {
+   "name": "python314-pbs-installer",
+   "arch": "noarch",
+   "atoms": [
+    "python314-backports.zstd"
+   ]
+  },
+  {
+   "name": "python314-pcodedmp",
+   "arch": "noarch",
+   "atoms": [
+    "python314-win_unicode_console"
+   ]
+  },
+  {
+   "name": "python314-pegen",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flask",
+    "python314-flask-wtf",
+    "python314-sphinx",
+    "python314-sphinx-copybutton"
+   ]
+  },
+  {
+   "name": "python314-photutils",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-rasterio"
+   ]
+  },
+  {
+   "name": "python314-pillow-heif",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-pillow-heif-doc"
+   ]
+  },
+  {
+   "name": "python314-pillow-jxl-plugin",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-cmake"
+   ]
+  },
+  {
+   "name": "python314-pplpy",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-prance",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flex"
+   ]
+  },
+  {
+   "name": "python314-primecountpy",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-myst_parser",
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-psygnal",
+   "arch": "noarch",
+   "atoms": [
+    "python314-qtpy"
+   ]
+  },
+  {
+   "name": "python314-pydata-sphinx-theme",
+   "arch": "noarch",
+   "atoms": [
+    "python314-codecov"
+   ]
+  },
+  {
+   "name": "python314-pymisp",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pydeep",
+    "python314-pymisp-doc"
+   ]
+  },
+  {
+   "name": "python314-pymongo",
+   "arch": "x86_64",
+   "atoms": [
+    "mongodb"
+   ]
+  },
+  {
+   "name": "python314-pynput",
+   "arch": "noarch",
+   "atoms": [
+    "python314-enum34",
+    "python314-pyobjc-framework-ApplicationServices",
+    "python314-pyobjc-framework-Quartz"
+   ]
+  },
+  {
+   "name": "python314-pyocr",
+   "arch": "noarch",
+   "atoms": [
+    "cuneiform"
+   ]
+  },
+  {
+   "name": "python314-pypi-attestations",
+   "arch": "noarch",
+   "atoms": [
+    "python314-interrogate",
+    "python314-pdoc",
+    "python314-types-html5lib"
+   ]
+  },
+  {
+   "name": "python314-pyproject-parser",
+   "arch": "noarch",
+   "atoms": [
+    "python314-readme-renderer"
+   ]
+  },
+  {
+   "name": "python314-pyqtgraph",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cupy"
+   ]
+  },
+  {
+   "name": "python314-pytest-djangoapp",
+   "arch": "noarch",
+   "atoms": [
+    "python314-ipdb"
+   ]
+  },
+  {
+   "name": "python314-pytest-flake8",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pytest-checkdocs",
+    "python314-pytest-enabler",
+    "python314-pytest-ruff",
+    "python314-sphinx",
+    "python314-sphinx-lint"
+   ]
+  },
+  {
+   "name": "python314-pytest-home",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pytest-checkdocs",
+    "python314-pytest-enabler",
+    "python314-pytest-ruff",
+    "python314-sphinx",
+    "python314-sphinx-lint"
+   ]
+  },
+  {
+   "name": "python314-pytest-qt",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pyside6"
+   ]
+  },
+  {
+   "name": "python314-python-doi",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-python-ipware",
+   "arch": "noarch",
+   "atoms": [
+    "python314-coveralls"
+   ]
+  },
+  {
+   "name": "python314-pyvo",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pillow",
+    "python314-sphinx-astropy"
+   ]
+  },
+  {
+   "name": "python314-pywbem",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pywebmtools"
+   ]
+  },
+  {
+   "name": "python314-pywinrm",
+   "arch": "noarch",
+   "atoms": [
+    "python314-requests-credssp"
+   ]
+  },
+  {
+   "name": "python314-quimb",
+   "arch": "noarch",
+   "atoms": [
+    "python314-petsc4py",
+    "python314-slepc4py"
+   ]
+  },
+  {
+   "name": "python314-requests-cache",
+   "arch": "noarch",
+   "atoms": [
+    "python314-mongodb",
+    "python314-pyyaml"
+   ]
+  },
+  {
+   "name": "python314-resampy",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-rnginline",
+   "arch": "noarch",
+   "atoms": [
+    "python314-mock"
+   ]
+  },
+  {
+   "name": "python314-rstcheck-core",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pyyaml",
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-salt",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-timelib"
+   ]
+  },
+  {
+   "name": "python314-scikit-dsp-comm",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pyrtlsdr"
+   ]
+  },
+  {
+   "name": "python314-scikit-image",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-SimpleITK",
+    "python314-pyamg"
+   ]
+  },
+  {
+   "name": "python314-screeninfo",
+   "arch": "noarch",
+   "atoms": [
+    "python314-dataclasses",
+    "python314-pyobjc-framework-Cocoa"
+   ]
+  },
+  {
+   "name": "python314-sglang",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-outlines",
+    "python314-py-spy",
+    "python314-smg-grpc-servicer"
+   ]
+  },
+  {
+   "name": "python314-simple-websocket",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-soundcloud-v2",
+   "arch": "noarch",
+   "atoms": [
+    "python314-coveralls",
+    "python314-pdoc"
+   ]
+  },
+  {
+   "name": "python314-sphinx-book-theme",
+   "arch": "noarch",
+   "atoms": [
+    "python314-ablog",
+    "python314-myst-nb",
+    "python314-myst_nb",
+    "python314-sphinx-copybutton",
+    "python314-sphinx-thebe",
+    "python314-sphinx-togglebutton",
+    "python314-sphinx_thebe",
+    "python314-sphinxcontrib-bibtex",
+    "python314-web-compile"
+   ]
+  },
+  {
+   "name": "python314-sphinx-design",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx-immaterial",
+    "python314-sphinx-rtd-theme"
+   ]
+  },
+  {
+   "name": "python314-sphinxcontrib-copybutton",
+   "arch": "noarch",
+   "atoms": [
+    "python314-myst-nb",
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-sse-starlette",
+   "arch": "noarch",
+   "atoms": [
+    "python314-daphne"
+   ]
+  },
+  {
+   "name": "python314-stestr",
+   "arch": "noarch",
+   "atoms": [
+    "python314-subunit2sql"
+   ]
+  },
+  {
+   "name": "python314-sunpy",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-itables",
+    "python314-spiceypy"
+   ]
+  },
+  {
+   "name": "python314-sympy",
+   "arch": "noarch",
+   "atoms": [
+    "python314-symengine"
+   ]
+  },
+  {
+   "name": "python314-systemd",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-systemd-doc"
+   ]
+  },
+  {
+   "name": "python314-textdistance",
+   "arch": "noarch",
+   "atoms": [
+    "python314-distance",
+    "python314-python-Levenshtein",
+    "python314-pyxDamerauLevenshtein"
+   ]
+  },
+  {
+   "name": "python314-textual",
+   "arch": "noarch",
+   "atoms": [
+    "python314-tree-sitter-languages"
+   ]
+  },
+  {
+   "name": "python314-tifffile",
+   "arch": "noarch",
+   "atoms": [
+    "python314-kerchunk"
+   ]
+  },
+  {
+   "name": "python314-tinyhtml5",
+   "arch": "noarch",
+   "atoms": [
+    "python314-sphinx"
+   ]
+  },
+  {
+   "name": "python314-translate-toolkit",
+   "arch": "noarch",
+   "atoms": [
+    "python314-translate-toolkit-doc"
+   ]
+  },
+  {
+   "name": "python314-translate-toolkit-man",
+   "arch": "noarch",
+   "atoms": [
+    "python314-translate-toolkit-man-doc",
+    "python314-translate-toolkit-man-man"
+   ]
+  },
+  {
+   "name": "python314-uproot",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cupy",
+    "python314-hist"
+   ]
+  },
+  {
+   "name": "python314-valkey",
+   "arch": "noarch",
+   "atoms": [
+    "python314-PyOpenSSL"
+   ]
+  },
+  {
+   "name": "python314-versioningit",
+   "arch": "noarch",
+   "atoms": [
+    "python314-dataclasses"
+   ]
+  },
+  {
+   "name": "python314-watermark",
+   "arch": "noarch",
+   "atoms": [
+    "python314-py3nvml"
+   ]
+  },
+  {
+   "name": "python314-wheezy.template",
+   "arch": "x86_64",
+   "atoms": [
+    "python314-mock",
+    "python314-pytest-pep8"
+   ]
+  },
+  {
+   "name": "python314-xarray-accel",
+   "arch": "noarch",
+   "atoms": [
+    "python314-flox",
+    "python314-numbagg"
+   ]
+  },
+  {
+   "name": "python314-xarray-io",
+   "arch": "noarch",
+   "atoms": [
+    "python314-pydap"
+   ]
+  },
+  {
+   "name": "python314-xarray-viz",
+   "arch": "noarch",
+   "atoms": [
+    "python314-cartopy",
+    "python314-nc-time-axis"
+   ]
+  },
+  {
+   "name": "python314-zarr",
+   "arch": "noarch",
+   "atoms": [
+    "python314-ipytree"
+   ]
+  },
+  {
+   "name": "python315",
+   "arch": "x86_64",
+   "atoms": [
+    "python315-pip"
+   ]
+  },
+  {
+   "name": "python315-nogil",
+   "arch": "x86_64",
+   "atoms": [
+    "python315-nogil-pip"
+   ]
+  },
+  {
+   "name": "python316",
+   "arch": "x86_64",
+   "atoms": [
+    "python316-pip"
+   ]
+  },
+  {
+   "name": "python316-nogil",
+   "arch": "x86_64",
+   "atoms": [
+    "python316-nogil-pip"
+   ]
+  },
+  {
+   "name": "qbittorrent",
+   "arch": "x86_64",
+   "atoms": [
+    "python3%{_pyalt}"
+   ]
+  },
+  {
+   "name": "qgis",
+   "arch": "x86_64",
+   "atoms": [
+    "saga-gis"
+   ]
+  },
+  {
+   "name": "qmk_hid",
+   "arch": "x86_64",
+   "atoms": [
+    "python-qmk_gui"
+   ]
+  },
+  {
+   "name": "rapid-photo-downloader",
+   "arch": "noarch",
+   "atoms": [
+    "python3-pyheif"
+   ]
+  },
+  {
+   "name": "regexploit",
+   "arch": "noarch",
+   "atoms": [
+    "node"
+   ]
+  },
+  {
+   "name": "reproducible-faketools-dettrace",
+   "arch": "noarch",
+   "atoms": [
+    "dettrace"
+   ]
+  },
+  {
+   "name": "riff",
+   "arch": "x86_64",
+   "atoms": [
+    "moor"
+   ]
+  },
+  {
+   "name": "ristretto",
+   "arch": "x86_64",
+   "atoms": [
+    "webp-pixbuf-loader"
+   ]
+  },
+  {
+   "name": "robinhood",
+   "arch": "x86_64",
+   "atoms": [
+    "mysql-server-devel"
+   ]
+  },
+  {
+   "name": "rocm-opencl",
+   "arch": "x86_64",
+   "atoms": [
+    "LibOpenCL1"
+   ]
+  },
+  {
+   "name": "roundcubemail",
+   "arch": "noarch",
+   "atoms": [
+    "php-pear-Crypt_GPG"
+   ]
+  },
+  {
+   "name": "rpmconf",
+   "arch": "noarch",
+   "atoms": [
+    "diffuse"
+   ]
+  },
+  {
+   "name": "rpmorphan",
+   "arch": "noarch",
+   "atoms": [
+    "perl-Curses-UI",
+    "perl-RPM2",
+    "perl-URPM"
+   ]
+  },
+  {
+   "name": "rusty-teams",
+   "arch": "x86_64",
+   "atoms": [
+    "vulkan-loader"
+   ]
+  },
+  {
+   "name": "s390-tools",
+   "arch": "x86_64",
+   "atoms": [
+    "s390-tools-genprotimg-data"
+   ]
+  },
+  {
+   "name": "saphanabootstrap-formula",
+   "arch": "noarch",
+   "atoms": [
+    "prometheus-hanadb_exporter"
+   ]
+  },
+  {
+   "name": "sapstartsrv-resource-agents",
+   "arch": "noarch",
+   "atoms": [
+    "supportutils-plugin-ha-sap"
+   ]
+  },
+  {
+   "name": "seamonkey",
+   "arch": "x86_64",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "simplescreenrecorder",
+   "arch": "x86_64",
+   "atoms": [
+    "libssr-glinject-32bit"
+   ]
+  },
+  {
+   "name": "simutrans",
+   "arch": "x86_64",
+   "atoms": [
+    "simutrans-pak128",
+    "simutrans-pak128-german",
+    "simutrans-pak64"
+   ]
+  },
+  {
+   "name": "smplayer",
+   "arch": "x86_64",
+   "atoms": [
+    "smplayer-skins",
+    "smplayer-themes"
+   ]
+  },
+  {
+   "name": "soundconverter",
+   "arch": "x86_64",
+   "atoms": [
+    "gstreamer-plugins-bad-orig-addon",
+    "gstreamer-plugins-ugly-orig-addon"
+   ]
+  },
+  {
+   "name": "spotify-qt",
+   "arch": "x86_64",
+   "atoms": [
+    "librespot"
+   ]
+  },
+  {
+   "name": "spyder",
+   "arch": "noarch",
+   "atoms": [
+    "spyder-line-profiler",
+    "spyder-memory-profiler",
+    "spyder-notebook",
+    "spyder-terminal",
+    "spyder-unittest"
+   ]
+  },
+  {
+   "name": "stockfish",
+   "arch": "x86_64",
+   "atoms": [
+    "xboard"
+   ]
+  },
+  {
+   "name": "suil-plugin-x11",
+   "arch": "x86_64",
+   "atoms": [
+    "libX116"
+   ]
+  },
+  {
+   "name": "supervisor",
+   "arch": "noarch",
+   "atoms": [
+    "python3-cElementTree"
+   ]
+  },
+  {
+   "name": "suse-prime",
+   "arch": "noarch",
+   "atoms": [
+    "nvidia_driver"
+   ]
+  },
+  {
+   "name": "suse-xsl-stylesheets",
+   "arch": "noarch",
+   "atoms": [
+    "agfa-fonts"
+   ]
+  },
+  {
+   "name": "susefirewall2-to-firewalld",
+   "arch": "noarch",
+   "atoms": [
+    "SuSEfirewall2"
+   ]
+  },
+  {
+   "name": "suseprime-appindicator",
+   "arch": "noarch",
+   "atoms": [
+    "xfce4-indicator-plugin"
+   ]
+  },
+  {
+   "name": "sword",
+   "arch": "x86_64",
+   "atoms": [
+    "sword-bible",
+    "sword-commentary",
+    "sword-frontend"
+   ]
+  },
+  {
+   "name": "systemd-default-settings-branding-SLE",
+   "arch": "noarch",
+   "atoms": [
+    "branding-SLE"
+   ]
+  },
+  {
+   "name": "systemd-default-settings-branding-SLE-Micro",
+   "arch": "noarch",
+   "atoms": [
+    "branding-SLE-Micro"
+   ]
+  },
+  {
+   "name": "systemd-presets-branding-Aeon",
+   "arch": "noarch",
+   "atoms": [
+    "branding-MicroOS"
+   ]
+  },
+  {
+   "name": "systemd-presets-branding-Kalpa",
+   "arch": "noarch",
+   "atoms": [
+    "systemd-presets"
+   ]
+  },
+  {
+   "name": "systemd-presets-branding-MicroOS",
+   "arch": "noarch",
+   "atoms": [
+    "branding-MicroOS"
+   ]
+  },
+  {
+   "name": "tennebon-dynamic-wallpaper",
+   "arch": "noarch",
+   "atoms": [
+    "openSUSE-dynamic-wallpaper"
+   ]
+  },
+  {
+   "name": "texlive-amstex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-bibtex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-bibtex8-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-bibtexperllibs-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-bibtexu-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-chktex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-cluttex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-context",
+   "arch": "noarch",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-context-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-context-legacy-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-detex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-exceltex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-fig4latex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-git-latexdiff-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-gregoriotex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-hitex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-jadetex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-kotex-utils-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex-bin",
+   "arch": "noarch",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex-bin-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex-bin-dev-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex-git-log-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex-papersize-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex2man-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latex2nemeth-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latexdiff-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latexfileversion-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latexindent-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latexmk-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-latexpand-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-light-latex-make-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-luahbtex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-luajittex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-luatex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-mkjobtexmf-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-mltex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-musixtex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-omegaware-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended",
+    "texlive-collection-omega"
+   ]
+  },
+  {
+   "name": "texlive-optex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-optexcount-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-pdflatexpicscale-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-pdftex",
+   "arch": "noarch",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-pdftex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-pdftex-quiet-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-perltex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-platex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-ptex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-ptex-fontmaps-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-ptex2pdf-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-pygmentex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-pythontex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-runtexfile-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-runtexshebang-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-scripts-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-scripts-extra-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-seetexk-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-sqltex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-synctex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-tex",
+   "arch": "noarch",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-tex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-tex4ebook-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-tex4ht-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texaccents-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texblend-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texcount-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texdef-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texdiff-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texdirflatten-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texdoc-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texdoctk-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texfindpkg-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texfot-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texliveonfly-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texloganalyser-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texlogfilter-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texlogsieve-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texosquery-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texplate-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texsis-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-texware-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-tpic2pdftex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-uplatex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-uptex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-xelatex-dev-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-xetex",
+   "arch": "noarch",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-xetex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended"
+   ]
+  },
+  {
+   "name": "texlive-xmltex-bin",
+   "arch": "x86_64",
+   "atoms": [
+    "texlive-collection-genericrecommended",
+    "texlive-collection-htmlxml"
+   ]
+  },
+  {
+   "name": "tor",
+   "arch": "x86_64",
+   "atoms": [
+    "torsocks"
+   ]
+  },
+  {
+   "name": "totem-plugins",
+   "arch": "x86_64",
+   "atoms": [
+    "gromit"
+   ]
+  },
+  {
+   "name": "tree-sitter-bash",
+   "arch": "x86_64",
+   "atoms": [
+    "python-tree-sitter"
+   ]
+  },
+  {
+   "name": "tumbler-lang",
+   "arch": "noarch",
+   "atoms": [
+    "bundle-lang-other"
+   ]
+  },
+  {
+   "name": "tvmc",
+   "arch": "x86_64",
+   "atoms": [
+    "python3-onnx"
+   ]
+  },
+  {
+   "name": "unknown-horizons",
+   "arch": "noarch",
+   "atoms": [
+    "python3-pyenet"
+   ]
+  },
+  {
+   "name": "upmpdcli-uprcl",
+   "arch": "noarch",
+   "atoms": [
+    "recoll"
+   ]
+  },
+  {
+   "name": "uranium-lulzbot",
+   "arch": "x86_64",
+   "atoms": [
+    "python3-numpy-stl"
+   ]
+  },
+  {
+   "name": "urh",
+   "arch": "x86_64",
+   "atoms": [
+    "rfcat"
+   ]
+  },
+  {
+   "name": "v4l2loopback-kmp-default",
+   "arch": "x86_64",
+   "atoms": [
+    "v4l2loopback"
+   ]
+  },
+  {
+   "name": "v4l2loopback-kmp-longterm",
+   "arch": "x86_64",
+   "atoms": [
+    "v4l2loopback"
+   ]
+  },
+  {
+   "name": "vala-panel",
+   "arch": "x86_64",
+   "atoms": [
+    "vala-panel-plugin-appmenu"
+   ]
+  },
+  {
+   "name": "velociraptor",
+   "arch": "x86_64",
+   "atoms": [
+    "auditd"
+   ]
+  },
+  {
+   "name": "velociraptor-client",
+   "arch": "x86_64",
+   "atoms": [
+    "auditd"
+   ]
+  },
+  {
+   "name": "vlc-noX",
+   "arch": "x86_64",
+   "atoms": [
+    "libdvdcss",
+    "vlc-codecs"
+   ]
+  },
+  {
+   "name": "vokoscreenNG",
+   "arch": "x86_64",
+   "atoms": [
+    "gstreamer-plugins-bad-orig-addon",
+    "gstreamer-plugins-ugly-orig-addon"
+   ]
+  },
+  {
+   "name": "wallstreet",
+   "arch": "noarch",
+   "atoms": [
+    "ticker"
+   ]
+  },
+  {
+   "name": "warzone2100",
+   "arch": "x86_64",
+   "atoms": [
+    "warzone2100-movies"
+   ]
+  },
+  {
+   "name": "wayfire",
+   "arch": "x86_64",
+   "atoms": [
+    "wayfire-config-manager"
+   ]
+  },
+  {
+   "name": "wine-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "alsa-plugins-32bit"
+   ]
+  },
+  {
+   "name": "wine-gecko",
+   "arch": "noarch",
+   "atoms": [
+    "wine-snapshot"
+   ]
+  },
+  {
+   "name": "wine-staging-32bit",
+   "arch": "x86_64",
+   "atoms": [
+    "alsa-plugins-32bit"
+   ]
+  },
+  {
+   "name": "wl-clipboard",
+   "arch": "x86_64",
+   "atoms": [
+    "mailcap"
+   ]
+  },
+  {
+   "name": "wl-clipboard-rs",
+   "arch": "x86_64",
+   "atoms": [
+    "mailcap"
+   ]
+  },
+  {
+   "name": "xdm",
+   "arch": "x86_64",
+   "atoms": [
+    "dbus-1-x11"
+   ]
+  },
+  {
+   "name": "xfce4-clipman-plugin",
+   "arch": "x86_64",
+   "atoms": [
+    "xfce4-clipman-plugin-doc"
+   ]
+  },
+  {
+   "name": "xfce4-panel-profiles",
+   "arch": "noarch",
+   "atoms": [
+    "xfce4-panel-profiles-lang"
+   ]
+  },
+  {
+   "name": "xfce4-screensaver",
+   "arch": "x86_64",
+   "atoms": [
+    "xfce4-screensaver-lang"
+   ]
+  },
+  {
+   "name": "xfce4-sensors-plugin",
+   "arch": "x86_64",
+   "atoms": [
+    "hddtemp"
+   ]
+  },
+  {
+   "name": "xfce4-session",
+   "arch": "x86_64",
+   "atoms": [
+    "xfce4-session-doc"
+   ]
+  },
+  {
+   "name": "xfwm4",
+   "arch": "x86_64",
+   "atoms": [
+    "xfwm4-themes"
+   ]
+  },
+  {
+   "name": "xorg-x11",
+   "arch": "noarch",
+   "atoms": [
+    "fslsfonts",
+    "fstobdf",
+    "lbxproxy",
+    "proxymngr",
+    "rstart",
+    "showfont",
+    "xfindproxy",
+    "xfs",
+    "xfsinfo",
+    "xfwp",
+    "xplsprinters",
+    "xprehashprinterlist",
+    "xrx",
+    "xtrap"
+   ]
+  },
+  {
+   "name": "xournalpp",
+   "arch": "x86_64",
+   "atoms": [
+    "webp-pixbuf-loader"
+   ]
+  },
+  {
+   "name": "xpadneo-kmp-default",
+   "arch": "x86_64",
+   "atoms": [
+    "xpadneo-autoload"
+   ]
+  },
+  {
+   "name": "xpadneo-kmp-longterm",
+   "arch": "x86_64",
+   "atoms": [
+    "xpadneo-autoload"
+   ]
+  },
+  {
+   "name": "yazi",
+   "arch": "x86_64",
+   "atoms": [
+    "poppler"
+   ]
+  },
+  {
+   "name": "zabbix-ui",
+   "arch": "noarch",
+   "atoms": [
+    "php8-mysqli"
+   ]
+  },
+  {
+   "name": "zim",
+   "arch": "noarch",
+   "atoms": [
+    "bzr"
+   ]
+  },
+  {
+   "name": "patterns-non_oss_opt",
+   "arch": "x86_64",
+   "atoms": [
+    "FZFangSong",
+    "FZHeiTi",
+    "FZKaiTi",
+    "FZKaiTiB",
+    "FZMingTiB",
+    "FZSongTi",
+    "acroread",
+    "iscan-firmware"
+   ]
+  }
+ ],
+ "conditional_declarants": [
+  {
+   "name": "libcontainers-common",
+   "arch": "noarch",
+   "atoms": [
+    "libcontainers-policy-openSUSE"
+   ]
+  },
+  {
+   "name": "patterns-base-base",
+   "arch": "x86_64",
+   "atoms": [
+    "system-group-trusted"
+   ]
+  },
+  {
+   "name": "plasma6-workspace",
+   "arch": "x86_64",
+   "atoms": [
+    "appmenu-gtk2-module",
+    "appmenu-gtk3-module"
+   ]
+  },
+  {
+   "name": "python314-urllib3",
+   "arch": "noarch",
+   "atoms": [
+    "python314-backports.zstd"
+   ]
+  }
+ ],
  "conditional_examples": [
   [
    "libcontainers-common",

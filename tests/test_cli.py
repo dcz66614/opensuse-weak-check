@@ -265,6 +265,30 @@ class EvalTest(unittest.TestCase):
             conditional_dead_plain('(deadpkg if foo)', U), ['deadpkg'])
 
 
+    def test_r5_parser_fail_closed_h1_h4(self):
+        # H1 unbalanced parens around single live atom; H2 leading
+        # comparator must not eat atom; H3 comparator residue is not
+        # a dead plain atom; H4 empty/double-comparator malformed.
+        for expr in ('(foo', 'foo)', '((foo)', '(foo))', '', '()',
+                     '>= foo', 'foo >= >= 1', 'foo>=1.0>=2', '>=1.0'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertFalse(sat, expr)
+            self.assertNotIn('>=', dead, expr)
+            self.assertFalse(any(is_plain(a) and a[0].isdigit()
+                                 for a in dead), expr)
+        self.assertEqual(eval_expr('deadpkg >=', U)[1], ['deadpkg'])
+        self.assertEqual(eval_expr('>= foo', U)[2], ['foo'])
+
+    def test_r5_conditional_masked_per_atom(self):
+        # Masked dead inside unsat branch excluded; joint dead count.
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or foo) and dead2) if bar', U), ['dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and dead2) if bar)', U), ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or foo) and modalias(x)) if bar', U), [])
+
+
 class KindTest(unittest.TestCase):
     def test_plain(self):
         self.assertEqual(atom_kind('deadpkg'), 'plain-name')

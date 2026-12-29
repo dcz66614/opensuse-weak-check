@@ -31,7 +31,8 @@ Supplements triggers are solver-native and excluded from genuine by
 design; never quote raw F without that exclusion. Namespace atoms
 (139/102) are ordinary capability namespaces, one kind colon or not.
 Patterns declarants: 70/149 genuine, 507 atoms; non-pattern genuine
-663/15,597. Categories: cupy 8 declarants (6 only; GPU-optional Suggests,
+663/15,597. Categories: cupy 8 declarants (6 only; GPU-optional, 4 Suggests +
+4 Recommends,
 unresolved external-CUDA category, census sensitivity excluding
 cupy-only 727/15,746), sphinx 46 (segment filter: pocketsphinx
 excluded, Sphinx-doc-man included), -32bit 246
@@ -39,8 +40,9 @@ atoms but only 26 declarants.
 Hard plain-name dead census 2/15,746, both the intentional
 `this-is-only-for-build-envs` sentinel (apparent hard rot 0).
 Conditional rot (dead plain target in triggered if/unless/else
-branch, masked alternatives excluded): 4/15,746 census upper bound
-(at least 3 name-reachable; product(openSUSE) is live in frame, only
-the python314 version gate may not fire), 0 pilot/main, separate.
+branch, masked alternatives excluded per atom): 4/15,746 census
+upper bound, disjoint from genuine 733 (union 737); exactly 3
+name-reachable in snapshot, python314 version gate does not fire
+(frame 3.14.11), 0 pilot/main, separate.
 Packman audit: 14/733 genuine declarants fully explained;
 sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.

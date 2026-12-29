@@ -103,3 +103,24 @@ r4 review corrections (2026-12-29, estimand/headline unchanged):
    classification, not dead[:10] summary rows (pilot max 463).
    Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
    Tests 55.
+
+r5 review corrections (2026-12-29, CONDITIONAL PASS conditions,
+estimand/headline unchanged):
+1. Parser fail-closed H1-H4: no single-atom shortcut (unbalanced
+   parentheses around one atom fail closed); leading/operator-
+   adjacent spaced comparator never eats the following atom;
+   comparator residue (bare/double comparator, stranded version
+   token) is malformed and never a dead plain atom; empty
+   expression fails closed.
+2. cupy docs: 8 declarants are 4 Suggests + 4 Recommends
+   (awkward/pyqtgraph Recommend), not all Suggests.
+3. Conditional masked check is per atom: masked dead inside an
+   otherwise unsatisfiable branch excluded, jointly dead atoms
+   both count. Census conditional unchanged (4).
+4. summary.json now ships genuine_declarants (733) and
+   conditional_declarants (4) lists, verify-checked for equality.
+5. Conditional wording: 4 disjoint from genuine 733 (union 737),
+   exactly 3 name-reachable in snapshot; python314-urllib3 version
+   gate does not fire here (frame 3.14.11), not "may not fire".
+   Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
+   Tests 57.

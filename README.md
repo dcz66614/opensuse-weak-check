@@ -21,8 +21,8 @@ sentinel) for contrast. Modalias/packageand Supplements triggers
 Run: `python3 src/opensuse_weak_check.py raw`
 Verify: `python3 scripts/verify.py` · Tests:
 `python3 -m unittest discover -s tests`
-Conditional rot 4/15,746 census upper bound (separate from
-headline); Packman-fully-explained 14/733, sensitivity 719/15,746.
+Conditional rot 4/15,746 census upper bound, disjoint from
+genuine (union 737; exactly 3 name-reachable in snapshot); Packman-fully-explained 14/733, sensitivity 719/15,746.
 See RESULTS.md, TAXONOMY_AUDIT.md, PROTOCOL.md, BRIEF.md,
 EXTERNAL_AUDIT.json.
 Pre-review staging, not a passed release.

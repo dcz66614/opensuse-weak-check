@@ -158,6 +158,12 @@ ck('audit sphinx', r['audits']['sphinx'] == dict(
 ck('audit 32bit', r['audits']['bit32'] == dict(
     distinct_atoms=246, occurrences=259, declarants_any=26,
     declarants_only=24))
+ck('summary genuine_declarants 733',
+   s['genuine_declarants'] == r['genuine_declarants']
+   and len(s['genuine_declarants']) == 733)
+ck('summary conditional_declarants 4',
+   s['conditional_declarants'] == r['conditional_declarants']
+   and len(s['conditional_declarants']) == 4)
 ck('summary hard examples',
    s['hard_plain_examples'] == r['hard_plain_examples'])
 

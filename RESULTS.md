@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1/r2/r3/r4 review corrections
+NO-GO 2/36, which explicitly required this). r1-r5 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -106,7 +106,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 55/55 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 57/57 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -123,7 +123,8 @@ namespaces, not triggers. Raw F must never be quoted without the
 modalias/packageand exclusion.
 Named genuine categories (distinct atoms/occurrences/declarants
 any/only; segment filters, r4): cupy 2/8/8/6 (python313/314-cupy,
-all GPU-optional Suggests, no cupy anywhere in universe or
+GPU-optional weak deps (4 Suggests, 4 Recommends: awkward/
+  pyqtgraph Recommend, dask-image/uproot Suggest), no cupy in universe or
 Packman — unresolved category: possibly intentional external-CUDA
 targeting rather than rot; excluding cupy-only declarants census
 genuine is 727/15,746, and pilot genuine excluding the cupy-only
@@ -156,8 +157,11 @@ product(openSUSE) is provided in the frame (Leap-release and the
 SLES product atoms are absent, but the OR needs only one). Only
 python314-urllib3 is version-gated (`python314-base < 3.14`, but
 frame python314-base is 3.14.11, so that trigger does not fire in
-this snapshot). Conditional 4/15,746 is an upper bound with at
-least 3 name-reachable declarants.
+this snapshot). Conditional 4/15,746 is an upper bound: exactly 3 declarants
+are name-reachable in this snapshot and the python314-urllib3
+version gate does not fire here (frame python314-base 3.14.11);
+the 4 conditional declarants are disjoint from the 733 genuine
+(genuine-or-conditional 737).
 Hard-Requires context: raw unsat is dominated by file-path requires
 that primary Provides does not enumerate — not comparable. Plain-name
 hard-dead: pilot 0/36, main 0/240, census 2/15,746 (0.01%), vs

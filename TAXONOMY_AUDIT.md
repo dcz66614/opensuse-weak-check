@@ -34,7 +34,8 @@ conditional/version-gated (below), hardware-triggered masked
 (suse-prime modalias + nvidia_driver version marker; 1 of 733
 genuine declarants has no single pivotal dead plain atom).
 Named categories (distinct/occurrences/declarants any/only):
-cupy 2/8/8/6 (GPU-optional Suggests, unresolved external-CUDA
+cupy 2/8/8/6 (GPU-optional, 4 Suggests + 4 Recommends,
+unresolved external-CUDA
 category; excluding cupy-only census 727/15,746); sphinx
 24/78/46/24 (segment filter: pocketsphinx excluded, Sphinx-doc-man
 included, totals unchanged; python313/314-sphinx x22 each,
@@ -42,14 +43,14 @@ python3-Sphinx exists); -32bit 246/259/26/24 (patterns-*-32bit
 bundles inflate atoms). Patterns: 70/149 eligible genuine, 507
 atoms; non-pattern genuine 663/15,597.
 Conditional rot (satisfiable if/unless/else entries with dead plain
-triggered target, masked OR alternatives excluded): 4 census
+triggered target, masked alternatives excluded per atom): 4 census
 declarants, 5 atoms (appmenu-gtk2-module, appmenu-gtk3-module,
 libcontainers-policy-openSUSE, python314-backports.zstd,
 system-group-trusted), 0 in pilot/main; none in Packman.
 patterns-base-base trigger reachable (product(openSUSE) provided
-in frame); only python314-urllib3 version-gated
-(python314-base < 3.14 vs frame 3.14.11): 4 is an upper bound,
-at least 3 name-reachable.
+in frame); python314-urllib3 version gate does not fire in this
+snapshot (python314-base < 3.14 vs frame 3.14.11): 4 is an upper
+bound, exactly 3 name-reachable here, disjoint from genuine 733.
 Hard plain-name dead: 2/15,746, both the intentional sentinel
 `this-is-only-for-build-envs` (gettext-tools-mini, systemd-mini);
 apparent hard rot 0.

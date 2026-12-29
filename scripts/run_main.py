@@ -22,6 +22,8 @@ summary = dict(
     masked_genuine=r['masked_genuine'], cluster=r['cluster'],
     audits=r['audits'],
     genuine_dead_atoms=r['genuine_dead_atoms'],
+    genuine_declarants=r['genuine_declarants'],
+    conditional_declarants=r['conditional_declarants'],
     conditional_examples=r['conditional_examples'])
 with open(os.path.join(ROOT, 'summary.json'), 'w') as fh:
     json.dump(summary, fh, indent=1)

@@ -21,8 +21,9 @@ concentrate in the forward fields: Recommends 408/3,144 declarants
 (13.0\%) and Suggests 291/6,204 (4.7\%), against Enhances 3/468 and
 Supplements 54/6,565 (0.8\%). Conditional rot (dead plain target in a
 triggered \texttt{if}/\texttt{unless}/\texttt{else} branch, masked
-alternatives excluded) adds at most 4/15,746 census declarants
-outside the headline. A Packman external-repo audit fully explains
+alternatives excluded per atom) adds 4/15,746 census declarants
+disjoint from the headline genuine set (union 737/15,746);
+exactly 3 are name-reachable in this snapshot. A Packman external-repo audit fully explains
 14/733 genuine declarants (sensitivity 719/15,746, 4.6\%).
 Hard-Requires plain-name dead declarants are 2/15,746 (0.01\%), both
 the intentional \texttt{this-is-only-for-build-envs} sentinel.
@@ -140,7 +141,8 @@ only so: at least 99/15,746 (0.63\%) declarants are confirmed rot
 on droplist evidence alone, inside the 733 upper bound. Patterns meta-bundles are 70/149 eligible
 patterns genuine with 507 dead atoms; non-pattern genuine is
 663/15,597 (4.3\%). Named categories (segment filters): cupy 8 declarants (6 only;
-GPU-optional Suggests, unresolved external-CUDA category,
+GPU-optional, 4 Suggests and 4 Recommends, unresolved
+external-CUDA category,
 excluding cupy-only census genuine is 727/15,746), sphinx 46
 (24 only; segment filter excludes pocketsphinx and includes
 \texttt{Sphinx-doc-man}, totals unchanged;
@@ -154,9 +156,9 @@ census declarants (libcontainers-common, patterns-base-base,
 plasma6-workspace, python314-urllib3; five dead plain conditional
 atoms), giving genuine-or-conditional 737/15,746. The patterns-base-base
 trigger is reachable (\texttt{product(openSUSE)} is provided in
-the frame); only \texttt{python314-base < 3.14} against frame
-3.14.11 may not fire, so 4 is an upper bound with at least 3
-name-reachable declarants.
+the frame); the \texttt{python314-base < 3.14} gate against frame
+3.14.11 does not fire in this snapshot, so 4 is an upper bound
+with exactly 3 name-reachable declarants here.
 Per-field genuine declarants: Recommends 408/3,144 (13.0\%),
 Suggests 291/6,204 (4.7\%), Enhances 3/468 (0.6\%), Supplements
 54/6,565 (0.8\%); genuine entries 899/8,983, 536/8,563, 3/733,
@@ -227,10 +229,11 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (55 tests, including a synthetic
+\texttt{tests/test\_cli.py} (57 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r4 regressions (exact wide-expression SAT, comparator
-truncation/empty-RHS, capability suffixes, single live atom,
-conditional sat guard, dead-list truncation). \texttt{scripts/external\_audit.py}
+r1--r5 regressions (exact wide-expression SAT, comparator
+truncation/empty-RHS/residue, capability suffixes, single live
+atom, conditional sat guard and per-atom masking, dead-list
+truncation, parser fail-closed). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}
