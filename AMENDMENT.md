@@ -121,8 +121,9 @@ estimand/headline unchanged):
    both count. Census conditional unchanged (4).
 4. summary.json now ships genuine_declarants (733) and
    conditional_declarants (4) lists, verify-checked for equality.
-5. Conditional wording: 4 disjoint from genuine 733 (union 737),
-   exactly 3 name-reachable in snapshot; python314-urllib3 version
+5. Conditional wording: 4 disjoint from genuine 733 (union 737);
+   reachability wording corrected at r7 to all 4 name-reachable,
+   exactly 3 version-reachable; python314-urllib3 version
    gate does not fire here (frame 3.14.11), not "may not fire".
    Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
    Tests 57.
@@ -155,3 +156,31 @@ r6 review corrections (2026-12-29, estimand/headline unchanged):
    modalias(x)) counts dead. Census conditional unchanged (4).
    Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
    Tests 59.
+
+r7 review corrections (2026-12-29, estimand/headline unchanged):
+1. Chained comparator: a second comparator after a stripped
+   version constraint (foo >= 1 <= 2 in any spacing, including
+   ((foo >= 1) <= 2)) is residue and fails closed; only the first
+   comparator+version is stripped. A real dead atom before the
+   residue is kept. Zero occurrences in frame.
+2. Conditional shared/nested: masked checks are context-aware.
+   Shared atoms are judged under the trigger value
+   (((dead or not foo) if foo) counts, ((dead and not foo) if foo)
+   does not; else-branch mirror counts), nested conditionals
+   inherit outer trigger constraints, AND/OR siblings constrain
+   the traced scenario, and negated/condition-position dead atoms
+   are not conditional targets. Census conditional unchanged (4).
+3. Conditional wording: all 4 census declarants are
+   name-reachable in this snapshot; exactly 3 are
+   version-reachable (python314-urllib3's python314-base < 3.14
+   gate does not fire against frame 3.14.11). Earlier "exactly 3
+   name-reachable" wording in every doc is corrected.
+4. cupy docs grep (all docs): cupy is an unresolved external-CUDA
+   category, not recognisable or renamed/removed rot on present
+   evidence. The paper's "pilot genuine cases are recognisable
+   rot" (which listed the cupy cases) and the taxonomy's
+   renamed/removed cupy example are removed; verify.py greps for
+   the stale phrases. Pilot excluding cupy-only declarants is
+   3/36, still at gate; census sensitivity 727/15,746 unchanged.
+   Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
+   Tests 61.

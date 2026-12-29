@@ -5,8 +5,10 @@ name no longer exists; renamed/removed targets silently stop firing.
 Distinct from P195 Fedora Enhances/Supplements NO-GO (2/36): P196 is a
 fresh preregistered pilot widened to all four weak fields on openSUSE.
 "Genuine" = dead plain name vs default repos: an upper bound on
-unintentional rot (external-repo, other-product, versioned-name and
-legacy-name cases included; sensitivities in RESULTS.md).
+unintentional rot (external-repo, other-product, versioned-name,
+legacy-name and unresolved external-CUDA cupy cases included; cupy
+is not recognisable/renamed rot on present evidence; sensitivities
+in RESULTS.md).
 
 Frozen frame: Tumbleweed 20261227 oss+non-oss primary metadata
 (SHA256 in RESULTS.md), universe 599,458 names+Provides, eligible
@@ -42,8 +44,9 @@ Hard plain-name dead census 2/15,746, both the intentional
 Conditional rot (dead plain target in triggered if/unless/else
 branch, live-masked alternatives excluded by minimal-subset
 check; dead OR alternatives count): 4/15,746 census
-upper bound, disjoint from genuine 733 (union 737); exactly 3
-name-reachable in snapshot, python314 version gate does not fire
+upper bound, disjoint from genuine 733 (union 737); all 4
+name-reachable in snapshot, exactly 3 version-reachable
+(python314 version gate does not fire)
 (frame 3.14.11), 0 pilot/main, separate.
 Packman audit: 14/733 genuine declarants fully explained;
 sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.

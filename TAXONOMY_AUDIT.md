@@ -20,8 +20,10 @@ Supplements 54/6,565 (0.8%). Entry unsat: Recommends 1,024/8,983;
 Suggests 543/8,563; Enhances 253/733; Supplements 8,136/14,387
 (modalias/packageand-inflated).
 Rot framing: a dead plain name is not automatically unintentional
-rot. Categories seen: renamed/removed (python313-cupy,
-texlive-collection-genericrecommended x87 declarants),
+rot. Categories seen: renamed/removed
+(texlive-collection-genericrecommended x87 declarants),
+unresolved external-CUDA (python313/314-cupy: not recognisable or
+renamed/removed rot on present evidence),
 versioned-name (FlightGear-docs-2024.1.7), confirmed droplist rot
 (kinit is on the release weakremover droplist of 67,043 names —
 officially removed, weak reference never cleaned; census 248
@@ -54,7 +56,8 @@ system-group-trusted), 0 in pilot/main; none in Packman.
 patterns-base-base trigger reachable (product(openSUSE) provided
 in frame); python314-urllib3 version gate does not fire in this
 snapshot (python314-base < 3.14 vs frame 3.14.11): 4 is an upper
-bound, exactly 3 name-reachable here, disjoint from genuine 733.
+bound, all 4 name-reachable and exactly 3 version-reachable here,
+disjoint from genuine 733.
 Hard plain-name dead: 2/15,746, both the intentional sentinel
 `this-is-only-for-build-envs` (gettext-tools-mini, systemd-mini);
 apparent hard rot 0.

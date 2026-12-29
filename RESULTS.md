@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r6 review corrections
+NO-GO 2/36, which explicitly required this). r1-r7 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -14,7 +14,9 @@ oss+non-oss universe. That is an upper bound on unintentional rot,
 not proof of it: dead names include renamed/removed targets,
 versioned names, legacy/binary names, names that resolve only in
 external repos (Packman) or other products (Leap/SLES/Aeon/Kalpa),
-and conditional/version-gated targets. Sensitivities below bound
+unresolved external-CUDA targets (cupy: not recognisable or
+renamed/removed rot on present evidence), and
+conditional/version-gated targets. Sensitivities below bound
 each of those.
 
 ## Frame (frozen)
@@ -53,8 +55,10 @@ count both (minimal-subset check, r6).
 ## Result
 - **Pilot genuine-F 4/36 (11.1%, Wilson 95% 4.4-25.3%) — gate >=3/36 GO.**
   Pilot F 7/36, strict 4/36, conditional 0/36, 5 distinct dead atoms.
-  Genuine cases: python313-dask-image Suggests python313-cupy;
-  python314-uproot Suggests python314-cupy + python314-hist;
+  Genuine cases: python313-dask-image Suggests python313-cupy and
+  python314-uproot Suggests python314-cupy (cupy is the unresolved
+  external-CUDA category below, not recognisable/renamed rot);
+  python314-uproot also Suggests python314-hist;
   kio Recommends kinit; FlightGear-data Recommends
   FlightGear-docs-2024.1.7 (only unversioned FlightGear-docs exists
   — versioned-name rot).
@@ -108,7 +112,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 59/59 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 61/61 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -156,15 +160,16 @@ withdrawn. Headline keeps the frozen definition.
 Conditional rot census: 4 declarants (libcontainers-common,
 patterns-base-base, plasma6-workspace x2 entries,
 python314-urllib3), 5 dead plain conditional atoms; none in
-pilot/main. Trigger reachability is name-level only: 2 declarants
+pilot/main. Trigger reachability: 2 declarants
 have a plain live trigger (openSUSE-release, libgtk-2_0-0/libgtk-3-0);
 patterns-base-base's trigger is reachable on Tumbleweed:
 product(openSUSE) is provided in the frame (Leap-release and the
 SLES product atoms are absent, but the OR needs only one). Only
 python314-urllib3 is version-gated (`python314-base < 3.14`, but
 frame python314-base is 3.14.11, so that trigger does not fire in
-this snapshot). Conditional 4/15,746 is an upper bound: exactly 3 declarants
-are name-reachable in this snapshot and the python314-urllib3
+this snapshot). Conditional 4/15,746 is an upper bound: all 4 declarants are
+name-reachable in this snapshot, but exactly 3 are
+version-reachable (actually fire), because the python314-urllib3
 version gate does not fire here (frame python314-base 3.14.11);
 the 4 conditional declarants are disjoint from the 733 genuine
 (genuine-or-conditional 737).

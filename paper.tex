@@ -24,7 +24,8 @@ triggered \texttt{if}/\texttt{unless}/\texttt{else} branch,
 live-masked alternatives excluded by minimal-subset check) adds
 4/15,746 census declarants
 disjoint from the headline genuine set (union 737/15,746);
-exactly 3 are name-reachable in this snapshot. A Packman external-repo audit fully explains
+all 4 are name-reachable and exactly 3 version-reachable in this
+snapshot. A Packman external-repo audit fully explains
 14/733 genuine declarants (sensitivity 719/15,746, 4.6\%).
 Hard-Requires plain-name dead declarants are 2/15,746 (0.01\%), both
 the intentional \texttt{this-is-only-for-build-envs} sentinel.
@@ -130,9 +131,12 @@ Census & 15,746 & 1,173 (7.4\%) & 733 (4.7\%) & 692 (4.4\%) \\
 \hline
 \end{tabular}
 \end{center}
-Pilot genuine cases are recognisable rot: python313-dask-image
-Suggests the absent python313-cupy; python314-uproot Suggests absent
-python314-cupy and python314-hist; kio Recommends kinit, a name
+Pilot genuine cases: python313-dask-image Suggests the absent
+python313-cupy and python314-uproot Suggests absent python314-cupy;
+cupy is an unresolved external-CUDA category, not recognisable or
+renamed/removed rot on present evidence (excluding cupy-only
+declarants the pilot is still 3/36 at gate, since python314-uproot
+also Suggests absent python314-hist). kio Recommends kinit, a name
 with no such package or Provide; FlightGear-data Recommends
 FlightGear-docs-2024.1.7 where only unversioned FlightGear-docs
 exists (versioned-name rot). The kinit case has no package or
@@ -161,8 +165,8 @@ plasma6-workspace, python314-urllib3; five dead plain conditional
 atoms), giving genuine-or-conditional 737/15,746. The patterns-base-base
 trigger is reachable (\texttt{product(openSUSE)} is provided in
 the frame); the \texttt{python314-base < 3.14} gate against frame
-3.14.11 does not fire in this snapshot, so 4 is an upper bound
-with exactly 3 name-reachable declarants here.
+3.14.11 does not fire in this snapshot, so 4 is an upper bound:
+all 4 declarants are name-reachable, exactly 3 version-reachable.
 Per-field genuine declarants: Recommends 408/3,144 (13.0\%),
 Suggests 291/6,204 (4.7\%), Enhances 3/468 (0.6\%), Supplements
 54/6,565 (0.8\%); genuine entries 899/8,983, 536/8,563, 3/733,
@@ -213,7 +217,9 @@ deadness against the default repository set a fresh install sees.
 
 \section{Limitations}
 A dead plain name is not automatically unintentional rot: categories
-include renamed/removed, versioned-name, external-CUDA targets (cupy); droplist names (kinit) are confirmed rot,
+include renamed/removed and versioned-name targets; unresolved
+external-CUDA targets (cupy, not recognisable/renamed rot on
+present evidence); droplist names (kinit) are confirmed rot,
 external-repo, other-product, and conditional/version-gated targets,
 so the genuine rate bounds unintentional rot from above. Static
 name resolvability, not measured install impact: a dead
@@ -238,12 +244,13 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (59 tests, including a synthetic
+\texttt{tests/test\_cli.py} (61 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r6 regressions (exact wide-expression SAT, comparator
+r1--r7 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
-live atom, conditional sat guard and minimal-subset masking
-including dead OR alternatives, dead-list
+live atom, chained-comparator residue, conditional sat guard and
+context-aware minimal-subset masking including dead OR
+alternatives and shared/nested triggers, dead-list
 truncation, parser fail-closed). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}

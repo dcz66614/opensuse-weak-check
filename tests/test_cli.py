@@ -331,6 +331,56 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(conditional_dead_plain(
             '((deadpkg and modalias(x)) if foo)', U), ['deadpkg'])
 
+    def test_r7_chained_comparator_fails_closed(self):
+        # A second comparator after a stripped version constraint is
+        # chained residue in any spacing, including after a
+        # parenthesised versioned atom; a real dead atom before it
+        # is kept, the residue/version never leaks as dead plain.
+        for expr in ('foo >= 1 <= 2', 'foo>=1 <= 2', 'foo >=1 <=2',
+                     'foo >= 1 <=2', '(foo >= 1 < 2 and bar)',
+                     '((foo >= 1) <= 2)', '(((foo>=1))<=2)',
+                     'foo = 1 = 2'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertFalse(sat, expr)
+            self.assertEqual(dead, [], expr)
+        self.assertEqual(eval_expr('deadpkg >= 1 <= 2', U)[1],
+                         ['deadpkg'])
+        # Single constraints, and separate atoms each constrained,
+        # stay valid.
+        for expr in ('foo >= 1', '(foo) >= 1', 'foo>=1',
+                     'foo >= 1 and bar <= 2'):
+            self.assertTrue(self.sat(expr), expr)
+
+    def test_r7_conditional_shared_nested_context(self):
+        # Shared atoms are judged under the trigger value.
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or not foo) if foo)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and not foo) if foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '(foo if bar else (deadpkg or bar))', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and foo) unless foo)', U), [])
+        # Nested conditionals inherit outer trigger constraints.
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) if bar)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if not foo) if foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) if not foo)', U), [])
+        # Sibling context: AND sibling true, OR sibling false.
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) and not foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) or foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) or bar)', U), ['deadpkg'])
+        # Negated / condition-position dead atoms are not targets.
+        self.assertEqual(conditional_dead_plain(
+            '(not (deadpkg if foo))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '(foo if (deadpkg if bar))', U), [])
+
 
 class KindTest(unittest.TestCase):
     def test_plain(self):

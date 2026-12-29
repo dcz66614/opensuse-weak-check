@@ -219,7 +219,11 @@ for doc, needles in {
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload'),
-        'BRIEF.md': ('4 Suggests', '4 Recommends'),
+        'BRIEF.md': ('4 Suggests', '4 Recommends',
+                     'all 4\nname-reachable', 'exactly 3 version-reachable',
+                     'not recognisable/renamed rot'),
+        'README.md': ('all 4 name-reachable, exactly 3',
+                      'version-reachable', 'not recognisable/renamed rot'),
         'TAXONOMY_AUDIT.md': ('8,015', '263', '139', 'weakremover',
                               'patterns', 'cupy', 'sphinx', '32bit',
                               '4 Suggests + 4 Recommends',
@@ -236,7 +240,13 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
     for stale in ('GPU-optional Suggests', 'GPU-optional, Suggests',
                   'masked alternatives excluded per atom',
                   'per-atom masking', 'genuine only\nthat way',
-                  'a 732/15,746 sensitivity.'):
+                  'a 732/15,746 sensitivity.',
+                  # r7: cupy is unresolved external-CUDA, never
+                  # recognisable/renamed rot; conditional reachability
+                  # is all 4 name-reachable, exactly 3 version-.
+                  'recognisable rot', 'renamed/removed (python',
+                  'exactly 3 name-reachable',
+                  'exactly 3 are name-reachable'):
         ck(f'{doc} no stale wording {stale!r}', stale not in text)
 
 failed = [n for n, ok in checks if not ok]

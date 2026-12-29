@@ -68,6 +68,16 @@ branch satisfiable. That keeps (dead or foo) masked, while
 (dead or dead2) and (dead and dead2) both count both atoms; the
 r5 per-atom test wrongly masked every OR alternative by assuming
 all other dead atoms live at once.
+
+r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
+after a parenthesised versioned atom) is residue and fails closed;
+only the first comparator+version is stripped. Conditional masked
+checks are context-aware: shared atoms and nested conditionals are
+evaluated under the trigger/sibling constraints that must hold for
+the branch to be required, so ((dead or not foo) if foo) counts,
+while ((dead and not foo) if foo), ((dead if not foo) if foo) and
+((dead if foo) or foo) do not. Dead atoms in condition position
+are not conditional targets.
 """
 import re
 
@@ -123,10 +133,37 @@ def parts_of(expr):
     toks = _TOKEN_RE.findall(expr)
     out = []
     i = 0
+    # r7 chained comparators: after one comparator+version has been
+    # stripped, an immediately following comparator (any spacing) is
+    # residue, not a second version constraint. closed_version does
+    # the same after a parenthesised group that contained a stripped
+    # version constraint: ((foo >= 1) <= 2) fails closed, while the
+    # single constraint in (foo) >= 1.0 stays valid.
+    just_version = False
+    closed_version = False
+    paren_stack = []
+    last_close = False
     while i < len(toks):
         tok = toks[i]
         prev_atom = bool(out) and out[-1] not in OPS \
             and out[-1] != '(' and not _is_comparator_like(out[-1])
+        chained = just_version or closed_version
+        if tok == '(':
+            out.append(tok)
+            paren_stack.append(False)
+            just_version = closed_version = last_close = False
+            i += 1
+            continue
+        if tok == ')':
+            out.append(tok)
+            popped = paren_stack.pop() if paren_stack else False
+            closed_version = popped or (closed_version and last_close)
+            if paren_stack:
+                paren_stack[-1] = paren_stack[-1] or popped
+            just_version = False
+            last_close = True
+            i += 1
+            continue
         if tok in COMPARATORS:
             # Strip comparator+version only after an atom/')' and
             # only if a version token (numeric or named, e.g.
@@ -134,26 +171,44 @@ def parts_of(expr):
             # bare or trailing comparator (>= foo, foo >=, foo >= and
             # bar) stays as residue, so the parser fails closed
             # instead of the comparator eating the next operator/atom.
-            if (prev_atom
+            if (prev_atom and not chained
                     and i + 1 < len(toks) and toks[i + 1] not in OPS
                     and toks[i + 1] not in ('(', ')')
                     and not _is_comparator_like(toks[i + 1])):
+                just_version = True
+                closed_version = last_close = False
+                if paren_stack:
+                    paren_stack[-1] = True
                 i += 2
                 continue
             out.append(tok)
+            just_version = closed_version = last_close = False
             i += 1
             continue
         if _is_comparator_like(tok):
             # Attached comparator+version after an atom (foo >=1.0)
             # is a valid version constraint; anything else (==, <>,
             # !, ~>, leading >=1) is residue.
-            if prev_atom and _VALID_ATTACHED.match(tok) and len(tok) > 1:
+            if (prev_atom and not chained
+                    and _VALID_ATTACHED.match(tok) and len(tok) > 1):
+                just_version = True
+                closed_version = last_close = False
+                if paren_stack:
+                    paren_stack[-1] = True
                 i += 1
                 continue
             out.append(tok)
+            just_version = closed_version = last_close = False
             i += 1
             continue
-        out.extend(_split_unspaced_version(tok))
+        split = _split_unspaced_version(tok)
+        out.extend(split)
+        # foo>=1.0 split to [foo]: a version constraint was stripped,
+        # so a following comparator is chained residue (foo>=1 <= 2).
+        just_version = len(split) == 1 and split[0] != tok
+        if just_version and paren_stack:
+            paren_stack[-1] = True
+        closed_version = last_close = False
         i += 1
     return out
 
@@ -417,27 +472,27 @@ def conditional_dead_plain(expr, universe):
         return []
     out = []
 
-    def collect(branch):
-        # Minimal-subset masked check (r6): a dead plain atom counts
-        # iff it belongs to some minimal set of dead plain atoms
-        # whose revival makes the branch satisfiable, with non-plain
-        # dead atoms free (modalias/namespace/file/soname may resolve
-        # in the solver, so (dead or modalias(x)) is not rot but
-        # (dead and modalias(x)) is). (dead or foo) is masked by the
-        # live alternative; (dead or dead2) counts both, as does
-        # (dead and dead2); ((dead or foo) and dead2) counts dead2
-        # only. The r5 per-atom test assumed every other dead atom
-        # live at once and masked all OR alternatives.
+    def collect(branch, context):
+        # Minimal-subset masked check (r6), context-aware (r7): a
+        # dead plain atom counts iff it belongs to some minimal set
+        # of dead plain atoms whose revival makes the branch true
+        # under every context constraint (trigger value, AND sibling
+        # true, OR sibling false, outer nested triggers), with
+        # non-plain dead atoms free (modalias/namespace/file/soname
+        # may resolve in the solver, so (dead or modalias(x)) is not
+        # rot but (dead and modalias(x)) is). Shared atoms are thus
+        # judged under the trigger: ((dead or not foo) if foo)
+        # counts, ((dead and not foo) if foo) does not, and the
+        # else-branch mirror (foo if bar else (dead or bar)) counts.
         plain = [a for a in dict.fromkeys(_atoms(branch))
                  if a not in universe and is_plain(a)]
         if not plain:
             return
-        nonplain_dead = {a for a in _atoms(branch)
-                         if a not in universe and not is_plain(a)}
-        if _can_be(branch, universe, True, extra_live=nonplain_dead):
-            return
+        constraints = [(branch, True)] + list(context)
+        all_atoms = list(dict.fromkeys(
+            a for node, _ in constraints for a in _atoms(node)))
         plain_set = set(plain)
-        variables = plain + [a for a in dict.fromkeys(_atoms(branch))
+        variables = plain + [a for a in all_atoms
                              if a not in plain_set]
         minimal = []
         env = {}
@@ -446,17 +501,28 @@ def conditional_dead_plain(expr, universe):
             true_plain = {a for a in plain if env.get(a) is True}
             if any(m <= true_plain for m in minimal):
                 return
-            v = _eval3(branch, env)
-            if v is True:
-                if true_plain:
-                    minimal[:] = [m for m in minimal
-                                  if not true_plain < m]
-                    minimal.append(true_plain)
+            vals = [_eval3(node, env) for node, _ in constraints]
+            if any(v is not None and v != want
+                   for v, (_, want) in zip(vals, constraints)):
                 return
-            if v is False or i == len(variables):
+            if all(v == want for v, (_, want)
+                   in zip(vals, constraints)):
+                # An empty revival set means the branch is already
+                # satisfiable under the context: masked, no rot. It
+                # must replace any non-empty sets recorded earlier
+                # in the search (plain atoms are tried True first).
+                minimal[:] = [m for m in minimal
+                              if not true_plain < m]
+                minimal.append(true_plain)
+                return
+            if i == len(variables):
                 return
             a = variables[i]
-            for bit in (True, False):
+            # Dead plain atoms outside the branch (e.g. in a trigger)
+            # stay dead; only branch plain atoms may be revived.
+            bits = (False,) if (a not in universe and is_plain(a)
+                                and a not in plain_set) else (True, False)
+            for bit in bits:
                 env[a] = bit
                 search(i + 1)
                 del env[a]
@@ -465,29 +531,46 @@ def conditional_dead_plain(expr, universe):
         out.extend(a for a in plain
                    if any(a in m for m in minimal))
 
-    def visit(node):
+    def visit(node, context=(), required=True):
+        # required: this subexpression must take that value for the
+        # entry to be satisfied in the scenario being traced.
+        # Condition subexpressions are not visited: a dead atom in
+        # condition position is not a conditional target.
         kind = node[0]
         if kind == 'implies':
-            if _can_be(node[1], universe, True):
-                collect(node[2])
-            visit(node[1])
-            visit(node[2])
+            if required:
+                ctx = context + ((node[1], True),)
+                collect(node[2], ctx)
+                visit(node[2], ctx, True)
         elif kind == 'unless':
-            if _can_be(node[2], universe, False):
-                collect(node[1])
-            visit(node[1])
-            visit(node[2])
+            if required:
+                ctx = context + ((node[2], False),)
+                collect(node[1], ctx)
+                visit(node[1], ctx, True)
         elif kind == 'ite':
-            if _can_be(node[1], universe, True):
-                collect(node[2])
-            if _can_be(node[1], universe, False):
-                collect(node[3])
-            visit(node[1])
-            visit(node[2])
-            visit(node[3])
-        elif kind != 'atom':
-            for child in node[1:]:
-                visit(child)
+            if required:
+                ctx_t = context + ((node[1], True),)
+                ctx_f = context + ((node[1], False),)
+                collect(node[2], ctx_t)
+                collect(node[3], ctx_f)
+                visit(node[2], ctx_t, True)
+                visit(node[3], ctx_f, True)
+        elif kind == 'and':
+            if required:
+                visit(node[1], context + ((node[2], True),), True)
+                visit(node[2], context + ((node[1], True),), True)
+            else:
+                visit(node[1], context, False)
+                visit(node[2], context, False)
+        elif kind == 'or':
+            if required:
+                visit(node[1], context + ((node[2], False),), True)
+                visit(node[2], context + ((node[1], False),), True)
+            else:
+                visit(node[1], context + ((node[2], False),), False)
+                visit(node[2], context + ((node[1], False),), False)
+        elif kind == 'not':
+            visit(node[1], context, not required)
 
     visit(ast)
     return list(dict.fromkeys(out))
