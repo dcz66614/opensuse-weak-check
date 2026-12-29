@@ -649,8 +649,9 @@ def _literal(node):
 
 def _ite_dnf(node):
     """Partition-DNF writing of a (possibly nested/compound)
-    ite, else None (r17). Returns (condition_atoms, rests):
-    rests[i] is branch i's non-condition conjuncts.
+    ite, else None (r17, generalised r21). Returns
+    (condition_atoms, rests): rests[i] is branch i's
+    non-condition conjuncts.
 
     Recognised, in any OR/conjunct order: binary ite DNF with
     extra branch conjuncts ((foo and baz and x) or (not foo
@@ -659,73 +660,79 @@ def _ite_dnf(node):
     their DeMorgan disjunction as a conjunct (((foo and bar)
     and baz) or ((not foo or not bar) and dead)), and the dual
     (((foo or bar) and baz) or (not foo and not bar and
-    dead))); and nested/ternary decision-tree DNF ((foo and
-    baz) or (not foo and bar and qux) or (not foo and not bar
-    and dead)). Every branch must carry at least one condition
-    literal (or the complementary disjunction), no branch may
-    carry both polarities of a condition atom, and each
-    condition atom must occur in both polarities across the
-    branches. Arbitrary equivalent DNF outside this partition
-    form is NOT normalised (role-changing; see docs)."""
+    dead))); nested/ternary decision-tree DNF; shared-condition
+    branches grouped by condition cube ((foo and dead1) or
+    (foo and dead2) or (not foo and baz), and overlapping
+    exhaustive writings such as ((foo without bar) and dead)
+    or (not foo and baz) or (bar and qux)); and negated-without
+    complementary disjunctions whose disjuncts are literal
+    conjunctions (((not foo or (bar without baz)) and dead)
+    or ((foo and not (bar without baz)) and qux)) (r21
+    comp_or). Each branch is a condition cube set (cross
+    product of its literal / DNF-of-literals condition
+    conjuncts) plus a non-empty rest mentioning no condition
+    atom; branch cubes must jointly cover every assignment of
+    the condition atoms (overlap = shared condition, rests
+    group as alternatives under that condition), and each
+    condition atom must occur in both polarities. Incomplete
+    DNF (some condition assignment uncovered) is NOT
+    normalised: its both-polarity atoms are ordinary
+    installable targets. Arbitrary equivalent DNF outside
+    this form is NOT normalised (role-changing; see docs)."""
     branches = _flatten(node, 'or')
     if len(branches) < 2:
         return None
     conj = [_flatten(b, 'and') for b in branches]
-    # Candidate condition atoms: literal in both polarities.
+
+    def dnf_cubes(c):
+        """Cubes of a DNF-of-literals conjunct, else None."""
+        lit = _literal(c)
+        if lit:
+            return [{lit[0]: lit[1]}]
+        if c[0] != 'or':
+            return None
+        cubes = []
+        for d in _flatten(c, 'or'):
+            lits = [_literal(x) for x in _flatten(d, 'and')]
+            if not lits or not all(lits):
+                return None
+            cube = {}
+            for a, pol in lits:
+                if cube.get(a, pol) != pol:
+                    return None
+                cube[a] = pol
+            cubes.append(cube)
+        return cubes or None
+
+    # Candidate condition atoms: literal in both polarities
+    # anywhere in a branch conjunct or its DNF disjuncts.
     pol = {}
     for cs in conj:
         for c in cs:
-            lit = _literal(c)
-            if lit:
-                pol.setdefault(lit[0], set()).add(lit[1])
+            cubes = dnf_cubes(c)
+            if cubes:
+                for cube in cubes:
+                    for a, p in cube.items():
+                        pol.setdefault(a, set()).add(p)
     cond = {a for a, ps in pol.items() if len(ps) == 2}
-    # Compound condition: a disjunctive conjunct of literals
-    # whose opposite literals are all conjuncts of another
-    # branch (DeMorgan writing of a compound condition).
-    comp_or = {}  # (branch idx, conjunct) -> condition atoms
-    for i, cs in enumerate(conj):
-        for c in cs:
-            if c[0] != 'or':
-                continue
-            lits = [_literal(d) for d in _flatten(c, 'or')]
-            if len(lits) < 2 or not all(lits):
-                continue
-            atoms = {a for a, _ in lits}
-            if len(atoms) != len(lits):
-                continue
-            for j, other in enumerate(conj):
-                if j == i:
-                    continue
-                other_lits = {_literal(d) for d in other}
-                if all((a, not p) in other_lits for a, p in lits):
-                    comp_or[(i, c)] = atoms
-                    cond |= atoms
-                    break
     if not cond:
         return None
-    rests, branch_conds = [], []
-    for i, cs in enumerate(conj):
-        rest, seen, cubes = [], {}, [{}]
+    rests, branch_cubes = [], []
+    for cs in conj:
+        rest, cubes, seen_cond = [], [{}], False
         for c in cs:
-            if (i, c) in comp_or:
-                lits = [_literal(d) for d in _flatten(c, 'or')]
-                cubes = [{**cube, a: p} for cube in cubes
-                         for a, p in lits
-                         if cube.get(a, p) == p]
-                for a in comp_or[(i, c)]:
-                    seen.setdefault(a, set()).add('comp')
-                continue
-            lit = _literal(c)
-            if lit and lit[0] in cond:
-                seen.setdefault(lit[0], set()).add(lit[1])
-                cubes = [{**cube, lit[0]: lit[1]} for cube in cubes
-                         if cube.get(lit[0], lit[1]) == lit[1]]
+            options = dnf_cubes(c)
+            if options and all(a in cond for cube in options
+                               for a in cube):
+                seen_cond = True
+                cubes = [{**cube, **opt} for cube in cubes
+                         for opt in options
+                         if all(cube.get(a, p) == p
+                                for a, p in opt.items())]
                 continue
             rest.append(c)
-        if not seen or not cubes:
+        if not seen_cond or not cubes:
             return None  # no condition, or contradictory branch
-        if any(len(v - {'comp'}) > 1 for v in seen.values()):
-            return None
         # Hijack guard (r18): a condition atom occurring again
         # inside a branch rest (e.g. (not foo and (bar or foo)))
         # is a target there, not a pure observed condition.
@@ -738,37 +745,40 @@ def _ite_dnf(node):
             # installable alternative, not an ite writing.
             return None
         rests.append(rest)
-        branch_conds.append(cubes)
+        branch_cubes.append(cubes)
     # Each condition atom must actually partition: both
-    # polarities as literals, or via a complementary disjunction.
-    for a in cond:
-        ps = pol.get(a, set())
-        if len(ps) < 2 and not any(a in v for v in comp_or.values()):
-            return None
-    # Exact partition (r18 hijack guard): branch conditions must
-    # be pairwise disjoint and jointly exhaustive over the
-    # condition atoms. Overlapping/incomplete DNF such as
-    # ((foo and dead) or (not foo and bar) or (foo and baz)),
-    # ((foo and bar and dead) or (not foo and baz) or
-    # (not bar and qux)) or ((foo and dead) or (not foo and
-    # bar) or (not bar and baz)) is ordinary DNF whose
-    # both-polarity atoms are installable targets, not an ite
-    # writing; normalising it hijacked them into observed
-    # conditions and unmasked dead alternatives.
-    cond_list = sorted(cond)
-    if len(cond_list) > 16:
+    # polarities across the branch cubes.
+    cube_pol = {}
+    for cubes in branch_cubes:
+        for cube in cubes:
+            for a, p in cube.items():
+                cube_pol.setdefault(a, set()).add(p)
+    if any(len(cube_pol.get(a, set())) < 2 for a in cond):
         return None
-    for mask in range(1 << len(cond_list)):
-        assign = {a: bool(mask >> k & 1)
-                  for k, a in enumerate(cond_list)}
-        hits = sum(any(all(assign[a] == p for a, p in cube.items())
-                       for cube in cubes)
-                   for cubes in branch_conds)
-        if hits != 1:
-            return None
+    # Jointly exhaustive (r21 shared-condition grouping):
+    # every assignment of the condition atoms hits at least
+    # one branch cube. Overlap is shared condition (rests
+    # group under it), not a hijack; an uncovered assignment
+    # is incomplete DNF and stays ordinary. Recursive cover
+    # check with pruning, no 2^n enumeration cap.
+    all_cubes = [cube for cubes in branch_cubes for cube in cubes]
+
+    def covered(cubes, atoms):
+        if any(not cube for cube in cubes):
+            return True
+        if not atoms:
+            return False
+        a, rest_atoms = atoms[0], atoms[1:]
+        for bit in (True, False):
+            sub = [{k: v for k, v in cube.items() if k != a}
+                   for cube in cubes if cube.get(a, bit) == bit]
+            if not covered(sub, rest_atoms):
+                return False
+        return True
+
+    if not covered(all_cubes, sorted(cond)):
+        return None
     return cond, rests
-
-
 
 def _roles(node, polarity=True, in_cond=False, acc=None,
            universe=frozenset()):
@@ -808,34 +818,65 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
         # baz)) stays ordinary DNF).
         branches = _flatten(node, 'or')
         handled = [False] * len(branches)
+        from itertools import combinations
+        # r21 >12 branches: exhaustive subset search is
+        # capped at 12 branches; wider ORs try targeted
+        # subsets only -- the whole disjunction, and the
+        # branches mentioning a both-polarity literal atom
+        # (candidate condition atoms), which is where a
+        # partition subset can live when extra branches do
+        # not mention the condition. Shared-condition
+        # branches group inside _ite_dnf itself.
         if len(branches) <= 12:
-            from itertools import combinations
-            for size in range(len(branches), 1, -1):
-                for idxs in combinations(range(len(branches)),
-                                         size):
-                    if any(handled[i] for i in idxs):
-                        continue
-                    sub = branches[idxs[0]]
-                    for i in idxs[1:]:
-                        sub = ('or', sub, branches[i])
-                    part = _ite_dnf(sub)
-                    if not part:
-                        continue
-                    cond, rests = part
-                    if any(a in cond
-                           for i, b in enumerate(branches)
-                           if i not in idxs
-                           for a in _atoms(b)):
-                        continue
-                    for a in cond:
-                        _roles(('atom', a), True, True, acc,
-                               universe)
-                    for rest in rests:
-                        for child in rest:
-                            _roles(child, polarity, in_cond,
-                                   acc, universe)
-                    for i in idxs:
-                        handled[i] = True
+            subsets = [idxs for size in range(
+                len(branches), 1, -1)
+                for idxs in combinations(
+                    range(len(branches)), size)]
+        else:
+            pol = {}
+            for b in branches:
+                for c in _flatten(b, 'and'):
+                    lit = _literal(c)
+                    if lit:
+                        pol.setdefault(lit[0], set()).add(lit[1])
+                    elif c[0] == 'or':
+                        for d in _flatten(c, 'or'):
+                            for x in _flatten(d, 'and'):
+                                lit = _literal(x)
+                                if lit:
+                                    pol.setdefault(
+                                        lit[0], set()).add(lit[1])
+            cand = {a for a, ps in pol.items() if len(ps) == 2}
+            subsets = [tuple(range(len(branches)))]
+            mention = tuple(
+                i for i, b in enumerate(branches)
+                if cand & set(_atoms(b)))
+            if 1 < len(mention) < len(branches):
+                subsets.append(mention)
+        for idxs in subsets:
+            if any(handled[i] for i in idxs):
+                continue
+            sub = branches[idxs[0]]
+            for i in idxs[1:]:
+                sub = ('or', sub, branches[i])
+            part = _ite_dnf(sub)
+            if not part:
+                continue
+            cond, rests = part
+            if any(a in cond
+                   for i, b in enumerate(branches)
+                   if i not in idxs
+                   for a in _atoms(b)):
+                continue
+            for a in cond:
+                _roles(('atom', a), True, True, acc,
+                       universe)
+            for rest in rests:
+                for child in rest:
+                    _roles(child, polarity, in_cond,
+                           acc, universe)
+            for i in idxs:
+                handled[i] = True
         for i, b in enumerate(branches):
             if not handled[i]:
                 _roles(b, polarity, in_cond, acc, universe)
@@ -1038,8 +1079,7 @@ def conditional_dead_plain(expr, universe):
     variables = ([('s', a) for a in non_avail]
                  + [('r', a) for a in revival_atoms]
                  + [('s', a) for a in avail_scen])
-    minimal = []
-    minimal_verified = []
+    counted = set()
     assign = {}
 
     def envs3():
@@ -1116,93 +1156,140 @@ def conditional_dead_plain(expr, universe):
         return sat(0)
 
     def record(true_revived):
-        # Shrink to a minimal subset (r18): greedily drop atoms
-        # whose revival is not needed under this scenario, so
-        # covered-atom early exit is sound even when the search
-        # reaches a non-minimal witness first.
+        # Per-scenario minimal record (r21): shrink to a
+        # fixpoint under this scenario (revival atoms occur
+        # negatively too, so one greedy pass can leave an atom
+        # that later drops made inessential), then count the
+        # shrunk set's atoms directly. No global subset
+        # suppression: minimality is per scenario -- {dead1}
+        # minimal under not-bar must not suppress
+        # {dead1, dead2} minimal under bar, which is the only
+        # witness counting dead2. Sound under a partial
+        # scenario: reality False / revival True are
+        # three-valued robust, a kept atom's trial is not
+        # True so some completion makes it essential, and the
+        # install check that gated this record explored a
+        # superset of that completion's install options.
+        def trial_suffices(trial):
+            # Trial revival plus installable alternatives:
+            # monotone alternatives installed, mixed ones free
+            # to install, unassigned scenario atoms free. A
+            # dead atom covered by an installable alternative
+            # ((deadpkg or foo) and dead2) if bar, foo absent
+            # in the scenario but installable) is not essential
+            # even though trial revival alone is only unknown
+            # under the partial scenario.
+            env, free = {}, []
+            for a in all_atoms:
+                if a not in universe and is_plain(a):
+                    env[a] = a in trial
+                elif a in monotone:
+                    env[a] = True
+                elif a in mixed:
+                    free.append(a)
+                elif ('s', a) in assign:
+                    env[a] = assign[('s', a)]
+                elif a in scenario_atoms:
+                    free.append(a)
+                else:
+                    env[a] = False
+
+            def sat(i):
+                v = _eval3(search_ast, env)
+                if v is not None:
+                    return v
+                if i == len(free):
+                    return False
+                a = free[i]
+                for bit in (True, False):
+                    env[a] = bit
+                    if sat(i + 1):
+                        del env[a]
+                        return True
+                    del env[a]
+                return False
+
+            return sat(0)
+
         shrunk = set(true_revived)
-        for a in sorted(true_revived, key=lambda x: freq.get(x, 0)):
-            trial = shrunk - {a}
-            if not trial:
-                continue
-            _, revival, _ = envs3()
-            for b in revival_atoms:
-                revival[b] = b in trial
-            if _eval3(search_ast, revival) is True:
-                shrunk = trial
-        if any(m <= shrunk for m in minimal):
-            return
-        minimal[:] = [m for m in minimal if not shrunk < m]
-        minimal.append(shrunk)
-        # Verified-minimal (r20 coverage polarity): every atom
-        # essential under every completion of the unassigned
-        # scenario atoms (revival without it three-valued
-        # False). Only verified sets may feed the union
-        # early-stop: a set shrunk under one scenario polarity
-        # can contain an atom essential only under that
-        # polarity, and stopping on its union before the
-        # opposite polarity is explored flipped which atoms
-        # were counted when the greedy shrink (non-monotone
-        # revival atoms occur negatively too) left a
-        # non-essential atom in the recorded set.
-        verified = True
-        for a in shrunk:
-            _, revival, _ = envs3()
-            for b in revival_atoms:
-                revival[b] = b in (shrunk - {a})
-            if _eval3(search_ast, revival) is not False:
-                verified = False
-                break
-        if verified:
-            minimal_verified[:] = [
-                m for m in minimal_verified if not shrunk < m]
-            minimal_verified.append(shrunk)
+        changed = True
+        while changed:
+            changed = False
+            for a in sorted(shrunk, key=lambda x: freq.get(x, 0)):
+                trial = shrunk - {a}
+                if trial and trial_suffices(trial):
+                    shrunk = trial
+                    changed = True
+        counted.update(shrunk)
+
+    all_inst_cache = {}
 
     def search(i):
-        if minimal_verified and set().union(
-                *minimal_verified) >= set(revival_atoms):
-            return  # every candidate in a verified minimal set
+        # Coexisting-witness early stop (r21): once every
+        # revival candidate is counted by some per-scenario
+        # minimal record, no further witness can add an atom,
+        # however many minimal sets coexist (AND of OR pairs
+        # has 2^n). Counted records are sound per scenario
+        # (see record), so no verified-only restriction.
+        if len(counted) == len(revival_atoms):
+            return
+        # Uncounted-subtree prune: atoms countable in this
+        # subtree are revived-True or still unassigned; if
+        # every uncounted atom is already assigned False here,
+        # exploring completions cannot count anything new.
+        uncounted = [a for a in revival_atoms if a not in counted]
+        if uncounted and all(assign.get(('r', a)) is False
+                             for a in uncounted):
+            return
         # All-installed masked prune (r20 freq>0 masked
         # explosion): installing every absent available
         # alternative reaches the all-available-True state
         # from any scenario, so if that state satisfies the
         # entry (dead plain absent, non-available scenario
         # atoms as assigned/unknown), every completion is
-        # masked. Without this, masked entries with many
-        # freq>0 mixed-role conjuncts enumerated scenario
-        # completions at the witness node.
-        all_inst = {}
-        for a in all_atoms:
-            if a in available:
-                all_inst[a] = True
-            elif a not in universe and is_plain(a):
-                all_inst[a] = False
-            elif ('s', a) in assign:
-                all_inst[a] = assign[('s', a)]
-            elif a not in universe and not native_reachable(a):
-                all_inst[a] = False
-        def subst(node):
-            if node[0] == 'atom':
-                return (('const', all_inst[node[1]])
-                        if node[1] in all_inst else node)
-            if node[0] == 'const':
-                return node
-            return (node[0], *[subst(c) for c in node[1:]])
-        # Substitute + simplify, not just three-valued eval:
-        # (live and True) or (not live and True) is True for
-        # every observed live, which _eval3 leaves unknown.
-        if _simplify(subst(search_ast)) == ('const', True):
+        # masked. Cached (r21): the state depends only on
+        # assigned non-available atoms, so revival/available
+        # branching reuses it instead of re-substituting and
+        # re-simplifying the whole AST at every node
+        # (coexisting-witness explosion).
+        cache_key = tuple((a, assign[('s', a)]) for a in non_avail
+                          if ('s', a) in assign)
+        masked_all = all_inst_cache.get(cache_key)
+        if masked_all is None:
+            all_inst = {}
+            for a in all_atoms:
+                if a in available:
+                    all_inst[a] = True
+                elif a not in universe and is_plain(a):
+                    all_inst[a] = False
+                elif ('s', a) in assign:
+                    all_inst[a] = assign[('s', a)]
+                elif a not in universe and not native_reachable(a):
+                    all_inst[a] = False
+            def subst(node):
+                if node[0] == 'atom':
+                    return (('const', all_inst[node[1]])
+                            if node[1] in all_inst else node)
+                if node[0] == 'const':
+                    return node
+                return (node[0], *[subst(c) for c in node[1:]])
+            # Substitute + simplify, not just three-valued eval:
+            # (live and True) or (not live and True) is True for
+            # every observed live, which _eval3 leaves unknown.
+            masked_all = _simplify(subst(search_ast)) == \
+                ('const', True)
+            all_inst_cache[cache_key] = masked_all
+        if masked_all:
             return
         true_revived = {a for a in revival_atoms
                         if assign.get(('r', a)) is True}
-        # No subset-coverage prune (r19): a recorded minimal
-        # set m <= true_revived does not make this subtree
+        # No subset-coverage prune (r19/r21): a recorded
+        # per-scenario minimal set does not make this subtree
         # useless -- under the opposite scenario polarity the
         # same revival superset can shrink to a different
-        # minimal set (record() drops atoms not needed under
-        # that polarity), so pruning flipped results with
-        # scenario order. Only the union-coverage stop above
-        # (every candidate already counted) is sound.
+        # minimal set counting different atoms. Only the
+        # counted-union stop and uncounted-subtree prune
+        # above are sound.
         revival_assigned = sum(1 for a in revival_atoms
                                if ('r', a) in assign)
         if revival_assigned == len(revival_atoms) \
@@ -1217,37 +1304,48 @@ def conditional_dead_plain(expr, universe):
             return
         if _eval3(search_ast, installed) is True:
             return  # masked under every completion
-        if r_val is False and v_val is True and true_revived \
-                and revival_assigned == len(revival_atoms):
-            # Witness at a partial node (r16): only record once
-            # every revival variable is assigned. Recording a
-            # partial true_revived and returning pruned smaller
-            # or different minimal sets in sibling subtrees
-            # (search early-return false negatives). With revival
-            # fully assigned every completion below shares this
-            # revival set, so returning is sound and keeps
-            # irrelevant scenario atoms (tautology conjuncts)
-            # from enumerating 2^n completions. A masked verdict
-            # is exact only once non-available scenario atoms are
-            # all assigned; otherwise fall through and branch.
+        if r_val is False and v_val is True and true_revived:
+            # Witness at a partial node (r16, relaxed r21):
+            # record the per-scenario minimal shrink of
+            # true_revived (unassigned revival atoms False in
+            # the witness completion) as soon as it can count
+            # an uncounted atom, but return only once every
+            # revival variable is assigned -- returning earlier
+            # pruned smaller or different minimal sets in
+            # sibling subtrees (search early-return false
+            # negatives). With revival fully assigned every
+            # completion below shares this revival set, so
+            # returning is sound and keeps irrelevant scenario
+            # atoms (tautology conjuncts) from enumerating 2^n
+            # completions. A masked verdict is exact only once
+            # non-available scenario atoms are all assigned;
+            # otherwise fall through and branch.
             if all(('s', a) in assign for a in non_avail):
-                if not install_sat(free_non_avail=False):
-                    record(true_revived)
-                    return
+                masked = install_sat(free_non_avail=False)
+                if not masked:
+                    if true_revived - counted:
+                        record(true_revived)
+                    if revival_assigned == len(revival_atoms):
+                        return
                 # Masked under installable-unassigned-mixed is
                 # not exact while available scenario atoms are
                 # unassigned: a completion where a mixed atom is
                 # present (cannot be uninstalled) may be
-                # unmasked. Only prune when every available
-                # scenario atom is assigned, or the unassigned
-                # ones no longer occur in the simplified AST
-                # (tautology conjuncts), else fall through.
-                if all(('s', a) in assign or not freq.get(a)
-                       for a in avail_scen):
+                # unmasked. Only prune a masked node when every
+                # available scenario atom is assigned, or the
+                # unassigned ones no longer occur in the
+                # simplified AST (tautology conjuncts), else
+                # fall through. An unmasked partial-revival node
+                # never returns here: sibling revival supersets
+                # under this scenario can count other atoms.
+                elif all(('s', a) in assign or not freq.get(a)
+                         for a in avail_scen):
                     return
             elif not install_sat(free_non_avail=True):
-                record(true_revived)
-                return
+                if true_revived - counted:
+                    record(true_revived)
+                if revival_assigned == len(revival_atoms):
+                    return
         if i == len(variables):
             return
         var = variables[i]
@@ -1258,8 +1356,7 @@ def conditional_dead_plain(expr, universe):
             del assign[var]
 
     search(0)
-    return [a for a in revival_atoms
-            if any(a in m for m in minimal)]
+    return [a for a in revival_atoms if a in counted]
 
 def atom_kind(a):
     if a.startswith('/'):

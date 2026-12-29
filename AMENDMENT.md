@@ -328,3 +328,21 @@ Verify stale guards updated (r17/72) and EXTERNAL_AUDIT
 cross-checked against summary (conditional atoms, example
 counts, sensitivity arithmetic). Census unchanged: genuine
 733, strict 691, conditional 4. Tests 73.
+
+r19-r20: coverage subset prune removed, freq-0 filter,
+empty-rest hijack guard, two-layer partition DNF,
+negated-without condition forms, verified coverage union,
+all-installed masked prune, OR left-assoc partition subsets.
+Tests 75.
+
+r21 (Gemini FAIL): per-scenario minimal record (no global
+subset suppression across scenarios; shrink to fixpoint
+checked against installable alternatives), coexisting
+witness explosion bounded by counted-union early-stop,
+uncounted-subtree prune and cached all-installed prune,
+shared-condition OR grouping by condition cube (jointly
+exhaustive, overlap allowed) with targeted partition
+subsets for wider ORs over 12 branches, negated-without
+comp_or complementary disjunctions of literal conjunctions.
+Census unchanged: genuine 733, strict 691, conditional 4.
+Tests 76.

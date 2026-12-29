@@ -977,6 +977,58 @@ class EvalTest(unittest.TestCase):
             ['dead2', 'dead3'])
 
 
+    def test_r21_per_scenario_coexisting_shared_comp_or(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y'}
+        # Per-scenario minimal record: {dead1} minimal under
+        # bar must not suppress {dead1, dead2} minimal under
+        # not bar (the only witness counting dead2).
+        self.assertEqual(conditional_dead_plain(
+            '(((dead1 if bar) and '
+            '((dead1 and dead2) if not bar)) '
+            'or (not qux and baz))', U), ['dead1', 'dead2'])
+        # Coexisting witnesses: AND of OR pairs has 2^n
+        # minimal sets; counted-union stop + uncounted prune
+        # decide without enumerating them.
+        n = 12
+        self.assertEqual(len(conditional_dead_plain(
+            ' and '.join(
+                f'((dead{2*i+1} or dead{2*i+2}) if foo)'
+                for i in range(n)), U)), 2 * n)
+        # Shared-condition OR grouping: branches sharing a
+        # condition cube group, rests are alternatives under
+        # it (live rest masks, dead rests count).
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (foo and dead2) '
+            'or (not foo and baz))', U), ['dead1', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (not foo and bar) '
+            'or (foo and baz))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '(((foo without bar) and dead1) or (not foo and baz) '
+            'or (bar and qux))', U), ['dead1'])
+        # >12 branches: partition subset of a wider OR still
+        # recognised via targeted subsets.
+        extras = ' or '.join(f'(not x{i} and y{i})'
+                              for i in range(11))
+        U2 = U | {f'x{i}' for i in range(11)} \
+            | {f'y{i}' for i in range(11)}
+        self.assertEqual(conditional_dead_plain(
+            f'((foo and dead1) or (not foo and baz) '
+            f'or {extras})', U2), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (foo and dead2) '
+            f'or (not foo and baz) or {extras})', U2),
+            ['dead1', 'dead2'])
+        # Negated-without comp_or: complementary disjunction
+        # whose disjuncts are literal conjunctions.
+        self.assertEqual(conditional_dead_plain(
+            '(((not foo or (bar without baz)) and dead1) or '
+            '((foo and not (bar without baz)) and qux))', U),
+            ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '(((not foo or bar) and dead1) or (foo and baz) '
+            'or (not bar and qux))', U), ['dead1'])
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):
