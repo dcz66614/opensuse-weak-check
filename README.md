@@ -39,14 +39,16 @@ See RESULTS.md, TAXONOMY_AUDIT.md, PROTOCOL.md, BRIEF.md,
 EXTERNAL_AUDIT.json.
 Pre-review staging, not a passed release.
 
-Conditional rot (r15) is a semantic root witness: minimal
+Conditional rot (r17) is a semantic root witness: minimal
 dead-plain revival, entry false in reality and under every
 installation subset of available alternatives (live/native
 atoms with a positive outside-condition occurrence, even if
 also negative or in a condition elsewhere; monotone ones
-all-installed, mixed-role ones subset-checked). Role-preserving
-rewrites (association/cross-if/negated-without/unless/
-compound-DNF/ite) agree; role-changing rewrites differ by
+all-installed, mixed-role ones subset-checked). Invariance is claimed only for the tested
+role-preserving forms (association/cross-if/negated-without/
+unless/partition-DNF ite incl. compound-condition and ternary
+decision-tree DNF); arbitrary equivalent rewrites are
+not claimed invariant, and role-changing rewrites differ by
 design: (dead unless foo) counts, (foo or dead) masks, because
 condition-only foo is not an installable target. Census conditional 4/15,746, genuine 733/15,746,
 strict 691, pilot 4/36, main 7/240, F 1,173; Packman

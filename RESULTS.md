@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r16 review corrections
+NO-GO 2/36, which explicitly required this). r1-r17 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -69,11 +69,15 @@ positive outside-condition occurrence, even if they also occur
 negatively or in a condition elsewhere (a redundant `(baz if foo)`
 conjunct cannot unmask `((dead or foo) if bar)`); monotone
 alternatives (positive only) are all-installed, mixed-role
-alternatives are subset-checked exactly. Role-preserving
-rewrites (left/right association, cross-if nesting, negated
-without, unless/unless-else, compound-condition DNF,
-ite-with-positive-sibling) are judged by the same truth function
-and atom roles. Role-changing rewrites differ by design: a plain
+alternatives are subset-checked exactly. Invariance is claimed only for the tested role-preserving
+forms (left/right association, cross-if nesting, negated
+without with the condition in without-position,
+unless/unless-else, partition-DNF ite including
+compound-condition and ternary decision-tree DNF,
+ite-with-positive-sibling), judged by the same truth function
+and atom roles; arbitrary equivalent rewrites (e.g.
+non-partition DNF) are not claimed invariant. Role-changing
+rewrites differ by design: a plain
 live OR alternative (`dead or foo`) masks because foo is
 installable there; in `dead unless foo` / `dead if not foo` foo
 is the observed condition -- same truth function, different
@@ -159,7 +163,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 71/71 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 72/72 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

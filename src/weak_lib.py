@@ -629,24 +629,105 @@ def _nnf(node, neg=False):
     raise ValueError(kind)
 
 
-def _ite_dnf_cond(node):
-    """Condition subtree A if node is the DNF writing of an ite,
-    ((A and X) or ((not A) and Y)) in either OR order and either
-    conjunct order, else None (r16)."""
-    if node[0] != 'or' or len(node) != 3:
-        return None
-    branches = []
-    for branch in node[1:]:
-        if branch[0] != 'and' or len(branch) != 3:
-            return None
-        branches.append(branch[1:])
-    for a in branches[0]:
-        if ('not', a) in branches[1]:
-            return a
-    for a in branches[1]:
-        if ('not', a) in branches[0]:
-            return a
+def _flatten(node, kind):
+    if node[0] != kind:
+        return [node]
+    out = []
+    for c in node[1:]:
+        out.extend(_flatten(c, kind))
+    return out
+
+
+def _literal(node):
+    """(atom, polarity) if node is an atom or negated atom."""
+    if node[0] == 'atom':
+        return node[1], True
+    if node[0] == 'not' and node[1][0] == 'atom':
+        return node[1][1], False
     return None
+
+
+def _ite_dnf(node):
+    """Partition-DNF writing of a (possibly nested/compound)
+    ite, else None (r17). Returns (condition_atoms, rests):
+    rests[i] is branch i's non-condition conjuncts.
+
+    Recognised, in any OR/conjunct order: binary ite DNF with
+    extra branch conjuncts ((foo and baz and x) or (not foo
+    and dead)); compound conditions, where one branch carries
+    the condition atoms as conjuncts and the other carries
+    their DeMorgan disjunction as a conjunct (((foo and bar)
+    and baz) or ((not foo or not bar) and dead)), and the dual
+    (((foo or bar) and baz) or (not foo and not bar and
+    dead))); and nested/ternary decision-tree DNF ((foo and
+    baz) or (not foo and bar and qux) or (not foo and not bar
+    and dead)). Every branch must carry at least one condition
+    literal (or the complementary disjunction), no branch may
+    carry both polarities of a condition atom, and each
+    condition atom must occur in both polarities across the
+    branches. Arbitrary equivalent DNF outside this partition
+    form is NOT normalised (role-changing; see docs)."""
+    branches = _flatten(node, 'or')
+    if len(branches) < 2:
+        return None
+    conj = [_flatten(b, 'and') for b in branches]
+    # Candidate condition atoms: literal in both polarities.
+    pol = {}
+    for cs in conj:
+        for c in cs:
+            lit = _literal(c)
+            if lit:
+                pol.setdefault(lit[0], set()).add(lit[1])
+    cond = {a for a, ps in pol.items() if len(ps) == 2}
+    # Compound condition: a disjunctive conjunct of literals
+    # whose opposite literals are all conjuncts of another
+    # branch (DeMorgan writing of a compound condition).
+    comp_or = {}  # (branch idx, conjunct) -> condition atoms
+    for i, cs in enumerate(conj):
+        for c in cs:
+            if c[0] != 'or':
+                continue
+            lits = [_literal(d) for d in _flatten(c, 'or')]
+            if len(lits) < 2 or not all(lits):
+                continue
+            atoms = {a for a, _ in lits}
+            if len(atoms) != len(lits):
+                continue
+            for j, other in enumerate(conj):
+                if j == i:
+                    continue
+                other_lits = {_literal(d) for d in other}
+                if all((a, not p) in other_lits for a, p in lits):
+                    comp_or[(i, c)] = atoms
+                    cond |= atoms
+                    break
+    if not cond:
+        return None
+    rests = []
+    for i, cs in enumerate(conj):
+        rest, seen = [], {}
+        for c in cs:
+            if (i, c) in comp_or:
+                for a in comp_or[(i, c)]:
+                    seen.setdefault(a, set()).add('comp')
+                continue
+            lit = _literal(c)
+            if lit and lit[0] in cond:
+                seen.setdefault(lit[0], set()).add(lit[1])
+                continue
+            rest.append(c)
+        if not seen:
+            return None  # branch carries no condition: not a partition
+        if any(len(v - {'comp'}) > 1 for v in seen.values()):
+            return None
+        rests.append(rest)
+    # Each condition atom must actually partition: both
+    # polarities as literals, or via a complementary disjunction.
+    for a in cond:
+        ps = pol.get(a, set())
+        if len(ps) < 2 and not any(a in v for v in comp_or.values()):
+            return None
+    return cond, rests
 
 
 def _roles(node, polarity=True, in_cond=False, acc=None):
@@ -672,20 +753,16 @@ def _roles(node, polarity=True, in_cond=False, acc=None):
             r[1] = True
     elif kind == 'not':
         _roles(node[1], not polarity, in_cond, acc)
-    elif kind == 'or' and not in_cond and _ite_dnf_cond(node):
-        # DNF writing of an ite, ((A and X) or ((not A) and Y))
-        # in either order (r16): A is the observed condition,
-        # exactly as in (X if A else Y), not an installable
-        # mixed-role alternative. Without this the else-branch
-        # writing ((foo and bar) or (not foo and dead)) was
-        # masked by installing foo+bar while the ite writing
-        # (bar if foo else dead) counted.
-        cond = _ite_dnf_cond(node)
-        _roles(cond, True, True, acc)
-        for branch in node[1:]:
-            for child in branch[1:]:
-                if child != cond and child != ('not', cond):
-                    _roles(child, polarity, in_cond, acc)
+    elif kind == 'or' and not in_cond and _ite_dnf(node):
+        # Partition-DNF writing of an ite (r16 binary, r17
+        # compound/ternary): condition atoms are observed, as
+        # in (X if A else Y), not installable alternatives.
+        cond, rests = _ite_dnf(node)
+        for a in cond:
+            _roles(('atom', a), True, True, acc)
+        for rest in rests:
+            for child in rest:
+                _roles(child, polarity, in_cond, acc)
     elif kind in ('and', 'or'):
         _roles(node[1], polarity, in_cond, acc)
         _roles(node[2], polarity, in_cond, acc)
@@ -746,6 +823,43 @@ def _simplify(node):
         if ('not', c) in children:
             return ('const', not absorbing)
     dual = 'or' if kind == 'and' else 'and'
+    # Factoring complementary dual children (r17 tautology
+    # explosion): (A and X...) or (not A and X...) == X...,
+    # and dual (A or X...) and (not A or X...) == X...; also
+    # (A and X) or (not A and Y) with X==Y covered. Without
+    # this, conjuncts ((live and x) or (not live and x)) each
+    # equal x but defeat pruning exponentially in live atoms.
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(children)):
+            for j in range(i + 1, len(children)):
+                a, b = children[i], children[j]
+                if a[0] != dual or b[0] != dual:
+                    continue
+                sa, sb = set(a[1:]), set(b[1:])
+                diff_a, diff_b = sa - sb, sb - sa
+                if len(diff_a) == 1 and len(diff_b) == 1:
+                    da, db = next(iter(diff_a)), next(iter(diff_b))
+                    if da == ('not', db) or db == ('not', da):
+                        common = [c for c in a[1:] if c in sb]
+                        if not common:
+                            return ('const', not absorbing)
+                        merged = common[0] if len(common) == 1 \
+                            else (dual, *common)
+                        children = [c for k, c in enumerate(children)
+                                    if k not in (i, j)] + [merged]
+                        changed = True
+                        break
+            if changed:
+                break
+    children = list(dict.fromkeys(children))
+    if ('const', not absorbing) in children:
+        return ('const', not absorbing)
+    for c in children:
+        if ('not', c) in children:
+            return ('const', not absorbing)
+
     children = [c for c in children
                 if not (c[0] == dual
                         and any(d in children for d in c[1:]))]
@@ -822,11 +936,14 @@ def conditional_dead_plain(expr, universe):
     freq = {}
     for a in _atoms(search_ast):
         freq[a] = freq.get(a, 0) + 1
+    # Atoms simplified away (tautology/factored conjuncts, r17)
+    # cannot affect the witness: never branch on them, even
+    # though _roles marked them condition atoms.
     non_avail = sorted((a for a in scenario_atoms
-                        if a not in available),
+                        if a not in available and freq.get(a)),
                        key=lambda a: -freq.get(a, 0))
     avail_scen = sorted((a for a in scenario_atoms
-                         if a in available),
+                         if a in available and freq.get(a)),
                         key=lambda a: -freq.get(a, 0))
     # Non-available scenario first: fixing the trigger makes
     # revival False prune at the first dead atom of a wide AND

@@ -795,6 +795,56 @@ class EvalTest(unittest.TestCase):
             self.assertEqual(conditional_dead_plain(expr, U), [],
                              expr)
 
+    def test_r17_compound_ternary_dnf_negated_without_tautology(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y'}
+        # Compound-condition DNF == ite writing, both duals and
+        # either OR order; extra branch conjuncts included.
+        for expr in ('(baz if (foo and bar) else dead1)',
+                     '(((foo and bar) and baz) or '
+                     '((not foo or not bar) and dead1))',
+                     '(((not foo or not bar) and dead1) or '
+                     '(baz and foo and bar))',
+                     '(baz if (foo or bar) else dead1)',
+                     '(((foo or bar) and baz) or '
+                     '(not foo and not bar and dead1))',
+                     '((foo and baz) or (not foo and bar and dead1))',
+                     '((foo and baz and x) or (not foo and dead1))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        # Ternary / nested decision-tree DNF == nested ite.
+        for expr in ('(baz if foo else (qux if bar else dead1))',
+                     '((foo and baz) or (not foo and bar and qux) '
+                     'or (not foo and not bar and dead1))',
+                     '((not foo and not bar and dead1) or '
+                     '(foo and baz) or (bar and qux and not foo))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        # Negated-without: condition in without-position, incl.
+        # compound and partition-DNF conditions.
+        for expr in ('not (foo without dead1)',
+                     'not ((foo and bar) without dead1)',
+                     'not (((foo and bar) or (not foo and baz)) '
+                     'without dead1)'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        # Non-partition DNF is not normalised (narrow claim):
+        # no complementary condition, live alternatives mask.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and baz) or (bar and dead1))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '(foo or dead1)', U), [])
+        # Tautology/factored conjuncts do not explode: each
+        # ((live and x) or (not live and x)) equals x.
+        live = [f'live{i}' for i in range(25)]
+        U2 = set(live) | {'foo', 'x', 'y'}
+        for conj in ('((%s and x) or (not %s and x))',
+                     '((%s and x and y) or (not %s and x and y))',
+                     '(%s or not %s)'):
+            self.assertEqual(conditional_dead_plain(
+                '((dead1 if foo) and '
+                + ' and '.join(conj % (a, a) for a in live) + ')',
+                U2), ['dead1'], conj)
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

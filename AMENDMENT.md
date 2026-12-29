@@ -296,3 +296,22 @@ Paper section 2.2 rewritten to the semantic root witness
 verify.py runs the unit tests, not only counts/greps them.
 Census unchanged: genuine 733, strict 691, conditional 4.
 Tests 70.
+
+r16 (Gemini FAIL): search early-return witness recording fixed
+(revival fully assigned; masked prune only once available
+scenario atoms assigned/simplified away); else-branch ite DNF
+role-normalised; tautology conjuncts simplify; modalias()
+well-formed only; packageand audit same-source counts; empty
+expressions fail closed. Tests 71.
+
+r17 (Gemini CONDITIONAL): partition-DNF role normalisation
+generalised -- compound conditions (DeMorgan disjunctive
+conjunct), extra branch conjuncts, ternary/nested
+decision-tree DNF; negated-without with compound/partition
+conditions; tautology explosion via complementary factoring
+in _simplify ((live and x) or (not live and x) == x) and
+never branching on simplified-away scenario atoms. Docs
+version r17 and invariance claim narrowed: only tested
+role-preserving forms, arbitrary equivalent rewrites not
+claimed invariant. Census unchanged: genuine 733, strict 691,
+conditional 4. Tests 72.
