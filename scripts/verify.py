@@ -226,14 +226,14 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 69/69','semantic root witness', '212/263', '262/733',
+                       'Tests 70/70','semantic root witness','r1-r15', '212/263', '262/733',
                        '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
-                      'solver-native\nreachable for conditional rot',
-                      '69 tests', 'r1--r14', '212 have every component',
+                      'semantic root witness', 'role-changing',
+                      '70 tests', 'r1--r15', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -267,11 +267,16 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'exactly 3 are name-reachable'):
         ck(f'{doc} no stale wording {stale!r}', stale not in text)
 
-# r10: paper/RESULTS test count guarded against live unittest count
+# r10: paper/RESULTS test count guarded against live unittest
+# count; r15: verify runs the tests, not only counts/greps them.
+import io
 import unittest
-_n_tests = unittest.TestLoader().discover(
-    os.path.join(ROOT, 'tests')).countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 69)
+_suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
+_n_tests = _suite.countTestCases()
+ck(f'live test count {_n_tests}', _n_tests == 70)
+_result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
+ck(f'unit tests run {_result.testsRun}/{_n_tests}',
+   _result.testsRun == _n_tests and _result.wasSuccessful())
 for doc, needle in (('paper.tex', f'({_n_tests} tests'),
                     ('RESULTS.md', f'Tests {_n_tests}/{_n_tests}')):
     ck(f'{doc} test count current',
@@ -283,7 +288,8 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   '8,015/263 dead', 'Tests 63', 'r1--r11', '66 tests',
                   'dead modalias/packageand trigger is solver-native',
                   'dead modalias/\npackageand trigger', '68 tests',
-                  'r1--r13', 'Tests 68'):
+                  'r1--r13', 'Tests 68', '69 tests', 'Tests 69',
+                  'r1--r14', 'r1-r13', 'minimal-subset check'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
     for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)

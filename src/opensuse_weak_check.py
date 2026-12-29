@@ -345,7 +345,12 @@ def analyze(raw_dir):
                     comps = packageand_components(m.group(0))
                     pa_entries += 1
                     pa_decl.add((p['name'], p['arch']))
-                    dead_comps = [c for c in comps if c not in universe]
+                    # Malformed packageand( is never-fire, not
+                    # all-live by vacuous all([]) (r15).
+                    dead_comps = ([c for c in comps
+                                   if c not in universe]
+                                  or ([] if comps
+                                      else [m.group(0)]))
                     if dead_comps:
                         pa_dead_comp += 1
                         pa_dead_decl.add((p['name'], p['arch']))

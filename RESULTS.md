@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r13 review corrections
+NO-GO 2/36, which explicitly required this). r1-r15 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -60,19 +60,29 @@ silently absent when the condition holds), reported separately, not
 in the headline; a dead atom masked by a live OR alternative in the
 same branch (`(dead or foo) if bar`) is not conditional rot, while
 dead OR alternatives with no live cover (`(dead or dead2) if bar`)
-count both. r14: conditional rot is a semantic root witness, not
+count both. r15: conditional rot is a semantic root witness, not
 a syntactic branch visit -- a minimal dead-plain revival set makes
 the whole entry true in a scenario where it is false in reality
-and still false with every available live alternative installed
-(available atoms are monotone, so the masked check is one
-all-installed evaluation, not subset enumeration). Left/right
-association, cross-if nesting, negated without, unless/unless-else,
-compound-condition DNF and ite-with-positive-sibling writings are
-judged by the same truth function and atom roles. A plain live OR
-alternative (`dead or foo`) masks because foo is installable
-there; in `dead unless foo` / `dead if not foo` foo is the
-observed condition -- same truth function, different dependency
-role. `!=` is not an RPM dependency comparator and never strict. Modalias atoms
+and still false under every installation subset of available
+alternatives. Available alternatives are live/native atoms with a
+positive outside-condition occurrence, even if they also occur
+negatively or in a condition elsewhere (a redundant `(baz if foo)`
+conjunct cannot unmask `((dead or foo) if bar)`); monotone
+alternatives (positive only) are all-installed, mixed-role
+alternatives are subset-checked exactly. Role-preserving
+rewrites (left/right association, cross-if nesting, negated
+without, unless/unless-else, compound-condition DNF,
+ite-with-positive-sibling) are judged by the same truth function
+and atom roles. Role-changing rewrites differ by design: a plain
+live OR alternative (`dead or foo`) masks because foo is
+installable there; in `dead unless foo` / `dead if not foo` foo
+is the observed condition -- same truth function, different
+dependency role, and condition-only atoms are not installable
+targets. `!=` is not an RPM dependency comparator: never strict
+and comparator residue failing closed in the evaluator too
+(0 entry occurrences in frame). packageand must be well-formed
+`packageand(comp(:comp)*)`; truncated/empty forms are not
+solver-native reachable by vacuous all([]). Modalias atoms
 are excluded from the genuine headline, but a modalias trigger is
 solver-native reachable for conditional rot; a packageand trigger
 is reachable only when every component is live (below); dead
@@ -138,7 +148,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 69/69 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 70/70 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

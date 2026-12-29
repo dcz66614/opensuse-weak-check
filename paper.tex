@@ -21,7 +21,7 @@ concentrate in the forward fields: Recommends 408/3,144 declarants
 (13.0\%) and Suggests 291/6,204 (4.7\%), against Enhances 3/468 and
 Supplements 54/6,565 (0.8\%). Conditional rot (dead plain target in a
 triggered \texttt{if}/\texttt{unless}/\texttt{else} branch,
-live-masked alternatives excluded by minimal-subset check) adds
+live-masked alternatives excluded by a semantic root witness) adds
 4/15,746 census declarants
 disjoint from the headline genuine set (union 737/15,746);
 all 4 are name-reachable and exactly 3 version-reachable in this
@@ -106,23 +106,33 @@ corrections; census genuine moved 741 to 733.
 A dead plain target in the triggered branch of an
 \texttt{if}/\texttt{unless}/\texttt{else} entry is conditional rot:
 the entry is satisfiable (avoid the condition), yet the target
-silently never arrives when the condition holds. A dead atom masked
-by a live OR alternative in the same branch is not conditional rot;
-dead OR alternatives with no live cover count both, by a
-minimal-subset check (only solver-native modalias and
-all-components-live packageand dead atoms are free in the branch;
-dead file/soname/namespace branch atoms are false, neither
-masking an OR alternative nor satisfying an AND branch;
-two-assignment shared-atom/tautology/negated-implication check,
-r9; same-trigger duplicates and DeMorgan writings such as
-\texttt{(not foo or dead)} count identically to
-\texttt{(dead if foo)}, r10). Modalias atoms are excluded from the
-genuine headline, but a modalias trigger is solver-native
-reachable for conditional rot; a packageand trigger is reachable
-only when every component is live; dead file/soname/namespace
-triggers are not. Conditional rot
-is counted
-separately and never folded into the preregistered headline.
+silently never arrives when the condition holds. It is measured
+by a semantic root witness, not a syntactic branch visit: a
+minimal dead-plain revival set makes the whole entry true in a
+scenario where it is false in reality and still false under
+every installation subset of available alternatives. Available
+alternatives are live or solver-native atoms (modalias, or
+well-formed \texttt{packageand(comp(:comp)*)} with every
+component live; truncated/empty \texttt{packageand(} forms are
+never reachable by vacuous quantification) with a positive
+outside-condition occurrence, even if they also occur negatively
+or in a condition elsewhere, so a redundant
+\texttt{(baz if foo)} conjunct cannot unmask
+\texttt{((dead or foo) if bar)}; monotone alternatives are
+all-installed and mixed-role alternatives subset-checked
+exactly. Dead file/soname/namespace atoms are false in every
+environment, neither masking nor satisfying. Role-preserving
+rewrites (association, cross-if, negated without,
+unless/unless-else, compound-condition DNF, ite, DeMorgan
+writings such as \texttt{(not foo or dead)}) agree; role-changing
+rewrites differ by design: \texttt{(dead unless foo)} counts
+while the same truth function written \texttt{(foo or dead)}
+masks, because condition-only atoms are observed scenario
+variables, not installable targets. \texttt{!=} is not an RPM
+dependency comparator and fails closed as comparator residue
+(zero entry occurrences in this frame). Conditional rot is
+counted separately and never folded into the preregistered
+headline.
 
 \subsection{Sampling}
 Eligible declarants are ordered by SHA256 of
@@ -277,16 +287,19 @@ Frozen raw metadata ships in \texttt{raw/} with SHA256 guards.
 headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
-summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (69 tests, including a synthetic
+summary consistency, external-audit numbers, and document numbers,
+and runs the unit test suite itself (not only a test count);
+\texttt{tests/test\_cli.py} (70 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r14 regressions (exact wide-expression SAT, comparator
+r1--r15 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 semantic root-witness conditional masking (monotone
-all-installed check, syntax-invariant across association,
-cross-if, negated-without, unless, compound DNF and ite
-writings), dead-list
+all-installed plus mixed-role subset installation check,
+role-preserving rewrites agree, role-changing unless-vs-OR
+counterexample disclosed, \texttt{!=} residue and malformed
+\texttt{packageand(} fail-closed, simplified-AST pruning),
+dead-list
 truncation, parser fail-closed). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}

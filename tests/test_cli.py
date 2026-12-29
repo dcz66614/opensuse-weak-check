@@ -360,8 +360,12 @@ class EvalTest(unittest.TestCase):
             '((deadpkg or not foo) if foo)', U), ['deadpkg'])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg and not foo) if foo)', U), [])
+        # r15: bar is both condition and else-branch target and
+        # foo is the then-branch target; installing foo+bar
+        # satisfies the entry, so deadpkg is masked (the old
+        # cond-occurrence exclusion counted it).
         self.assertEqual(conditional_dead_plain(
-            '(foo if bar else (deadpkg or bar))', U), ['deadpkg'])
+            '(foo if bar else (deadpkg or bar))', U), [])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg and foo) unless foo)', U), [])
         # Nested conditionals inherit outer trigger constraints.
@@ -397,7 +401,7 @@ class EvalTest(unittest.TestCase):
             self.assertFalse(sat, expr)
             self.assertEqual(dead, [], expr)
         self.assertEqual(eval_expr('deadpkg!', U)[1], ['deadpkg'])
-        for expr in ('foo>=1', 'foo!=1', '(foo) >= 1', '((foo))>=1'):
+        for expr in ('foo>=1', '(foo) >= 1', '((foo))>=1'):
             self.assertTrue(self.sat(expr), expr)
         # Shared trigger conjunction: dead atom cannot revive to
         # fire its own trigger.
@@ -675,6 +679,69 @@ class EvalTest(unittest.TestCase):
         # is_strict: != is not an RPM comparator, fail closed.
         for tok in ('deadpkg != 1', 'deadpkg!=1', 'deadpkg != 1.0'):
             self.assertFalse(is_strict_token(tok), tok)
+
+    def test_r15_roles_neq_packageand_envs3(self):
+        U = {'foo', 'bar', 'baz', 'qux'}
+        # Roles: a redundant condition/negative occurrence of a
+        # live alternative no longer unmasks it (mixed-role
+        # subset installation check).
+        for expr in ('((deadpkg or foo) if bar)',
+                     '(((deadpkg or foo) if bar) and (baz if foo))',
+                     '(((deadpkg or foo) if bar) and '
+                     '(baz or not foo))',
+                     '((deadpkg if bar) or foo)',
+                     '(((deadpkg if bar) or foo) and (baz if foo))',
+                     '((deadpkg or foo) and (baz or not foo))',
+                     '(foo if bar else (deadpkg or bar))'):
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
+        # Role-changing rewrites differ by design, disclosed:
+        # condition-only foo is not an installable target.
+        for expr in ('(deadpkg unless foo)', '(deadpkg if not foo)'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        self.assertEqual(conditional_dead_plain(
+            '(foo or deadpkg)', U), [])
+        # != is not an RPM comparator anywhere: fail closed in
+        # the evaluator too, no dead-plain leak from residue.
+        for expr in ('foo!=1', 'foo != 1', '(foo != 1 and bar)',
+                     '((deadpkg or foo!=1) if bar)'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertFalse(sat, expr)
+        self.assertEqual(eval_expr('deadpkg!=1', U)[1], ['deadpkg'])
+        self.assertEqual(eval_expr('foo != deadpkg', U)[1], [])
+        # packageand must be well-formed: truncated/empty forms
+        # are not solver-native reachable by vacuous all([]).
+        for a in ('packageand(', 'packageand()', 'packageand(:)',
+                  'packageand(foo:)', 'packageand(:foo)',
+                  'packageand(foo)extra'):
+            self.assertEqual(packageand_components(a), [], a)
+            self.assertNotEqual(atom_kind(a), 'packageand', a)
+        self.assertEqual(packageand_components(
+            'packageand(foo)'), ['foo'])
+        # Malformed packageand trigger is unreachable, and as a
+        # branch alternative it does not mask.
+        for expr in ('(deadpkg if packageand())',
+                     '(deadpkg if packageand(foo:))'):
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or packageand()) if foo)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or packageand(foo:bar)) if baz)', U), [])
+        # envs3 pruning: irrelevant tautology/contradiction
+        # conjuncts and non-candidate dead atoms do not blow up
+        # the search (25 live atoms decide immediately).
+        live = [f'live{i}' for i in range(25)]
+        U2 = set(live) | {'foo'}
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) and not dead2 and '
+            + ' and '.join(f'({a} or not {a})' for a in live)
+            + ')', U2), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) or '
+            + ' or '.join(f'({a} and not {a})' for a in live)
+            + ')', U2), ['deadpkg'])
 
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',

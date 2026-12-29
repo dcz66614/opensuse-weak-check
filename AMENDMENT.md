@@ -273,3 +273,26 @@ cross-if, negated-without, unless/unless-else, compound-condition
 DNF, ite+positive and test_r9 tautology writings agree. is_strict
 rejects != (not an RPM comparator; 0 occurrences in frame, census
 unchanged: genuine 733, strict 691, conditional 4). Tests 69.
+
+r15 (Gemini CONDITIONAL): roles syntax-dependence counterexamples
+fixed -- available alternatives are live/native atoms with a
+positive outside-condition occurrence even if also negative or
+in a condition elsewhere (redundant (baz if foo) conjunct no
+longer unmasks ((dead or foo) if bar); (foo if bar else
+(dead or bar)) is masked by installing foo+bar); monotone
+alternatives all-installed, mixed-role subset-checked exactly.
+Role-changing rewrites disclosed as differing by design
+((dead unless foo) counts, (foo or dead) masks). != fails
+closed in the evaluator too, not only is_strict (0 entry
+occurrences). packageand must be well-formed
+packageand(comp(:comp)*); truncated/empty packageand( /
+packageand() not reachable by vacuous all([]), audit counts
+malformed as never-fire. envs3 pruning: non-candidate dead
+plain atoms False in revival environment, simplified AST
+(tautology/contradiction/absorption, also in eval_expr SAT),
+trigger-first variable order, all-False revival pruned.
+Paper section 2.2 rewritten to the semantic root witness
+(was minimal-subset/two-assignment era); RESULTS r1-r15.
+verify.py runs the unit tests, not only counts/greps them.
+Census unchanged: genuine 733, strict 691, conditional 4.
+Tests 70.

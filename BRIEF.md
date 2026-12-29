@@ -55,8 +55,8 @@ atoms but only 26 declarants.
 Hard plain-name dead census 2/15,746, both the intentional
 `this-is-only-for-build-envs` sentinel (apparent hard rot 0).
 Conditional rot (dead plain target in triggered if/unless/else
-branch, live-masked alternatives excluded by minimal-subset
-check; dead OR alternatives count): 4/15,746 census
+branch, live-masked alternatives excluded by the semantic
+root witness; dead OR alternatives count): 4/15,746 census
 upper bound, disjoint from genuine 733 (union 737); all 4
 name-reachable in snapshot, exactly 3 version-reachable
 (python314 version gate does not fire)
@@ -64,10 +64,15 @@ name-reachable in snapshot, exactly 3 version-reachable
 Packman audit: 14/733 genuine declarants fully explained;
 sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.
 
-Conditional rot (r14) is a semantic root witness: minimal
-dead-plain revival, entry false in reality and with every
-available alternative installed; syntax-invariant across
-association/cross-if/negated-without/unless/compound-DNF/ite
-writings. Census conditional 4/15,746, genuine 733/15,746,
+Conditional rot (r15) is a semantic root witness: minimal
+dead-plain revival, entry false in reality and under every
+installation subset of available alternatives (live/native
+atoms with a positive outside-condition occurrence, even if
+also negative or in a condition elsewhere; monotone ones
+all-installed, mixed-role ones subset-checked). Role-preserving
+rewrites (association/cross-if/negated-without/unless/
+compound-DNF/ite) agree; role-changing rewrites differ by
+design: (dead unless foo) counts, (foo or dead) masks, because
+condition-only foo is not an installable target. Census conditional 4/15,746, genuine 733/15,746,
 strict 691, pilot 4/36, main 7/240, F 1,173; Packman
 sensitivity 719/15,746.

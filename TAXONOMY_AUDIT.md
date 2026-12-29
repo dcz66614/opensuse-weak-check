@@ -61,8 +61,8 @@ python3-Sphinx exists); -32bit 246/259/26/24 (patterns-*-32bit
 bundles inflate atoms). Patterns: 70/149 eligible genuine, 507
 atoms; non-pattern genuine 663/15,597.
 Conditional rot (satisfiable if/unless/else entries with dead plain
-triggered target, live-masked alternatives excluded by
-minimal-subset check; dead OR alternatives count): 4 census
+triggered target, live-masked alternatives excluded by the
+semantic root witness; dead OR alternatives count): 4 census
 declarants, 5 atoms (appmenu-gtk2-module, appmenu-gtk3-module,
 libcontainers-policy-openSUSE, python314-backports.zstd,
 system-group-trusted), 0 in pilot/main; none in Packman.
@@ -80,10 +80,15 @@ Examples in summary.json; audit in EXTERNAL_AUDIT.json.
 
 Census: F 1,173/15,746, genuine 733/15,746, strict 691/15,746.
 
-Conditional rot (r14) is a semantic root witness: minimal
-dead-plain revival, entry false in reality and with every
-available alternative installed; syntax-invariant across
-association/cross-if/negated-without/unless/compound-DNF/ite
-writings. Census conditional 4/15,746, genuine 733/15,746,
+Conditional rot (r15) is a semantic root witness: minimal
+dead-plain revival, entry false in reality and under every
+installation subset of available alternatives (live/native
+atoms with a positive outside-condition occurrence, even if
+also negative or in a condition elsewhere; monotone ones
+all-installed, mixed-role ones subset-checked). Role-preserving
+rewrites (association/cross-if/negated-without/unless/
+compound-DNF/ite) agree; role-changing rewrites differ by
+design: (dead unless foo) counts, (foo or dead) masks, because
+condition-only foo is not an installable target. Census conditional 4/15,746, genuine 733/15,746,
 strict 691, pilot 4/36, main 7/240, F 1,173; Packman
 sensitivity 719/15,746.

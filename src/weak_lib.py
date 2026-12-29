@@ -126,6 +126,27 @@ branch (they mask an OR alternative and do not block an AND
 branch); dead file/soname/namespace branch atoms are False
 (they neither mask nor satisfy), matching trigger reachability.
 
+r15: != is not an RPM comparator anywhere (evaluator as well as
+is_strict_token): foo!=1 / foo != 1 is comparator residue and
+fails closed (0 entry occurrences in frame). packageand must be
+well-formed packageand(comp(:comp)*) with non-empty components;
+a truncated/empty packageand( / packageand() is not solver-native
+reachable by vacuous all([]). Conditional available alternatives
+are live/native atoms with a positive outside-condition
+occurrence, even if they also occur negatively or in a condition
+elsewhere (a redundant (baz if foo) conjunct no longer unmasks
+((dead or foo) if bar)); monotone alternatives (positive only)
+are all-installed, mixed-role alternatives get an exact subset
+installation check. Role-changing rewrites still differ by
+design: (dead unless foo) / (dead if not foo) counts, the same
+truth function written (foo or dead) masks, because in the first
+foo is the observed condition and in the second an installable
+target. envs3 pruning: non-candidate dead plain atoms are False
+in the revival environment too (they were left unassigned, which
+defeated three-valued pruning), the search AST is simplified
+(tautology/contradiction/absorption), and an all-False revival
+branch is pruned immediately.
+
 r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
 after a parenthesised versioned atom) is residue and fails closed;
 only the first comparator+version is stripped. Conditional masked
@@ -139,11 +160,11 @@ are not conditional targets.
 import re
 
 OPS = {'and', 'or', 'not', 'with', 'without', 'if', 'else', 'unless'}
-COMPARATORS = {'>=', '<=', '!=', '>', '<', '='}
+COMPARATORS = {'>=', '<=', '>', '<', '='}
 _TOKEN_RE = re.compile(r'\(|\)|[^\s()]+(?:\([^()]*\)[^\s()]*)*')
 
 
-_VALID_ATTACHED = re.compile(r'^(?:>=|<=|!=|>|<|=)[^<>=!]+$')
+_VALID_ATTACHED = re.compile(r'^(?:>=|<=|>|<|=)[^<>=!]+$')
 _COMPARATOR_LIKE = re.compile(r'^[<>=!~]+(?:[^<>=!~].*)?$')
 
 
@@ -151,7 +172,7 @@ def _is_comparator_like(tok):
     """Standalone comparator/residue token: >=, ==, <>, !, ~>, >=1,
     ==1. A comparator inside capability parentheses is not depth 0
     and never reaches here as a standalone token."""
-    if tok.startswith('!') and not tok.startswith('!='):
+    if tok.startswith('!'):
         return True
     return bool(_COMPARATOR_LIKE.match(tok)) and (
         any(c in tok for c in '<>=') or tok in ('!', '~'))
@@ -188,7 +209,6 @@ def _split_unspaced_version(tok):
         elif ch == ')':
             depth -= 1
         elif depth == 0 and (ch in '<>='
-                             or (ch == '!' and tok[i + 1:i + 2] == '=')
                              or (ch == '~' and tok[i + 1:i + 2] == '>')):
             if i == 0:
                 return [tok]  # standalone residue, handled by caller
@@ -196,7 +216,7 @@ def _split_unspaced_version(tok):
             if _VALID_ATTACHED.match(rest):
                 return [tok[:i]]
             return [tok[:i], rest]
-        elif depth == 0 and ch == '!' and tok[i + 1:i + 2] != '=':
+        elif depth == 0 and ch == '!':
             if i == 0:
                 return [tok]
             return [tok[:i], tok[i:]]
@@ -389,14 +409,16 @@ class _Parser:
 
 def _eval(node, env):
     kind = node[0]
+    if kind == 'const':
+        return node[1]
     if kind == 'atom':
         return env[node[1]]
     if kind == 'not':
         return not _eval(node[1], env)
     if kind == 'and':
-        return _eval(node[1], env) and _eval(node[2], env)
+        return all(_eval(c, env) for c in node[1:])
     if kind == 'or':
-        return _eval(node[1], env) or _eval(node[2], env)
+        return any(_eval(c, env) for c in node[1:])
     if kind == 'implies':
         return (not _eval(node[1], env)) or _eval(node[2], env)
     if kind == 'unless':
@@ -412,6 +434,8 @@ def _atoms(node, acc=None):
         acc = []
     if node[0] == 'atom':
         acc.append(node[1])
+    elif node[0] == 'const':
+        pass
     else:
         for child in node[1:]:
             _atoms(child, acc)
@@ -422,21 +446,23 @@ def _eval3(node, env):
     """Three-valued evaluation: True/False if decided under the
     partial assignment env, else None."""
     kind = node[0]
+    if kind == 'const':
+        return node[1]
     if kind == 'atom':
         return env.get(node[1])
     if kind == 'not':
         v = _eval3(node[1], env)
         return None if v is None else not v
     if kind == 'and':
-        a, b = _eval3(node[1], env), _eval3(node[2], env)
-        if a is False or b is False:
+        vals = [_eval3(c, env) for c in node[1:]]
+        if any(v is False for v in vals):
             return False
-        return True if a and b else None
+        return True if all(vals) else None
     if kind == 'or':
-        a, b = _eval3(node[1], env), _eval3(node[2], env)
-        if a or b:
+        vals = [_eval3(c, env) for c in node[1:]]
+        if any(vals):
             return True
-        return False if a is False and b is False else None
+        return False if all(v is False for v in vals) else None
     if kind == 'implies':
         return _eval3(('or', ('not', node[1]), node[2]), env)
     if kind == 'unless':
@@ -553,14 +579,23 @@ def eval_expr(expr, universe, extra_live=frozenset()):
         # parentheses around a single atom) must not mask dead atoms
         # behind a live alternative. Zero occurrences in frame.
         return False, dead, live
-    return _can_be(ast, universe, True, extra_live), dead, live
+    return _can_be(_simplify(ast), universe, True,
+                   extra_live), dead, live
+
+
+_PACKAGEAND_RE = re.compile(
+    r'packageand\(([A-Za-z0-9][A-Za-z0-9._+\-]*'
+    r'(?::[A-Za-z0-9][A-Za-z0-9._+\-]*)*)\)')
 
 
 def packageand_components(a):
-    """Components of a packageand(a:b) conjunction trigger, else []."""
-    if a.startswith('packageand(') and a.endswith(')'):
-        return a[len('packageand('):-1].split(':')
-    return []
+    """Components of a well-formed packageand(a:b) conjunction
+    trigger, else []. Truncated/empty forms (packageand(,
+    packageand(), packageand(foo:), packageand(foo)extra) are
+    not packageand triggers and never reachable by vacuous
+    all([]) (r15)."""
+    m = _PACKAGEAND_RE.fullmatch(a)
+    return m.group(1).split(':') if m else []
 
 
 def _nnf(node, neg=False):
@@ -600,8 +635,9 @@ def _roles(node, polarity=True, in_cond=False, acc=None):
     variables, not installable alternatives; an atom occurring
     both positively and negatively outside a condition (the DNF
     writing of a conditional, ((foo and dead) or (not foo and
-    bar))) is likewise a scenario variable, since installing it
-    would toggle the condition rather than cover the target."""
+    bar))) is a mixed-role atom: installable (r15), but its
+    installation is subset-checked, not all-installed, since
+    installing it can toggle a condition."""
     if acc is None:
         acc = {}
     kind = node[0]
@@ -631,38 +667,89 @@ def _roles(node, polarity=True, in_cond=False, acc=None):
     return acc
 
 
+def _simplify(node):
+    """Semantics-preserving simplification for the conditional
+    search (r15 envs3 pruning): implies/unless/ite expanded to
+    and/or/not, constant folding, idempotence, complement
+    (a or not a / a and not a) and absorption. Without this,
+    irrelevant tautology conjuncts ((live or not live) and ...)
+    defeat three-valued pruning and the search is exponential
+    in atoms that cannot affect the witness."""
+    kind = node[0]
+    if kind in ('atom', 'const'):
+        return node
+    if kind == 'not':
+        child = _simplify(node[1])
+        if child[0] == 'const':
+            return ('const', not child[1])
+        if child[0] == 'not':
+            return child[1]
+        return ('not', child)
+    if kind == 'implies':
+        return _simplify(('or', ('not', node[1]), node[2]))
+    if kind == 'unless':
+        return _simplify(('or', node[2], node[1]))
+    if kind == 'ite':
+        return _simplify(('or', ('and', node[1], node[2]),
+                          ('and', ('not', node[1]), node[3])))
+    # and / or, flattened
+    children = []
+    for child in node[1:]:
+        c = _simplify(child)
+        if c[0] == kind:
+            children.extend(c[1:])
+        else:
+            children.append(c)
+    absorbing = kind == 'and'  # and: False absorbs; or: True
+    if ('const', not absorbing) in children:
+        return ('const', not absorbing)
+    children = [c for c in dict.fromkeys(children)
+                if c != ('const', absorbing)]
+    if not children:
+        return ('const', absorbing)
+    for c in children:
+        if ('not', c) in children:
+            return ('const', not absorbing)
+    dual = 'or' if kind == 'and' else 'and'
+    children = [c for c in children
+                if not (c[0] == dual
+                        and any(d in children for d in c[1:]))]
+    if len(children) == 1:
+        return children[0]
+    return (kind, *children)
+
+
 def conditional_dead_plain(expr, universe):
     """Dead plain atoms that are conditional rot, reported
     separately from the headline.
 
-    r14 semantic root witness (true syntax invariance): no
-    syntactic branch/trigger visit at all. A candidate counts
-    iff it belongs to a minimal revival set R of dead plain
-    atoms for which some scenario assignment (live atoms and
-    solver-native modalias / all-components-live packageand
-    atoms free; dead plain atoms False in reality, exactly R
-    True after revival; other dead non-plain atoms False)
-    makes the whole entry False in reality and True after
-    revival, the entry is satisfiable in reality (headline F
-    is not double-counted), and no subset of the available
-    alternatives absent in that scenario can be installed
-    instead to satisfy the entry. Available alternatives are
-    live/native atoms occurring positively and never
-    negatively outside condition position: condition-only
-    atoms and both-polarity (DNF-condition) atoms are
-    observed scenario variables, so installing them cannot
-    mask the target. Because the
-    witness is over the whole entry, every equivalent writing
-    -- left/right association, cross-if nesting, negated
-    without, unless/unless-else, compound-condition DNF,
-    ite with positive siblings, DeMorgan -- is judged by the
-    same truth function and the same atom roles. A plain live
-    OR alternative (dead or foo) still masks, because foo is
-    an installable alternative there, while in (dead unless
-    foo) / (dead if not foo) foo is the observed condition:
-    same truth function, different dependency role, disclosed
-    in RESULTS.md. The masked check is a backtracking search
-    with three-valued pruning, not subset enumeration."""
+    Semantic root witness: a candidate counts iff it belongs to
+    a minimal revival set R of dead plain atoms for which some
+    scenario assignment (live atoms and solver-native modalias /
+    well-formed all-components-live packageand atoms free; dead
+    plain atoms False in reality, exactly R True after revival;
+    other dead non-plain atoms False) makes the whole entry
+    False in reality and True after revival, the entry is
+    satisfiable in reality (headline F is not double-counted),
+    and no subset of the available alternatives absent in that
+    scenario can be installed instead to satisfy the entry.
+    Available alternatives are live/native atoms with a positive
+    outside-condition occurrence (r15: even if they also occur
+    negatively or in a condition elsewhere, so a redundant
+    (baz if foo) conjunct cannot unmask ((dead or foo) if bar)).
+    Monotone alternatives (positive only, never negative or in
+    a condition) are all-installed; mixed-role alternatives are
+    subset-checked exactly, since installing one can toggle a
+    condition. Condition-only atoms are observed scenario
+    variables, not installable targets: role-changing rewrites
+    differ by design -- (dead unless foo) / (dead if not foo)
+    counts, the same truth function written (foo or dead)
+    masks. Rewrites preserving atom roles (association,
+    cross-if, negated without, unless/unless-else, compound
+    DNF, ite) are judged by the same truth function and roles.
+    Search: simplified AST, three-valued pruning, revival
+    variables first, all-False revival pruned, non-candidate
+    dead plain atoms False in every environment (r15)."""
     if expr in universe:
         return []
     if not eval_expr(expr, universe)[0]:
@@ -678,15 +765,17 @@ def conditional_dead_plain(expr, universe):
         if atom_kind(a) == 'modalias':
             return True
         if atom_kind(a) == 'packageand':
-            return all(c in universe
-                       for c in packageand_components(a))
+            comps = packageand_components(a)
+            return bool(comps) and all(c in universe for c in comps)
         return False
 
     roles = _roles(ast)
     available = {a for a in all_atoms
-                 if (a in universe or native_reachable(a))
-                 and roles[a][0] and not roles[a][1]
-                 and not roles[a][2]}
+                 if ((a in universe or native_reachable(a))
+                     and roles[a][0])}
+    monotone = {a for a in available
+                if not roles[a][1] and not roles[a][2]}
+    mixed = available - monotone
     revival_atoms = [a for a in all_atoms
                      if a not in universe and is_plain(a)
                      and roles[a][0]]
@@ -694,28 +783,45 @@ def conditional_dead_plain(expr, universe):
         return []
     scenario_atoms = [a for a in all_atoms
                       if a in universe or native_reachable(a)]
+    search_ast = _simplify(ast)
+    freq = {}
+    for a in _atoms(search_ast):
+        freq[a] = freq.get(a, 0) + 1
+    non_avail = sorted((a for a in scenario_atoms
+                        if a not in available),
+                       key=lambda a: -freq.get(a, 0))
+    avail_scen = sorted((a for a in scenario_atoms
+                         if a in available),
+                        key=lambda a: -freq.get(a, 0))
+    # Non-available scenario first: fixing the trigger makes
+    # revival False prune at the first dead atom of a wide AND
+    # branch instead of enumerating revival subsets (r15).
+    variables = ([('s', a) for a in non_avail]
+                 + [('r', a) for a in revival_atoms]
+                 + [('s', a) for a in avail_scen])
     minimal = []
-    variables = ([('s', a) for a in scenario_atoms]
-                 + [('r', a) for a in revival_atoms])
     assign = {}
 
     def envs3():
-        # Reality, revival, and installed (every available
-        # alternative installed, dead atoms still absent).
-        # Available atoms occur only positively outside
-        # condition position, so the entry is monotone in them:
-        # some installation subset satisfies the entry iff
-        # installing all of them does. The masked check is
-        # therefore one evaluation, not subset enumeration
-        # (r14: exponential in the absent-alternative count).
+        # Reality, revival, and installed-partial (monotone
+        # alternatives installed, mixed alternatives unknown
+        # unless already present in the scenario, dead plain
+        # atoms absent). Non-candidate dead plain atoms are
+        # False in revival too: they are never revived, and
+        # leaving them unassigned defeated pruning (r15).
         reality, revival, installed = {}, {}, {}
         for a in all_atoms:
             if a not in universe and is_plain(a):
                 reality[a] = installed[a] = False
-                revival[a] = assign.get(('r', a))
-            elif a in available:
+                revival[a] = (assign.get(('r', a))
+                              if a in revival_atoms else False)
+            elif a in monotone:
                 reality[a] = revival[a] = assign.get(('s', a))
                 installed[a] = True
+            elif a in mixed:
+                reality[a] = revival[a] = assign.get(('s', a))
+                installed[a] = (True if assign.get(('s', a))
+                                else None)
             elif ('s', a) in assign:
                 reality[a] = revival[a] = installed[a] = \
                     assign[('s', a)]
@@ -723,35 +829,87 @@ def conditional_dead_plain(expr, universe):
                 reality[a] = revival[a] = installed[a] = False
         return reality, revival, installed
 
+    def install_sat(free_non_avail):
+        """Exists an installation subset of mixed alternatives
+        (monotone all installed, dead plain absent) satisfying
+        the entry? free_non_avail: unassigned non-available
+        scenario atoms are free (partial node; a False answer
+        means no completion is masked) rather than fixed by a
+        completion that sets available scenario atoms absent."""
+        env = {}
+        free = []
+        for a in all_atoms:
+            if a not in universe and is_plain(a):
+                env[a] = False
+            elif a in monotone:
+                env[a] = True
+            elif a in mixed:
+                if assign.get(('s', a)):
+                    env[a] = True
+                else:
+                    free.append(a)
+            elif ('s', a) in assign:
+                env[a] = assign[('s', a)]
+            elif a in scenario_atoms:
+                if free_non_avail:
+                    free.append(a)
+                else:
+                    env[a] = False
+            else:
+                env[a] = False
+
+        def sat(i):
+            v = _eval3(search_ast, env)
+            if v is not None:
+                return v
+            if i == len(free):
+                return False
+            a = free[i]
+            for bit in (True, False):
+                env[a] = bit
+                if sat(i + 1):
+                    del env[a]
+                    return True
+                del env[a]
+            return False
+
+        return sat(0)
+
+    def record(true_revived):
+        minimal[:] = [m for m in minimal
+                      if not true_revived < m]
+        minimal.append(true_revived)
+
     def search(i):
         true_revived = {a for a in revival_atoms
                         if assign.get(('r', a)) is True}
         if any(m <= true_revived for m in minimal):
             return
+        revival_assigned = sum(1 for a in revival_atoms
+                               if ('r', a) in assign)
+        if revival_assigned == len(revival_atoms) \
+                and not true_revived:
+            return
         reality, revival, installed = envs3()
-        if _eval3(ast, reality) is True:
+        r_val = _eval3(search_ast, reality)
+        if r_val is True:
             return
-        if _eval3(ast, revival) is False:
+        v_val = _eval3(search_ast, revival)
+        if v_val is False:
             return
-        if _eval3(ast, installed) is True:
-            return
-        decided = (_eval3(ast, reality) is False
-                   and _eval3(ast, revival) is True
-                   and _eval3(ast, installed) is False)
-        if decided or i == len(variables):
-            if not true_revived:
+        if _eval3(search_ast, installed) is True:
+            return  # masked under every completion
+        if r_val is False and v_val is True and true_revived:
+            if all(('s', a) in assign for a in non_avail):
+                if not install_sat(free_non_avail=False):
+                    record(true_revived)
                 return
-            if not decided:
-                if (_eval(ast, reality) or not _eval(ast, revival)
-                        or _eval(ast, installed)):
-                    return
-            minimal[:] = [m for m in minimal
-                          if not true_revived < m]
-            minimal.append(true_revived)
+            if not install_sat(free_non_avail=True):
+                record(true_revived)
+                return
+        if i == len(variables):
             return
         var = variables[i]
-        # Revival False first: minimal sets are found before
-        # their supersets, which the prune above then cuts.
         bits = (False, True) if var[0] == 'r' else (True, False)
         for bit in bits:
             assign[var] = bit
@@ -770,7 +928,7 @@ def atom_kind(a):
     # must not be lumped into generic namespace counts.
     if a.startswith('modalias('):
         return 'modalias'
-    if a.startswith('packageand('):
+    if _PACKAGEAND_RE.fullmatch(a):
         return 'packageand'
     if '.so' in a:
         return 'soname'
