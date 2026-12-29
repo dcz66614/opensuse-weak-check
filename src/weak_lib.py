@@ -731,6 +731,12 @@ def _ite_dnf(node):
         # is a target there, not a pure observed condition.
         if any(a in cond for c in rest for a in _atoms(c)):
             return None
+        if not rest:
+            # Empty-rest hijack (r19): a branch that is a pure
+            # condition literal, e.g. (foo or (not foo and dead)),
+            # is the ordinary OR (foo or dead) with foo an
+            # installable alternative, not an ite writing.
+            return None
         rests.append(rest)
         branch_conds.append(cubes)
     # Each condition atom must actually partition: both
@@ -763,7 +769,9 @@ def _ite_dnf(node):
     return cond, rests
 
 
-def _roles(node, polarity=True, in_cond=False, acc=None):
+
+def _roles(node, polarity=True, in_cond=False, acc=None,
+           universe=frozenset()):
     """Per-atom occurrence roles: [positive-outside-condition,
     negative-outside-condition, in-condition]. Condition atoms
     (if/unless/else condition subtrees) are observed scenario
@@ -785,30 +793,30 @@ def _roles(node, polarity=True, in_cond=False, acc=None):
         else:
             r[1] = True
     elif kind == 'not':
-        _roles(node[1], not polarity, in_cond, acc)
+        _roles(node[1], not polarity, in_cond, acc, universe)
     elif kind == 'or' and not in_cond and _ite_dnf(node):
         # Partition-DNF writing of an ite (r16 binary, r17
         # compound/ternary): condition atoms are observed, as
         # in (X if A else Y), not installable alternatives.
         cond, rests = _ite_dnf(node)
         for a in cond:
-            _roles(('atom', a), True, True, acc)
+            _roles(('atom', a), True, True, acc, universe)
         for rest in rests:
             for child in rest:
-                _roles(child, polarity, in_cond, acc)
+                _roles(child, polarity, in_cond, acc, universe)
     elif kind in ('and', 'or'):
-        _roles(node[1], polarity, in_cond, acc)
-        _roles(node[2], polarity, in_cond, acc)
+        _roles(node[1], polarity, in_cond, acc, universe)
+        _roles(node[2], polarity, in_cond, acc, universe)
     elif kind == 'implies':
-        _roles(node[1], True, True, acc)
-        _roles(node[2], polarity, in_cond, acc)
+        _roles(node[1], True, True, acc, universe)
+        _roles(node[2], polarity, in_cond, acc, universe)
     elif kind == 'unless':
-        _roles(node[1], polarity, in_cond, acc)
-        _roles(node[2], True, True, acc)
+        _roles(node[1], polarity, in_cond, acc, universe)
+        _roles(node[2], True, True, acc, universe)
     elif kind == 'ite':
-        _roles(node[1], True, True, acc)
-        _roles(node[2], polarity, in_cond, acc)
-        _roles(node[3], polarity, in_cond, acc)
+        _roles(node[1], True, True, acc, universe)
+        _roles(node[2], polarity, in_cond, acc, universe)
+        _roles(node[3], polarity, in_cond, acc, universe)
     return acc
 
 
@@ -951,7 +959,7 @@ def conditional_dead_plain(expr, universe):
             return bool(comps) and all(c in universe for c in comps)
         return False
 
-    roles = _roles(ast)
+    roles = _roles(ast, universe=universe)
     available = {a for a in all_atoms
                  if ((a in universe or native_reachable(a))
                      and roles[a][0])}
@@ -974,6 +982,12 @@ def conditional_dead_plain(expr, universe):
     # search enumerate combinations of low-frequency atoms
     # first (revival-frequency explosion).
     revival_atoms.sort(key=lambda a: -freq.get(a, 0))
+    # Freq-0 filter (r19): dead atoms simplified out of the
+    # search AST (tautology/factored conjuncts) cannot affect
+    # any witness and are never in a minimal revival set;
+    # branching on them exploded the search when no witness
+    # covered them (coverage early-stop never fired).
+    revival_atoms = [a for a in revival_atoms if freq.get(a)]
     # Atoms simplified away (tautology/factored conjuncts, r17)
     # cannot affect the witness: never branch on them, even
     # though _roles marked them condition atoms.
@@ -1036,12 +1050,12 @@ def conditional_dead_plain(expr, universe):
             elif a in mixed:
                 if assign.get(('s', a)):
                     env[a] = True
-                else:
+                elif freq.get(a):
                     free.append(a)
             elif ('s', a) in assign:
                 env[a] = assign[('s', a)]
             elif a in scenario_atoms:
-                if free_non_avail:
+                if free_non_avail and freq.get(a):
                     free.append(a)
                 else:
                     env[a] = False
@@ -1090,8 +1104,14 @@ def conditional_dead_plain(expr, universe):
             return  # every candidate already in a minimal set
         true_revived = {a for a in revival_atoms
                         if assign.get(('r', a)) is True}
-        if any(m <= true_revived for m in minimal):
-            return
+        # No subset-coverage prune (r19): a recorded minimal
+        # set m <= true_revived does not make this subtree
+        # useless -- under the opposite scenario polarity the
+        # same revival superset can shrink to a different
+        # minimal set (record() drops atoms not needed under
+        # that polarity), so pruning flipped results with
+        # scenario order. Only the union-coverage stop above
+        # (every candidate already counted) is sound.
         revival_assigned = sum(1 for a in revival_atoms
                                if ('r', a) in assign)
         if revival_assigned == len(revival_atoms) \

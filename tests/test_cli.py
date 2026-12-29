@@ -888,6 +888,52 @@ class EvalTest(unittest.TestCase):
             + ') if foo)')
         self.assertEqual(len(conditional_dead_plain(expr, U)), n)
 
+    def test_r19_coverage_freq0_empty_rest_two_layer_neg_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y'}
+        # Empty-rest hijack: pure-condition branch is ordinary OR.
+        self.assertEqual(conditional_dead_plain(
+            '(foo or (not foo and dead1))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar) or ((not foo or not bar) and dead1))',
+            U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and (bar or (not bar and dead1))) or '
+            '(not foo and baz))', U), [])
+        # Two-layer partition DNF still counts both layers.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and (((bar and dead1) or (not bar and dead3)) '
+            'or ((baz and dead2) or (not baz and dead4)))) or '
+            '(not foo and qux))', U),
+            ['dead1', 'dead3', 'dead2', 'dead4'])
+        self.assertEqual(conditional_dead_plain(
+            '(((foo and dead1) or (not foo and bar)) and '
+            '((baz and dead2) or (not baz and qux)))', U),
+            ['dead1', 'dead2'])
+        # Negated-without condition forms.
+        for expr in ('(dead1 if not (foo without bar))',
+                     '(dead1 unless not (foo without bar))',
+                     '(((foo without bar) and dead1) or '
+                     '(not (foo without bar) and baz))',
+                     '((not (foo without bar) and dead1) or '
+                     '((foo without bar) and baz))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        # Freq-0 dead atoms simplified out of the search AST
+        # neither count nor explode the search, witness or not;
+        # coverage subset prune removed (polarity-flip safe):
+        # both polarity witnesses are found.
+        n = 24
+        taut = ' and '.join(f'(dead{i} or not dead{i})'
+                             for i in range(1, n))
+        self.assertEqual(conditional_dead_plain(
+            f'((dead0 if foo) and {taut})', U), ['dead0'])
+        self.assertEqual(conditional_dead_plain(
+            f'(((dead0 or bar) if foo) and {taut})', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 if foo) and (dead2 if bar))', U),
+            ['dead1', 'dead2'])
+
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):
