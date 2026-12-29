@@ -170,7 +170,7 @@ ck('audit 32bit', r['audits']['bit32'] == dict(
 ck('audit packageand framing', r['audits']['packageand'] == dict(
     entries=263, declarants=240, all_live_component_entries=212,
     dead_component_entries=51, dead_component_declarants=51,
-    dead_components_distinct=29))
+    dead_components_distinct=29, malformed_entries=0))
 ck('audit python flavor split', r['audits']['python_flavor'] == dict(
     distinct_atoms=380, occurrences=492, declarants_any=262,
     declarants_only=262, genuine_declarants_flavor_deduped=603,
@@ -226,14 +226,14 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 70/70','semantic root witness','r1-r15', '212/263', '262/733',
+                       'Tests 71/71','semantic root witness','r1-r16', '212/263', '262/733',
                        '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'semantic root witness', 'role-changing',
-                      '70 tests', 'r1--r15', '212 have every component',
+                      '71 tests', 'r1--r16', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -273,7 +273,7 @@ import io
 import unittest
 _suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
 _n_tests = _suite.countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 70)
+ck(f'live test count {_n_tests}', _n_tests == 71)
 _result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
 ck(f'unit tests run {_result.testsRun}/{_n_tests}',
    _result.testsRun == _n_tests and _result.wasSuccessful())

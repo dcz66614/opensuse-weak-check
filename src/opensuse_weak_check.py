@@ -336,33 +336,39 @@ def analyze(raw_dir):
     # dead-component subset can never fire. Counted over all
     # eligible entries (the taxonomy 263 is the same set: every
     # packageand entry is unsatisfiable vs the universe).
-    pa_entries = pa_all_live = pa_dead_comp = 0
+    # r16 audit consistency: count the same set as the taxonomy
+    # (packageand dead atoms of unsatisfiable entries), not a
+    # regex sweep over every token, which could count matches
+    # inside satisfiable/masked entries and malformed forms the
+    # taxonomy classifies elsewhere. Malformed packageand-like
+    # dead atoms are counted separately, never as all-live by
+    # vacuous all([]) and never in dead_components_distinct.
+    pa_entries = pa_all_live = pa_dead_comp = pa_malformed = 0
     pa_decl, pa_dead_decl, pa_dead_atoms = set(), set(), set()
-    for p in elig:
-        for f in FIELDS:
-            for tok in p[f]:
-                for m in re.finditer(r'packageand\([^)]*\)', tok):
-                    comps = packageand_components(m.group(0))
+    for p, (de, g, s, cond) in zip(elig, census_rows):
+        for e in de:
+            for a in e['dead_atoms']:
+                if atom_kind(a) == 'packageand':
+                    comps = packageand_components(a)
                     pa_entries += 1
                     pa_decl.add((p['name'], p['arch']))
-                    # Malformed packageand( is never-fire, not
-                    # all-live by vacuous all([]) (r15).
-                    dead_comps = ([c for c in comps
-                                   if c not in universe]
-                                  or ([] if comps
-                                      else [m.group(0)]))
+                    dead_comps = [c for c in comps
+                                  if c not in universe]
                     if dead_comps:
                         pa_dead_comp += 1
                         pa_dead_decl.add((p['name'], p['arch']))
                         pa_dead_atoms.update(dead_comps)
                     else:
                         pa_all_live += 1
+                elif a.startswith('packageand('):
+                    pa_malformed += 1
     audits['packageand'] = dict(
         entries=pa_entries, declarants=len(pa_decl),
         all_live_component_entries=pa_all_live,
         dead_component_entries=pa_dead_comp,
         dead_component_declarants=len(pa_dead_decl),
-        dead_components_distinct=len(pa_dead_atoms))
+        dead_components_distinct=len(pa_dead_atoms),
+        malformed_entries=pa_malformed)
     # r10 python flavor-split caveat: python313-/python314-
     # declarants are flavor copies of one upstream package; the
     # same missing flavor target is counted once per flavor

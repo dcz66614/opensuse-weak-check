@@ -583,6 +583,7 @@ def eval_expr(expr, universe, extra_live=frozenset()):
                    extra_live), dead, live
 
 
+_MODALIAS_RE = re.compile(r'modalias\([^()\s]+\)')
 _PACKAGEAND_RE = re.compile(
     r'packageand\(([A-Za-z0-9][A-Za-z0-9._+\-]*'
     r'(?::[A-Za-z0-9][A-Za-z0-9._+\-]*)*)\)')
@@ -628,6 +629,26 @@ def _nnf(node, neg=False):
     raise ValueError(kind)
 
 
+def _ite_dnf_cond(node):
+    """Condition subtree A if node is the DNF writing of an ite,
+    ((A and X) or ((not A) and Y)) in either OR order and either
+    conjunct order, else None (r16)."""
+    if node[0] != 'or' or len(node) != 3:
+        return None
+    branches = []
+    for branch in node[1:]:
+        if branch[0] != 'and' or len(branch) != 3:
+            return None
+        branches.append(branch[1:])
+    for a in branches[0]:
+        if ('not', a) in branches[1]:
+            return a
+    for a in branches[1]:
+        if ('not', a) in branches[0]:
+            return a
+    return None
+
+
 def _roles(node, polarity=True, in_cond=False, acc=None):
     """Per-atom occurrence roles: [positive-outside-condition,
     negative-outside-condition, in-condition]. Condition atoms
@@ -651,6 +672,20 @@ def _roles(node, polarity=True, in_cond=False, acc=None):
             r[1] = True
     elif kind == 'not':
         _roles(node[1], not polarity, in_cond, acc)
+    elif kind == 'or' and not in_cond and _ite_dnf_cond(node):
+        # DNF writing of an ite, ((A and X) or ((not A) and Y))
+        # in either order (r16): A is the observed condition,
+        # exactly as in (X if A else Y), not an installable
+        # mixed-role alternative. Without this the else-branch
+        # writing ((foo and bar) or (not foo and dead)) was
+        # masked by installing foo+bar while the ite writing
+        # (bar if foo else dead) counted.
+        cond = _ite_dnf_cond(node)
+        _roles(cond, True, True, acc)
+        for branch in node[1:]:
+            for child in branch[1:]:
+                if child != cond and child != ('not', cond):
+                    _roles(child, polarity, in_cond, acc)
     elif kind in ('and', 'or'):
         _roles(node[1], polarity, in_cond, acc)
         _roles(node[2], polarity, in_cond, acc)
@@ -899,12 +934,35 @@ def conditional_dead_plain(expr, universe):
             return
         if _eval3(search_ast, installed) is True:
             return  # masked under every completion
-        if r_val is False and v_val is True and true_revived:
+        if r_val is False and v_val is True and true_revived \
+                and revival_assigned == len(revival_atoms):
+            # Witness at a partial node (r16): only record once
+            # every revival variable is assigned. Recording a
+            # partial true_revived and returning pruned smaller
+            # or different minimal sets in sibling subtrees
+            # (search early-return false negatives). With revival
+            # fully assigned every completion below shares this
+            # revival set, so returning is sound and keeps
+            # irrelevant scenario atoms (tautology conjuncts)
+            # from enumerating 2^n completions. A masked verdict
+            # is exact only once non-available scenario atoms are
+            # all assigned; otherwise fall through and branch.
             if all(('s', a) in assign for a in non_avail):
                 if not install_sat(free_non_avail=False):
                     record(true_revived)
-                return
-            if not install_sat(free_non_avail=True):
+                    return
+                # Masked under installable-unassigned-mixed is
+                # not exact while available scenario atoms are
+                # unassigned: a completion where a mixed atom is
+                # present (cannot be uninstalled) may be
+                # unmasked. Only prune when every available
+                # scenario atom is assigned, or the unassigned
+                # ones no longer occur in the simplified AST
+                # (tautology conjuncts), else fall through.
+                if all(('s', a) in assign or not freq.get(a)
+                       for a in avail_scen):
+                    return
+            elif not install_sat(free_non_avail=True):
                 record(true_revived)
                 return
         if i == len(variables):
@@ -926,7 +984,7 @@ def atom_kind(a):
     # Solver-native Supplements triggers are their own kinds (r2):
     # modalias(...) hardware matches and packageand(a:b) conjunctions
     # must not be lumped into generic namespace counts.
-    if a.startswith('modalias('):
+    if _MODALIAS_RE.fullmatch(a):
         return 'modalias'
     if _PACKAGEAND_RE.fullmatch(a):
         return 'packageand'

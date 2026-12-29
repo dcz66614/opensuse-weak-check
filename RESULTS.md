@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r15 review corrections
+NO-GO 2/36, which explicitly required this). r1-r16 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -82,7 +82,18 @@ targets. `!=` is not an RPM dependency comparator: never strict
 and comparator residue failing closed in the evaluator too
 (0 entry occurrences in frame). packageand must be well-formed
 `packageand(comp(:comp)*)`; truncated/empty forms are not
-solver-native reachable by vacuous all([]). Modalias atoms
+solver-native reachable by vacuous all([]); the packageand
+audit counts the same unsatisfiable-entry dead-atom set as the
+taxonomy (263 entries, malformed_entries 0), not a regex sweep
+over all tokens. The else-branch ite DNF writing
+`((foo and bar) or (not foo and dead))` is role-normalised to
+`(bar if foo else dead)`: foo is the observed condition, not an
+installable alternative. Search witnesses are recorded only
+once every revival variable is assigned, and a masked verdict
+prunes only once available scenario atoms are assigned (or
+simplified away, e.g. tautology conjuncts). Modalias must be
+well-formed `modalias(<nonempty>)`; empty/truncated forms are
+not solver-native reachable and do not mask. Modalias atoms
 are excluded from the genuine headline, but a modalias trigger is
 solver-native reachable for conditional rot; a packageand trigger
 is reachable only when every component is live (below); dead
@@ -148,7 +159,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 70/70 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 71/71 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

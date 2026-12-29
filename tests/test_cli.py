@@ -531,6 +531,9 @@ class EvalTest(unittest.TestCase):
             '(deadpkg if (foo or not foo))', U), [])
 
     def test_r12_root_pivotal_conditional(self):
+        U = {'foo', 'bar', 'baz', 'qux'}  # qux live (r16: the
+        # global U has no qux, so the else-ite case below was
+        # silently testing a dead condition atom)
         # Tautology / self-masking writings never count.
         for expr in ('((deadpkg if foo) or ((deadpkg or foo) if bar))',
                      '((deadpkg or foo) if (bar or not bar))',
@@ -742,6 +745,55 @@ class EvalTest(unittest.TestCase):
             '((deadpkg if foo) or '
             + ' or '.join(f'({a} and not {a})' for a in live)
             + ')', U2), ['deadpkg'])
+
+    def test_r16_search_else_dnf_modalias_empty(self):
+        U = {'foo', 'bar', 'baz', 'qux'}
+        # Search early return: a partial-node witness must not
+        # prune smaller/different minimal sets (random-search
+        # counterexamples vs brute-force semantic definition).
+        self.assertEqual(conditional_dead_plain(
+            '(((qux if dead1) if (foo without dead2) else '
+            '(bar without qux)) if baz else '
+            '((dead1 or baz) if (baz if dead1)))', U), ['dead1'])
+        # (A second random counterexample is now [] under the
+        # r16 DNF-ite role normalisation below, brute-force
+        # checked; not asserted as a witness.)
+        # Else-branch ite == its DNF writing, either order:
+        # the condition atom is observed, not installable.
+        for expr in ('(bar if foo else dead1)',
+                     '((foo and bar) or (not foo and dead1))',
+                     '((not foo and dead1) or (foo and bar))',
+                     '(dead1 if foo else bar)',
+                     '((foo and dead1) or (not foo and bar))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        # Tautology scenario atoms do not explode the search:
+        # 25 irrelevant live tautology conjuncts decide at once.
+        live = [f'live{i}' for i in range(25)]
+        U2 = set(live) | {'foo'}
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 if foo) and '
+            + ' and '.join(f'({a} or not {a})' for a in live)
+            + ')', U2), ['dead1'])
+        # modalias must be well-formed modalias(<nonempty>):
+        # empty/truncated forms are not solver-native reachable
+        # and do not mask as a branch alternative.
+        for a in ('modalias()', 'modalias(', 'modalias(x)extra'):
+            self.assertNotEqual(atom_kind(a), 'modalias', a)
+        self.assertEqual(atom_kind('modalias(pci:v0000)'),
+                         'modalias')
+        self.assertEqual(conditional_dead_plain(
+            '(dead1 if modalias())', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 or modalias()) if foo)', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 or modalias(pci:v0000)) if foo)', U), [])
+        # Empty expression fails closed, no atoms leak.
+        for expr in ('', '()', '   '):
+            self.assertEqual(eval_expr(expr, U),
+                             (False, [], []), expr)
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
 
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',

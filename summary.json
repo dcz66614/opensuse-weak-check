@@ -4228,7 +4228,8 @@
    "all_live_component_entries": 212,
    "dead_component_entries": 51,
    "dead_component_declarants": 51,
-   "dead_components_distinct": 29
+   "dead_components_distinct": 29,
+   "malformed_entries": 0
   },
   "python_flavor": {
    "distinct_atoms": 380,
