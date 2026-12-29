@@ -278,13 +278,15 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (68 tests, including a synthetic
+\texttt{tests/test\_cli.py} (69 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r13 regressions (exact wide-expression SAT, comparator
+r1--r14 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
-context-aware minimal-subset masking including dead OR
-alternatives and shared/nested triggers, dead-list
+semantic root-witness conditional masking (monotone
+all-installed check, syntax-invariant across association,
+cross-if, negated-without, unless, compound DNF and ite
+writings), dead-list
 truncation, parser fail-closed). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}

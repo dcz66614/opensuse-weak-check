@@ -29,12 +29,14 @@ def is_strict_token(tok):
     absorbed residue into the atom name and is_plain() waved it
     through. Census strict 692 -> 691 (the macro literal).
     r13: RPM version strings may contain ~ and ^ (tilde/caret
-    sorting) and != is a valid comparator; a rich-dependency
+    sorting); r14: != is not an RPM dependency comparator
+    (<, >, =, <=, >= only) and fails closed, as does a
+    rich-dependency
     keyword (and/or/with/without/if/else/unless/not) is never a
     strict plain atom, bare or version-constrained."""
     m = re.fullmatch(
         r'([A-Za-z0-9][A-Za-z0-9._+\-]*)'
-        r'(?:\s*(?:>=|<=|!=|>|<|=)\s*'
+        r'(?:\s*(?:>=|<=|>|<|=)\s*'
         r'[A-Za-z0-9][A-Za-z0-9._+\-:~^]*)?', tok)
     return (bool(m) and is_plain(m.group(1))
             and m.group(1) not in ('and', 'or', 'with', 'without',

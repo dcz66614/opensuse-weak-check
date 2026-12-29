@@ -79,3 +79,11 @@ External audit: 16/1,202 distinct genuine dead atoms in Packman,
 Examples in summary.json; audit in EXTERNAL_AUDIT.json.
 
 Census: F 1,173/15,746, genuine 733/15,746, strict 691/15,746.
+
+Conditional rot (r14) is a semantic root witness: minimal
+dead-plain revival, entry false in reality and with every
+available alternative installed; syntax-invariant across
+association/cross-if/negated-without/unless/compound-DNF/ite
+writings. Census conditional 4/15,746, genuine 733/15,746,
+strict 691, pilot 4/36, main 7/240, F 1,173; Packman
+sensitivity 719/15,746.

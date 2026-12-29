@@ -63,3 +63,11 @@ name-reachable in snapshot, exactly 3 version-reachable
 (frame 3.14.11), 0 pilot/main, separate.
 Packman audit: 14/733 genuine declarants fully explained;
 sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.
+
+Conditional rot (r14) is a semantic root witness: minimal
+dead-plain revival, entry false in reality and with every
+available alternative installed; syntax-invariant across
+association/cross-if/negated-without/unless/compound-DNF/ite
+writings. Census conditional 4/15,746, genuine 733/15,746,
+strict 691, pilot 4/36, main 7/240, F 1,173; Packman
+sensitivity 719/15,746.

@@ -38,3 +38,11 @@ excluding cupy-only declarants census genuine is 727/15,746.
 See RESULTS.md, TAXONOMY_AUDIT.md, PROTOCOL.md, BRIEF.md,
 EXTERNAL_AUDIT.json.
 Pre-review staging, not a passed release.
+
+Conditional rot (r14) is a semantic root witness: minimal
+dead-plain revival, entry false in reality and with every
+available alternative installed; syntax-invariant across
+association/cross-if/negated-without/unless/compound-DNF/ite
+writings. Census conditional 4/15,746, genuine 733/15,746,
+strict 691, pilot 4/36, main 7/240, F 1,173; Packman
+sensitivity 719/15,746.

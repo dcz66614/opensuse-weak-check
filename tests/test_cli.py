@@ -601,11 +601,79 @@ class EvalTest(unittest.TestCase):
             '((deadpkg or /usr/bin/x) if foo)', U), ['deadpkg'])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg and /usr/bin/x) if foo)', U), [])
-        # is_strict ~ ^ != valid; keywords never strict
-        for tok in ('deadpkg >= 1~rc1', 'deadpkg >= 1^git1',
-                    'deadpkg != 1'):
+        # is_strict ~ ^ valid; keywords never strict
+        for tok in ('deadpkg >= 1~rc1', 'deadpkg >= 1^git1'):
             self.assertTrue(is_strict_token(tok), tok)
         for tok in ('and', 'or >= 1', 'if', 'without', 'not >= 1'):
+            self.assertFalse(is_strict_token(tok), tok)
+
+    def test_r14_semantic_syntax_invariance(self):
+        U = {'foo', 'bar', 'baz', 'qux'}
+        # Every equivalent writing, same answer: left/right
+        # association multi-dead, cross-if, negated without,
+        # unless/unless-else, compound-condition DNF, ite with
+        # positive siblings (r14 semantic root witness; no
+        # syntactic branch visit remains to disagree).
+        pairs = [
+            ('(((dead1 if foo) and (dead2 if foo)) and '
+             '(dead3 if foo))',
+             '((dead1 if foo) and ((dead2 if foo) and '
+             '(dead3 if foo)))', ['dead1', 'dead2', 'dead3']),
+            ('(((dead1 or dead2) or dead3) if foo)',
+             '((dead1 or (dead2 or dead3)) if foo)',
+             ['dead1', 'dead2', 'dead3']),
+            ('((dead1 if foo) if bar)', '(dead1 if (foo and bar))',
+             ['dead1']),
+            ('not (foo without dead1)', '(dead1 if foo)',
+             ['dead1']),
+            ('not ((foo and bar) without (dead1 or dead2))',
+             '((dead1 or dead2) if (foo and bar))',
+             ['dead1', 'dead2']),
+            ('(dead1 unless foo)', '(dead1 if not foo)',
+             ['dead1']),
+            ('(dead1 unless foo else bar)',
+             '(bar if foo else dead1)', ['dead1']),
+            ('((dead1 unless foo) unless bar)',
+             '(dead1 unless (foo or bar))', ['dead1']),
+            ('(((foo and bar) and dead1) or '
+             '(not (foo and bar) and baz))',
+             '(dead1 if (foo and bar) else baz)', ['dead1']),
+            ('(((foo or bar) and dead1) or '
+             '((not foo and not bar) and baz))',
+             '(dead1 if (foo or bar) else baz)', ['dead1']),
+            ('((foo and (dead1 and dead2)) or (not foo and baz))',
+             '((dead1 and dead2) if foo else baz)',
+             ['dead1', 'dead2']),
+            ('((dead1 if foo else bar) and baz)',
+             '(((foo and dead1) or (not foo and bar)) and baz)',
+             ['dead1']),
+            ('((dead1 if foo else bar) or baz)',
+             '(((foo and dead1) or (not foo and bar)) or baz)', []),
+            ('(foo and (dead1 if bar else baz))',
+             '((foo and bar and dead1) or '
+             '(foo and not bar and baz))', ['dead1']),
+            # test_r9 family under the semantic witness:
+            # tautology/self-masking still never counts.
+            ('(dead1 if (foo or not foo))', 'dead1', []),
+            ('((dead1 if foo) or ((dead1 or foo) if bar))',
+             '((dead1 or foo) if (bar or not bar))', []),
+        ]
+        for a, b, want in pairs:
+            self.assertEqual(conditional_dead_plain(a, U), want, a)
+            self.assertEqual(conditional_dead_plain(b, U), want, b)
+        # Masked check is monotone all-installed evaluation,
+        # not subset enumeration: 30 live OR alternatives and
+        # a 25-way live AND alternative decide immediately.
+        live = [f'live{i}' for i in range(30)]
+        U2 = set(live) | {'foo'}
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 or ' + ' or '.join(live) + ') if foo)', U2),
+            [])
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 or (' + ' and '.join(live[:25]) +
+            ')) if foo)', U2), [])
+        # is_strict: != is not an RPM comparator, fail closed.
+        for tok in ('deadpkg != 1', 'deadpkg!=1', 'deadpkg != 1.0'):
             self.assertFalse(is_strict_token(tok), tok)
 
     def test_r11_is_strict_fail_closed(self):

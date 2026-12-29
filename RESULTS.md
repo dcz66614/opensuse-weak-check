@@ -60,10 +60,19 @@ silently absent when the condition holds), reported separately, not
 in the headline; a dead atom masked by a live OR alternative in the
 same branch (`(dead or foo) if bar`) is not conditional rot, while
 dead OR alternatives with no live cover (`(dead or dead2) if bar`)
-count both (minimal-subset check, r6; two-assignment shared-atom/
-tautology/negated-implication check, r9; same-trigger duplicates
-and DeMorgan writings count identically, r10: `(not foo or dead)`
-and `not (foo and not dead)` are `(dead if foo)`). Modalias atoms
+count both. r14: conditional rot is a semantic root witness, not
+a syntactic branch visit -- a minimal dead-plain revival set makes
+the whole entry true in a scenario where it is false in reality
+and still false with every available live alternative installed
+(available atoms are monotone, so the masked check is one
+all-installed evaluation, not subset enumeration). Left/right
+association, cross-if nesting, negated without, unless/unless-else,
+compound-condition DNF and ite-with-positive-sibling writings are
+judged by the same truth function and atom roles. A plain live OR
+alternative (`dead or foo`) masks because foo is installable
+there; in `dead unless foo` / `dead if not foo` foo is the
+observed condition -- same truth function, different dependency
+role. `!=` is not an RPM dependency comparator and never strict. Modalias atoms
 are excluded from the genuine headline, but a modalias trigger is
 solver-native reachable for conditional rot; a packageand trigger
 is reachable only when every component is live (below); dead
@@ -129,7 +138,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 68/68 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 69/69 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

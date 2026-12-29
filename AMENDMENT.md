@@ -264,3 +264,12 @@ RESULTS genuine-minus-strict wording corrected (rich-entry rot
 plus the one macro-literal declarant). is_strict_token accepts
 RPM ~ ^ version characters and !=, rejects rich keywords as
 atoms. Tests 68.
+r14 (Gemini FAIL): conditional rot rewritten as a semantic root
+witness (no syntactic branch/trigger visit): minimal revival set,
+entry false in reality and with every available alternative
+installed (monotone all-installed masked check, replacing subset
+enumeration), true after revival. Left/right-assoc multi-dead,
+cross-if, negated-without, unless/unless-else, compound-condition
+DNF, ite+positive and test_r9 tautology writings agree. is_strict
+rejects != (not an RPM comparator; 0 occurrences in frame, census
+unchanged: genuine 733, strict 691, conditional 4). Tests 69.
