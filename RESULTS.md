@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r7 review corrections
+NO-GO 2/36, which explicitly required this). r1-r9 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -50,7 +50,11 @@ silently absent when the condition holds), reported separately, not
 in the headline; a dead atom masked by a live OR alternative in the
 same branch (`(dead or foo) if bar`) is not conditional rot, while
 dead OR alternatives with no live cover (`(dead or dead2) if bar`)
-count both (minimal-subset check, r6).
+count both (minimal-subset check, r6; two-assignment shared-atom/
+tautology/negated-implication check, r9). Modalias/packageand atoms
+are excluded from the genuine headline, but a dead modalias/
+packageand trigger is solver-native reachable for conditional rot;
+dead file/soname/namespace triggers are not.
 
 ## Result
 - **Pilot genuine-F 4/36 (11.1%, Wilson 95% 4.4-25.3%) — gate >=3/36 GO.**
@@ -112,7 +116,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 62/62 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 63/63 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

@@ -184,3 +184,22 @@ r7 review corrections (2026-12-29, estimand/headline unchanged):
    3/36, still at gate; census sensitivity 727/15,746 unchanged.
    Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
    Tests 61.
+
+r8-r9 review corrections (2026-12-29, estimand/headline unchanged):
+r8: empty comparator RHS and attached ! residue fail closed;
+boolean-group comparator is residue; shared trigger conjunction
+and non-plain trigger reachability (modalias/packageand only).
+r9: conditional collect is a two-assignment check sharing one
+live/non-plain assignment -- context must hold in reality (shared
+same-atom conjunction (dead if (dead and foo)) cannot fire, but
+(dead if ((dead and foo) or bar)) counts via bar), branch must not
+be reality-satisfiable under context (masked), and a minimal
+revival set must make branch+context hold together (tautology
+trigger counts only when genuinely required; (dead if not dead)
+never counts). Spaced comparator RHS embedded residue
+(foo >= 1<2) fails closed without leaks; mixed spacing foo>= 1 is
+one valid constraint. Modalias docs clarified in RESULTS/paper/
+BRIEF: excluded from genuine headline, solver-native reachable as
+conditional trigger, unlike file/soname/namespace triggers.
+Census conditional unchanged (4). Headline unchanged: pilot 4/36,
+main 7/240, census 733/15,746. Tests 63.

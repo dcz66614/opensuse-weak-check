@@ -29,8 +29,11 @@ Per-field genuine declarants: Recommends 408/3,144 (13.0%),
 Suggests 291/6,204 (4.7%), Enhances 3/468, Supplements 54/6,565 —
 rot is a forward-field phenomenon.
 Modalias (8,015 atoms/121 declarants) and packageand (263/240)
-Supplements triggers are solver-native and excluded from genuine by
-design; never quote raw F without that exclusion. Namespace atoms
+Supplements triggers are solver-native and excluded from the
+genuine headline by design; never quote raw F without that
+exclusion. A dead modalias/packageand trigger is nevertheless
+solver-native reachable for conditional rot; dead file/soname/
+namespace triggers are not. Namespace atoms
 (139/102) are ordinary capability namespaces, one kind colon or not.
 Patterns declarants: 70/149 genuine, 507 atoms; non-pattern genuine
 663/15,597. Categories: cupy 8 declarants (6 only; GPU-optional, 4 Suggests +

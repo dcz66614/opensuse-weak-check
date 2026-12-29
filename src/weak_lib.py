@@ -78,6 +78,22 @@ conjunction cannot be revived to make its own trigger fire, and a
 dead non-plain trigger counts only for solver-native modalias/
 packageand atoms, not file/soname/namespace triggers.
 
+r9: conditional collect is a two-assignment check sharing one
+live/non-plain assignment: the context must hold in reality (dead
+plain atoms False, so a shared branch/trigger conjunction such as
+(dead if (dead and foo)) cannot fire, while (dead if ((dead and
+foo) or bar)) can via bar), the branch must not already be
+satisfiable in reality under the context (masked), and a minimal
+revival set must make branch and context hold together (so a
+tautology trigger counts only in a genuinely required branch, and
+(dead if not dead) never counts: revival breaks its own trigger).
+Spaced comparator RHS with embedded comparator residue
+(foo >= 1<2) fails closed; mixed spacing foo>= 1 is one valid
+version constraint. Modalias/packageand atoms are excluded from
+the genuine headline, but a dead modalias/packageand trigger is
+solver-native reachable for conditional rot; file/soname/namespace
+dead triggers are not.
+
 r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
 after a parenthesised versioned atom) is residue and fails closed;
 only the first comparator+version is stripped. Conditional masked
@@ -107,6 +123,20 @@ def _is_comparator_like(tok):
         return True
     return bool(_COMPARATOR_LIKE.match(tok)) and (
         any(c in tok for c in '<>=') or tok in ('!', '~'))
+
+
+def _rhs_embedded_residue(tok):
+    """Version RHS token carrying embedded comparator residue at
+    parenthesis depth 0 (1<2, 1<=2, a=b, !1): not a version."""
+    depth = 0
+    for ch in tok:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif depth == 0 and ch in '<>=!':
+            return True
+    return False
 
 
 def _split_unspaced_version(tok):
@@ -193,7 +223,8 @@ def parts_of(expr):
             if (prev_atom and not chained
                     and i + 1 < len(toks) and toks[i + 1] not in OPS
                     and toks[i + 1] not in ('(', ')')
-                    and not _is_comparator_like(toks[i + 1])):
+                    and not _is_comparator_like(toks[i + 1])
+                    and not _rhs_embedded_residue(toks[i + 1])):
                 just_version = True
                 closed_version = closed_boolean = last_close = False
                 if paren_stack:
@@ -225,6 +256,24 @@ def parts_of(expr):
         if tok in OPS and paren_stack:
             paren_stack[-1][1] = True
         split = _split_unspaced_version(tok)
+        # Mixed spacing foo>= 1: comparator attached to the atom,
+        # version spaced. One valid constraint, stripped whole;
+        # embedded residue in the spaced RHS (foo>= 1<2) or a
+        # juxtaposed atom (foo bar>= 1) stays residue.
+        if (len(split) == 2 and split[1] in COMPARATORS
+                and not chained
+                and (not out or out[-1] in OPS or out[-1] == '(')
+                and i + 1 < len(toks) and toks[i + 1] not in OPS
+                and toks[i + 1] not in ('(', ')')
+                and not _is_comparator_like(toks[i + 1])
+                and not _rhs_embedded_residue(toks[i + 1])):
+            out.append(split[0])
+            just_version = True
+            if paren_stack:
+                paren_stack[-1][0] = True
+            closed_version = closed_boolean = last_close = False
+            i += 2
+            continue
         out.extend(split)
         # foo>=1.0 split to [foo]: a version constraint was stripped,
         # so a following comparator is chained residue (foo>=1 <= 2).
@@ -496,72 +545,111 @@ def conditional_dead_plain(expr, universe):
     out = []
 
     def collect(branch, context):
-        # Minimal-subset masked check (r6), context-aware (r7): a
-        # dead plain atom counts iff it belongs to some minimal set
-        # of dead plain atoms whose revival makes the branch true
-        # under every context constraint (trigger value, AND sibling
-        # true, OR sibling false, outer nested triggers), with
-        # non-plain dead atoms free (modalias/namespace/file/soname
-        # may resolve in the solver, so (dead or modalias(x)) is not
-        # rot but (dead and modalias(x)) is). Shared atoms are thus
-        # judged under the trigger: ((dead or not foo) if foo)
-        # counts, ((dead and not foo) if foo) does not, and the
-        # else-branch mirror (foo if bar else (dead or bar)) counts.
+        # Two-assignment minimal-subset check (r9), sharing one
+        # live/non-plain assignment: (1) context holds in reality
+        # (dead plain False; dead non-plain free only if solver-
+        # native modalias/packageand in context, free in branch),
+        # so a shared branch/trigger conjunction cannot fire its
+        # own trigger, but an alternative live trigger path can;
+        # (2) branch+context is not already satisfiable in reality
+        # (masked by a live alternative); (3) a minimal revival set
+        # of branch dead plain atoms makes branch and context hold
+        # together under that same assignment, so tautology
+        # triggers count only when genuinely required and negated
+        # self-implication (dead if not dead) never counts.
         plain = [a for a in dict.fromkeys(_atoms(branch))
                  if a not in universe and is_plain(a)]
         if not plain:
             return
-        constraints = [(branch, True)] + list(context)
-        all_atoms = list(dict.fromkeys(
-            a for node, _ in constraints for a in _atoms(node)))
         plain_set = set(plain)
-        # r8 trigger reachability: dead atoms appearing in a context
-        # constraint cannot be revived to fire their own trigger
-        # (shared branch/trigger conjunction), and dead non-plain
-        # triggers are reachable only for solver-native modalias/
-        # packageand atoms.
         context_atoms = {a for node, _ in context
                          for a in _atoms(node)}
-        forced_false = {a for a in context_atoms
-                        if a not in universe
-                        and atom_kind(a) not in ('modalias',
-                                                 'packageand')}
-        variables = plain + [a for a in all_atoms
-                             if a not in plain_set]
+        all_atoms = list(dict.fromkeys(
+            _atoms(branch) + [a for node, _ in context
+                              for a in _atoms(node)]))
+        # Variables: revival bits for branch plain atoms, plus one
+        # shared bit per live / non-plain atom. Other dead plain
+        # atoms are False in both assignments.
+        shared = []
+        for a in all_atoms:
+            if a in plain_set:
+                continue
+            if a not in universe and is_plain(a):
+                continue
+            if (a not in universe and a in context_atoms
+                    and atom_kind(a) not in ('modalias',
+                                             'packageand')):
+                continue  # dead non-native context atom: False
+            shared.append(a)
+        variables = plain + shared
         minimal = []
-        env = {}
+        assign = {}
+
+        def envs():
+            reality, revival = {}, {}
+            for a in all_atoms:
+                if a in plain_set:
+                    reality[a] = False
+                    revival[a] = assign.get(a)
+                elif a in assign:
+                    reality[a] = revival[a] = assign[a]
+                elif a not in universe and a not in shared:
+                    reality[a] = revival[a] = False
+            return reality, revival
+
+        def decided(env, constraints):
+            vals = [_eval3(node, env) for node, _ in constraints]
+            bad = any(v is not None and v != want
+                      for v, (_, want) in zip(vals, constraints))
+            done = all(v == want
+                       for v, (_, want) in zip(vals, constraints))
+            return bad, done
+
+        # (2) masked check: branch+context satisfiable in reality?
+        def masked(i):
+            reality, _ = envs()
+            bad, done = decided(reality,
+                                [(branch, True)] + list(context))
+            if done:
+                return True
+            if bad or i == len(shared):
+                return False
+            a = shared[i]
+            for bit in (True, False):
+                assign[a] = bit
+                if masked(i + 1):
+                    del assign[a]
+                    return True
+                del assign[a]
+            return False
+
+        if masked(0):
+            return
+        assign.clear()
 
         def search(i):
-            true_plain = {a for a in plain if env.get(a) is True}
+            true_plain = {a for a in plain if assign.get(a) is True}
             if any(m <= true_plain for m in minimal):
                 return
-            vals = [_eval3(node, env) for node, _ in constraints]
-            if any(v is not None and v != want
-                   for v, (_, want) in zip(vals, constraints)):
+            reality, revival = envs()
+            bad_r, done_r = decided(reality, list(context))
+            bad_v, done_v = decided(
+                revival, [(branch, True)] + list(context))
+            if bad_r or bad_v:
                 return
-            if all(v == want for v, (_, want)
-                   in zip(vals, constraints)):
-                # An empty revival set means the branch is already
-                # satisfiable under the context: masked, no rot. It
-                # must replace any non-empty sets recorded earlier
-                # in the search (plain atoms are tried True first).
-                minimal[:] = [m for m in minimal
-                              if not true_plain < m]
-                minimal.append(true_plain)
+            if done_r and done_v:
+                if true_plain:
+                    minimal[:] = [m for m in minimal
+                                  if not true_plain < m]
+                    minimal.append(true_plain)
                 return
             if i == len(variables):
                 return
             a = variables[i]
-            # Dead plain atoms outside the branch (e.g. in a trigger)
-            # stay dead; only branch plain atoms may be revived.
-            bits = (False,) if (a in forced_false
-                                or (a not in universe and is_plain(a)
-                                    and a not in plain_set)) \
-                else (True, False)
-            for bit in bits:
-                env[a] = bit
+            for bit in (True, False):
+                assign[a] = bit
                 search(i + 1)
-                del env[a]
+                del assign[a]
 
         search(0)
         out.extend(a for a in plain

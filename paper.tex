@@ -99,8 +99,13 @@ the entry is satisfiable (avoid the condition), yet the target
 silently never arrives when the condition holds. A dead atom masked
 by a live OR alternative in the same branch is not conditional rot;
 dead OR alternatives with no live cover count both, by a
-minimal-subset check (non-plain dead atoms free, since modalias/
-namespace/file atoms may resolve in the solver). Conditional rot
+minimal-subset check (non-plain dead atoms free in the branch,
+since modalias/namespace/file atoms may resolve in the solver;
+two-assignment shared-atom/tautology/negated-implication check,
+r9). Modalias/packageand atoms are excluded from the genuine
+headline, but a dead modalias/packageand trigger is solver-native
+reachable for conditional rot; dead file/soname/namespace
+triggers are not. Conditional rot
 is counted
 separately and never folded into the preregistered headline.
 

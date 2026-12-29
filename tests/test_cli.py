@@ -413,6 +413,50 @@ class EvalTest(unittest.TestCase):
                              expr)
 
 
+    def test_r9_shared_tautology_neg_comparator_modalias(self):
+        # Shared conjunction same atom: trigger reachable only via
+        # an alternative live path, never by reviving the target.
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if ((deadpkg and foo) or bar))', U),
+            ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or dead2) if ((deadpkg and foo) or bar))', U),
+            ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and dead2) if (deadpkg and foo))', U), [])
+        # Tautology trigger: headline-unsat alone, conditional only
+        # in a genuinely required branch; negated self-implication
+        # never counts (revival breaks its own trigger).
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if (foo or not foo))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if (foo or not foo)) or bar)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if not deadpkg) or foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and not foo) if (foo or deadpkg))', U), [])
+        # Spaced comparator embedded residue fails closed, no leak;
+        # mixed spacing foo>= 1 is one valid constraint.
+        for expr in ('foo >= 1<2', 'foo>= 1<2', 'foo >= 1<=2',
+                     'foo >= deadpkg<2', 'foo bar>= 1'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertFalse(sat, expr)
+            self.assertEqual(dead, [], expr)
+        self.assertEqual(eval_expr('deadpkg >= 1<2', U)[1],
+                         ['deadpkg'])
+        for expr in ('foo>= 1', '(foo>= 1 and bar)', 'foo >= 1'):
+            self.assertTrue(self.sat(expr), expr)
+        # Modalias/packageand: excluded from genuine headline, but
+        # solver-native reachable as conditional trigger; branch
+        # modalias alternative still masks.
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if modalias(x))', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or modalias(x)) if foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and modalias(x)) if foo)', U), ['deadpkg'])
+
+
 class KindTest(unittest.TestCase):
     def test_plain(self):
         self.assertEqual(atom_kind('deadpkg'), 'plain-name')
