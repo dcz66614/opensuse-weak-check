@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r19 review corrections
+NO-GO 2/36, which explicitly required this). r1-r20 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -163,7 +163,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 74/74 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 75/75 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

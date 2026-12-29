@@ -934,6 +934,49 @@ class EvalTest(unittest.TestCase):
             ['dead1', 'dead2'])
 
 
+    def test_r20_coverage_masked_or_left_assoc_neg_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y'}
+        # OR left-assoc two-layer: partition subset of a wider
+        # OR counts in any association/order; overlapping DNF
+        # mentioning the condition atom outside stays ordinary.
+        for expr in (
+                '((x and dead2) or ((foo without bar) and dead1) '
+                'or (not (foo without bar) and baz))',
+                '(((foo without bar) and dead1) or '
+                '(not (foo without bar) and baz) or (x and dead2))',
+                '((x and dead2) or (foo and dead1) or '
+                '(not foo and bar))'):
+            self.assertEqual(
+                sorted(conditional_dead_plain(expr, U)),
+                ['dead1', 'dead2'], expr)
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (not foo and bar) or '
+            '(foo and baz))', U), [])
+        # Negated-without condition counts; its DeMorgan
+        # OR-writing is role-changing (bar installable) and
+        # masks, as documented.
+        self.assertEqual(conditional_dead_plain(
+            '(dead1 if (foo without bar))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '(dead1 if not (foo without bar))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            'not ((foo without bar) and not dead1)', U), [])
+        # Freq>0 masked explosion: many mixed-role conjuncts
+        # decide immediately via all-installed prune.
+        n = 24
+        live = {f'live{i}' for i in range(n)} | \
+            {f'x{i}' for i in range(n)} | {f'y{i}' for i in range(n)}
+        self.assertEqual(conditional_dead_plain(
+            '(((dead0 or baz) if foo) and ' + ' and '.join(
+                f'((live{i} and x{i}) or (not live{i} and y{i}))'
+                for i in range(n)) + ')', U | live), [])
+        # Coverage union polarity: both polarity witnesses.
+        self.assertEqual(conditional_dead_plain(
+            '((dead2 if (foo and bar)) and '
+            '(dead3 if (foo and not bar)) and (baz if not foo))', U),
+            ['dead2', 'dead3'])
+
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

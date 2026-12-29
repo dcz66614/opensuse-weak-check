@@ -131,7 +131,7 @@ are not claimed invariant, and role-changing rewrites differ
 by design: \texttt{(dead unless foo)} counts
 while the same truth function written \texttt{(foo or dead)}
 masks, because condition-only atoms are observed scenario
-variables, not installable targets. \texttt{!=} is not an RPM
+variables, not installable targets. Partition-DNF subsets of a wider OR count in any association/order when no outside branch mentions a condition atom; the DeMorgan OR-writing of a negated-without condition is role-changing and masks. Coverage early-stop uses only verified-minimal sets, and masked entries prune via the all-available-installed state. \texttt{!=} is not an RPM
 dependency comparator and fails closed as comparator residue
 (zero entry occurrences in this frame). Conditional rot is
 counted separately and never folded into the preregistered
@@ -292,9 +292,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers,
 and runs the unit test suite itself (not only a test count);
-\texttt{tests/test\_cli.py} (74 tests, including a synthetic
+\texttt{tests/test\_cli.py} (75 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r19 regressions (exact wide-expression SAT, comparator
+r1--r20 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 semantic root-witness conditional masking (monotone
