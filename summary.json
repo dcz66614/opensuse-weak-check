@@ -1,0 +1,3430 @@
+{
+ "binary_pkgs": 53074,
+ "unique": 53074,
+ "universe": 599458,
+ "eligible": 15746,
+ "gate_go": true,
+ "pilot": [
+  {
+   "name": "perl-Net-Netmask",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-modulus-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-sshkit",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "frescobaldi",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-comma",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "jag-data",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "dsda-doom",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libwmf-gnome-32bit",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "supplements",
+     "token": "packageand(libwmf-gnome:gtk2-32bit)",
+     "dead_atoms": [
+      "packageand(libwmf-gnome:gtk2-32bit)"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-to-be-determined",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-webrick",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "help2man",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-librecaslon-fonts",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-hf-tikz-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-lscapeenhanced",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-dask-image",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "suggests",
+     "token": "python313-cupy",
+     "dead_atoms": [
+      "python313-cupy"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-babel-croatian-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pst-vectorian",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "xfce4-time-out-plugin",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "linkerd-cli-edge-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-uproot",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "suggests",
+     "token": "python314-cupy",
+     "dead_atoms": [
+      "python314-cupy"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "suggests",
+     "token": "python314-hist",
+     "dead_atoms": [
+      "python314-hist"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 2
+  },
+  {
+   "name": "texlive-rojud",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-quran",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-advice-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-rich",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "pullin-bcm43xx-firmware",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "kernel-firmware-iwlwifi",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "supplements",
+     "token": "modalias(iwl4965)",
+     "dead_atoms": [
+      "modalias(iwl4965)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001301bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001301bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001304bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001304bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001305bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001305bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001306bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001306bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001307bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001307bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001308bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001308bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001321bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001321bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001326bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001326bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00008086d00000082sv*sd00001328bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00008086d00000082sv*sd00001328bc*sc*i*)"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 463
+  },
+  {
+   "name": "python313-gobject",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-talos-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "kio",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "kinit",
+     "dead_atoms": [
+      "kinit"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-was-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "brltty-driver-brlapi",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "FlightGear-data",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "FlightGear-docs-2024.1.7",
+     "dead_atoms": [
+      "FlightGear-docs-2024.1.7"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-akktex-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "mcomix",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "/usr/bin/lha",
+     "dead_atoms": [
+      "/usr/bin/lha"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "perl-Compress-Bzip2",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-icite",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  }
+ ],
+ "main": [
+  {
+   "name": "python314-Pweave",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "audaspace-devel",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-docmute-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-gfsdidot-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tex-gyre",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-kluwer",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-silence-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libKUnifiedPush1",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-sapthesis",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-newpx-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-domitian",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-exam",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "nrpe",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "sheldon-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ucph-revy-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "metatheme-vertex-common",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-knowledge-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libqrtr-glib-devel-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libibverbs",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-showlabels",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tile-graphic-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "xrootd-client-devel",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-historische-zeitschrift",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "xfdesktop-branding-upstream",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "supplements",
+     "token": "packageand(xfdesktop:branding-upstream)",
+     "dead_atoms": [
+      "packageand(xfdesktop:branding-upstream)"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-babel-thai",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-context-typescripts-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pst-grad",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-fjodor-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ocg-p",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-jkmath-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "mpt-firmware",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000030sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000030sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000040sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000040sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000050sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000050sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000054sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000054sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000056sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000056sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000058sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000058sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000059sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000059sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000062sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000062sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000621sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000621sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    },
+    {
+     "field": "supplements",
+     "token": "modalias(pci:v00001000d00000622sv*sd*bc*sc*i*)",
+     "dead_atoms": [
+      "modalias(pci:v00001000d00000622sv*sd*bc*sc*i*)"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 18
+  },
+  {
+   "name": "gap-hap",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "suggests",
+     "token": "gap-homology",
+     "dead_atoms": [
+      "gap-homology"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "python313-Mako",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tiscreen",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tikz-qtree",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-niceframe-type1-fonts",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "uhd-devel",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "glusterfs",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-xecyr-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "fence-agents-wti",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-thematicpuzzle",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "godot-runner",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pst-uml",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-autonum",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-spreadtab-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-section-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-testfixtures",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-bibtexperllibs-bin",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "texlive-collection-genericrecommended",
+     "dead_atoms": [
+      "texlive-collection-genericrecommended"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "python314-Flask-HTTPAuth",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tikz-planets-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-autofancyhdr",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-proflabo",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "pcp-pmda-gpsd",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-turnstile",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-libertinus-type1-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-patchcmd-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-datetime2-english-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-expex-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-apeye",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "telegram-desktop",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-websocket",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-librefranklin-fonts",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-librebodoni",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-sourcesanspro-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-epigraph-keys-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-xetex-devanagari",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-flashmovie-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pgf-soroban-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-bcrypt",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "scrcpy",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libhogweed7-x86-64-v3",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-uwa-pcf-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ucsmonograph",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-flask-jwt-extended",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pinlabel-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-greek-fontenc-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-dramatist-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-enotez-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "fetchmail",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "sway-branding-upstream",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-rmathbr-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-strptime",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-inlinedef",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-sectsty",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libtalloc2-x86-64-v3",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-chronos-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "kor-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "netbird-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-codepage-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-captdef-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gtk3-metatheme-yaru-mate",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-fontspec",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "syft-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-xcntperchap-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-huey",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-mathfixs-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "bumblebee-status-module-vpn",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-bohr",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pdfjam",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "kernel-vanilla-devel",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "supplements",
+     "token": "packageand(kernel-vanilla:kernel-source-vanilla)",
+     "dead_atoms": [
+      "packageand(kernel-vanilla:kernel-source-vanilla)"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-capt-of-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-atspi",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-social-auth-core",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-texmate",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-bigints-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-meetingmins",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ximera-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-versioningit",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "suggests",
+     "token": "python313-dataclasses",
+     "dead_atoms": [
+      "python313-dataclasses"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "python313-pyvmomi",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-sillypage-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-arsenal-math",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-actuarialangle",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-esieecv",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "showtime",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-jsonschema-rs",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "patterns-desktop-multimedia",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-spot-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ctlptl-fish-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-punknova",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-york-thesis",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ctan-o-mat",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-inputtrc-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gtk2-metatheme-numix",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "lua54-luasocket",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-statsmodels",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-timbreicmc-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ptolemaicastronomy-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-havannah",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-combinedgraphics",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "agama-cli-fish-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "watson-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "flatpak-kcm6",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-logicpuzzle-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-bahaistar",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "bootiso-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "switchyard",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-practicalreports-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "openslp-server",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "xfce4-stopwatch-plugin-lang",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-spverbatim-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "cozy",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-orientation",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-exercises-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-shadethm-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-datetime2-italian",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "dnscrypt-proxy",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-mongolian-babel",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ltabptch-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "xfce4-session",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "xfce4-session-doc",
+     "dead_atoms": [
+      "xfce4-session-doc"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-tree-dvips",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-beamerthemeconcrete-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-datetime2-danish-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-graphics-pln-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "godot3-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tex-ini-files",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "inkscape-extensions-scribus",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-brushscr-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tikz-feynhand-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "zellij-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-jurabib",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-SQLAlchemy-spanner",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-nbdime",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-python-for-android",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-srdp-mathematik",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libKGlobalAccelD6-0",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-babel-kurmanji-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "eiskaltdcpp-qt",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-bloques-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "libsqlcipher0-x86-64-v3",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "qtractor",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "yast2-ruby-bindings",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "qt6-quick3dphysics-devel",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-photutils",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "python314-rasterio",
+     "dead_atoms": [
+      "python314-rasterio"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-zebra-goodies",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "polymake",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-makebase-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-activerecord-8.0",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ghc-process-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-pytest-check-links",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-udes-genie-these-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "firehol",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-ticket-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python3-talloc-x86-64-v3",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "skopeo-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-autoarea",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "clementine",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-minted",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gfxboot",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "xf86-input-joystick",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "netfetch-fish-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-karnaugh-map-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gitea-tea-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "dnglab-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "lldb",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pst-magneticfield",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-tibs",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-nicematrix",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-tikzbrickfigurines",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gap-homalgtocas",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-avantgar-fonts",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gitea-tea-bash-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-nimbus15",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-typing-inspect",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-delim-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-maker-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-logpap-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-mfware",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-lscapeenhanced-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-neuralnetwork",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-eyed3",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-poltawski-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-contracard-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-dirtytalk",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-smartunits",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-enumitem-zref",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-latex-bin",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "recommends",
+     "token": "texlive-collection-genericrecommended",
+     "dead_atoms": [
+      "texlive-collection-genericrecommended"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-babel-estonian-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "86Box",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pst-calendar-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-zx-calculus-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pagenote-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "pnpm-zsh-completion",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python3-coconut",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "suse-xsl-stylesheets",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": true,
+   "strict": true,
+   "dead": [
+    {
+     "field": "suggests",
+     "token": "agfa-fonts",
+     "dead_atoms": [
+      "agfa-fonts"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-enumsub",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "yast2-ntp-client",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": true,
+   "genuine": false,
+   "strict": false,
+   "dead": [
+    {
+     "field": "supplements",
+     "token": "autoyast(ntp-client)",
+     "dead_atoms": [
+      "autoyast(ntp-client)"
+     ],
+     "live_atoms": []
+    }
+   ],
+   "dead_count": 1
+  },
+  {
+   "name": "texlive-recipe-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-hep-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python314-charset-normalizer",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "ruby4.0-rubygem-ffi",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "exiv2",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "scummvm",
+   "arch": "x86_64",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-pykwalify",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "systemd-default-settings-branding-openSUSE",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-semantic-doc",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-leadsheets",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "python313-atspi",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "texlive-pgf-blur",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  },
+  {
+   "name": "gap-liepring",
+   "arch": "noarch",
+   "repo": "oss",
+   "F": false,
+   "genuine": false,
+   "strict": false,
+   "dead": [],
+   "dead_count": 0
+  }
+ ],
+ "pilot_counts": {
+  "F": 7,
+  "genuine": 4,
+  "strict": 4,
+  "n": 36,
+  "genuine_wilson": [
+   0.0441,
+   0.2532
+  ]
+ },
+ "main_counts": {
+  "F": 11,
+  "genuine": 7,
+  "strict": 7,
+  "n": 240,
+  "genuine_wilson": [
+   0.0142,
+   0.059
+  ]
+ },
+ "census": {
+  "F": 1180,
+  "genuine": 741,
+  "strict": 692,
+  "n": 15746
+ },
+ "entries": {
+  "enhances:sat": 480,
+  "enhances:unsat": 253,
+  "recommends:sat": 7950,
+  "recommends:unsat": 1033,
+  "suggests:sat": 8021,
+  "suggests:unsat": 542,
+  "supplements:sat": 6251,
+  "supplements:unsat": 8136
+ },
+ "taxonomy": {
+  "plain-name": 1514,
+  "namespace": 8345,
+  "file-path": 43,
+  "paren-capability": 79
+ },
+ "examples": {
+  "plain-name": [
+   [
+    "Aeon-release",
+    "suggests",
+    "openSUSE-repos-Aeon",
+    "openSUSE-repos-Aeon"
+   ],
+   [
+    "Cadence",
+    "recommends",
+    "zita-a2jbridge",
+    "zita-a2jbridge"
+   ],
+   [
+    "FlightGear-data",
+    "recommends",
+    "FlightGear-docs-2024.1.7",
+    "FlightGear-docs-2024.1.7"
+   ],
+   [
+    "Kalpa-release",
+    "suggests",
+    "openSUSE-repos-Kalpa",
+    "openSUSE-repos-Kalpa"
+   ],
+   [
+    "MozillaFirefox",
+    "recommends",
+    "libavcodec-full",
+    "libavcodec-full"
+   ],
+   [
+    "MozillaThunderbird",
+    "recommends",
+    "libavcodec-full",
+    "libavcodec-full"
+   ],
+   [
+    "OpenColorIO-devel",
+    "recommends",
+    "OpenColorIO-doc",
+    "OpenColorIO-doc"
+   ],
+   [
+    "OpenColorIO-tools",
+    "recommends",
+    "OpenColorIO-doc",
+    "OpenColorIO-doc"
+   ],
+   [
+    "OpenImageIO-devel",
+    "suggests",
+    "OpenImageIO-devel-doc",
+    "OpenImageIO-devel-doc"
+   ],
+   [
+    "PackageKit-backend-dnf5",
+    "suggests",
+    "PackageKit-command-not-found",
+    "PackageKit-command-not-found"
+   ],
+   [
+    "PackageKit-backend-dnf5",
+    "supplements",
+    "(PackageKit and libdnf5)",
+    "libdnf5"
+   ],
+   [
+    "a2ps",
+    "suggests",
+    "acroread",
+    "acroread"
+   ]
+  ],
+  "namespace": [
+   [
+    "CoreFreq-kmp-default",
+    "supplements",
+    "packageand(kernel-default:CoreFreq)",
+    "packageand(kernel-default:CoreFreq)"
+   ],
+   [
+    "MozillaFirefox-branding-openSUSE",
+    "supplements",
+    "packageand(MozillaFirefox:branding-openSUSE)",
+    "packageand(MozillaFirefox:branding-openSUSE)"
+   ],
+   [
+    "MozillaFirefox-branding-upstream",
+    "supplements",
+    "packageand(MozillaFirefox:branding-upstream)",
+    "packageand(MozillaFirefox:branding-upstream)"
+   ],
+   [
+    "PackageKit-branding-openSUSE",
+    "supplements",
+    "packageand(PackageKit:branding-openSUSE)",
+    "packageand(PackageKit:branding-openSUSE)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000410sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000410sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000412sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000412sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000041Esv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000041Esv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000041Fsv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000041Fsv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000430sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000430sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000432sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000432sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000043Esv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000043Esv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000043Fsv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000043Fsv*sd*bc*sc*i*)"
+   ]
+  ],
+  "file-path": [
+   [
+    "NetworkManager-libreswan",
+    "supplements",
+    "(NetworkManager and /usr/sbin/ipsec)",
+    "/usr/sbin/ipsec"
+   ],
+   [
+    "ark",
+    "recommends",
+    "/usr/bin/lzop",
+    "/usr/bin/lzop"
+   ],
+   [
+    "build",
+    "recommends",
+    "/sbin/mkfs.ext4",
+    "/sbin/mkfs.ext4"
+   ],
+   [
+    "build",
+    "recommends",
+    "/usr/bin/dnsdomainname",
+    "/usr/bin/dnsdomainname"
+   ],
+   [
+    "build",
+    "recommends",
+    "/usr/bin/qemu-kvm",
+    "/usr/bin/qemu-kvm"
+   ],
+   [
+    "build",
+    "recommends",
+    "/usr/bin/rpmdev-packager",
+    "/usr/bin/rpmdev-packager"
+   ],
+   [
+    "flatpak-builder",
+    "recommends",
+    "/usr/bin/bzr",
+    "/usr/bin/bzr"
+   ],
+   [
+    "gnucash-docs",
+    "recommends",
+    "/usr/bin/gnome-help",
+    "/usr/bin/gnome-help"
+   ],
+   [
+    "ignition",
+    "recommends",
+    "/sbin/mkfs.btrfs",
+    "/sbin/mkfs.btrfs"
+   ],
+   [
+    "ignition",
+    "recommends",
+    "/sbin/mkfs.ext4",
+    "/sbin/mkfs.ext4"
+   ],
+   [
+    "ignition",
+    "recommends",
+    "/sbin/mkfs.vfat",
+    "/sbin/mkfs.vfat"
+   ],
+   [
+    "ignition",
+    "recommends",
+    "/sbin/mkfs.xfs",
+    "/sbin/mkfs.xfs"
+   ]
+  ],
+  "paren-capability": [
+   [
+    "btrfsprogs",
+    "supplements",
+    "filesystem(btrfs)",
+    "filesystem(btrfs)"
+   ],
+   [
+    "docbook-xsl-stylesheets",
+    "suggests",
+    "rubygem(dbtoepub)",
+    "rubygem(dbtoepub)"
+   ],
+   [
+    "docbook5-xsl-stylesheets",
+    "suggests",
+    "rubygem(dbtoepub)",
+    "rubygem(dbtoepub)"
+   ],
+   [
+    "dosfstools",
+    "supplements",
+    "filesystem(vfat)",
+    "filesystem(vfat)"
+   ],
+   [
+    "e2fsprogs",
+    "supplements",
+    "filesystem(ext2)",
+    "filesystem(ext2)"
+   ],
+   [
+    "e2fsprogs",
+    "supplements",
+    "filesystem(ext3)",
+    "filesystem(ext3)"
+   ],
+   [
+    "e2fsprogs",
+    "supplements",
+    "filesystem(ext4)",
+    "filesystem(ext4)"
+   ],
+   [
+    "erofs-utils",
+    "supplements",
+    "filesystem(erofs)",
+    "filesystem(erofs)"
+   ],
+   [
+    "f2fs-tools",
+    "supplements",
+    "filesystem(f2fs)",
+    "filesystem(f2fs)"
+   ],
+   [
+    "fuse",
+    "supplements",
+    "filesystem(fuse)",
+    "filesystem(fuse)"
+   ],
+   [
+    "fuse3",
+    "supplements",
+    "filesystem(fuse)",
+    "filesystem(fuse)"
+   ],
+   [
+    "gnome-photos",
+    "recommends",
+    "dbus(dleyna-renderer-service)",
+    "dbus(dleyna-renderer-service)"
+   ]
+  ]
+ },
+ "hard_plain": {
+  "pilot": 0,
+  "main": 0,
+  "census": 15
+ }
+}

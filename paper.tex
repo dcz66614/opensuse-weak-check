@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\title{Dead Weak-Dependency Names in openSUSE Tumbleweed}
+\author{P196 silent-contract study}
+\date{2026-12-29}
+\begin{document}
+\maketitle
+\begin{abstract}
+Weak dependencies (Recommends, Suggests, Enhances, Supplements)
+never fail installation when their target name no longer exists, so
+renamed or removed targets silently stop firing. On frozen openSUSE
+Tumbleweed 20261227 oss+non-oss primary metadata (universe 599,458
+names and Provides; 15,746 eligible declarants), a preregistered
+pilot found genuine dead plain names in 4/36 declarants, a disjoint
+main sample in 7/240 (2.9\%, Wilson 1.4--5.9\%), and the full census
+in 741/15,746 (4.7\%; strict 692/15,746; raw F 1,180/15,746).
+Hard-Requires plain-name dead declarants are 15/15,746 (0.10\%) by
+contrast. Namespace solver-native triggers (modalias, packageand;
+8,345 dead atoms) are excluded from the genuine estimand by design.
+\end{abstract}
+\section{Method}
+Frame, estimand, sampling (SHA256 of P196|name|arch), and the
+genuine-F $\ge 3/36$ pilot gate were preregistered before metadata
+download (PROTOCOL.md). Entries are evaluated with rich-dependency
+existence semantics: dead atoms false, live atoms free, versions
+ignored; \texttt{if} is approximated as AND, conservative toward
+satisfiable. Genuine requires a dead plain package name; file-path,
+capability, namespace, and soname atoms are F but not genuine,
+because primary metadata does not enumerate every file or
+capability, making genuine a lower bound.
+\section{Results}
+Pilot genuine-F 4/36 (11.1\%, Wilson 4.4--25.3\%), F 7/36.
+Main240 genuine-F 7/240, F 11/240, strict 7/240.
+Census genuine 741/15,746, strict 692/15,746, F 1,180/15,746.
+Dead-atom taxonomy: plain-name 1,514; namespace 8,345; file-path
+43; paren-capability 79. Entry unsatisfiable: Recommends
+1,033/8,983; Suggests 542/8,563; Enhances 253/733; Supplements
+8,136/14,387 (namespace-inflated).
+\section{Limitations}
+Static name resolvability, not measured install impact. Rolling
+Tumbleweed snapshot, not Leap. Versions ignored for existence.
+Genuine is plain-name only (lower bound). Raw F must never be
+quoted without the modalias/packageand exclusion. Deduplication by
+(name, arch) keeps the highest EVR string, not full RPM EVR compare.
+\end{document}

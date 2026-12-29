@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
+  <revision>1798429427</revision>
+  <tags>
+    <content>pool</content>
+    <content>gpg-pubkey-09d9ea69-68595a8c.asc?fpr=1C59D66FCD52563A16933DBCFEC28EAF09D9EA69</content>
+    <content>gpg-pubkey-287a0027-682477e3.asc?fpr=BF3F9A67D3A2FF98A73F5E07488C583D287A0027</content>
+    <content>gpg-pubkey-29b700a4-6a17fa38.asc?fpr=AD485664E901B867051AB15F35A2F86E29B700A4</content>
+    <content>gpg-pubkey-39db7c82-66c5d91a.asc?fpr=FEAB502539D846DB2C0961CA70AF9E8139DB7C82</content>
+    <content>gpg-pubkey-3fa1d6ce-67c856ee.asc?fpr=7F009157B127B994D5CFBE76F74F09BC3FA1D6CE</content>
+    <repo>obsproduct://build.opensuse.org/openSUSE:Factory/openSUSE/20261227</repo>
+    <distro cpeid="cpe:/o:opensuse:opensuse:20261227">openSUSE Tumbleweed 20261227</distro>
+  </tags>
+  <data type="primary">
+    <checksum type="sha512">7ee2f7c6c5e16747b4d8ecb50e67c955c8490168ca240f86053e6fd68a9813389b7a009aa304ac85c9b2cef8102a07f8ef2ec34979f0d9d920bdfacd38f395c5</checksum>
+    <open-checksum type="sha512">05f73506c4802a7d7b1dfce8903ec7290800ccc36b6b0b099f145a6b03f45a25e12eb8e183583f642f5ac4154508a398732bdcbfe324e308fbd26c5842d217da</open-checksum>
+    <location href="repodata/7ee2f7c6c5e16747b4d8ecb50e67c955c8490168ca240f86053e6fd68a9813389b7a009aa304ac85c9b2cef8102a07f8ef2ec34979f0d9d920bdfacd38f395c5-primary.xml.zst"/>
+    <timestamp>1798429427</timestamp>
+    <size>17555164</size>
+    <open-size>175834345</open-size>
+  </data>
+  <data type="filelists">
+    <checksum type="sha512">37f05f3a9267317f74aa501221409dcbf8cbf9665235efaa0797fb4ee79a2c4beb8acfbad1c2cd853ebc34fe5a937796fe345f17d63ebeb6d92689496a6ba961</checksum>
+    <open-checksum type="sha512">2e8f50a9ce734ad81c42f2a48d039fbc90d36c9c23f77da1aaf58c01ebf58870d44b871911e28efe8d3cd9f2cb2da8c5ac820958ddfb89d5143a16f6a052d8ca</open-checksum>
+    <location href="repodata/37f05f3a9267317f74aa501221409dcbf8cbf9665235efaa0797fb4ee79a2c4beb8acfbad1c2cd853ebc34fe5a937796fe345f17d63ebeb6d92689496a6ba961-filelists.xml.zst"/>
+    <timestamp>1798429427</timestamp>
+    <size>41561770</size>
+    <open-size>761467793</open-size>
+  </data>
+  <data type="other">
+    <checksum type="sha512">b599e934fa63f12763cc350b6664f9e94de55183b259ccfe68cdacac228124754dee76072468f501c8ab8664f1c2109bf165bb68e1d661a766eae7920eda9475</checksum>
+    <open-checksum type="sha512">1b3da4ae362d3f0a8af09f3311c88fe70e992467e588861076b8af76aceeb181686e6bd287fbf882f24808f48e8831e8e9ca374481c6453befc8285768ea6ab6</open-checksum>
+    <location href="repodata/b599e934fa63f12763cc350b6664f9e94de55183b259ccfe68cdacac228124754dee76072468f501c8ab8664f1c2109bf165bb68e1d661a766eae7920eda9475-other.xml.zst"/>
+    <timestamp>1798429427</timestamp>
+    <size>31524615</size>
+    <open-size>339659739</open-size>
+  </data>
+  <data type="appdata">
+    <checksum type="sha512">c924cafa79b34de8454598d5ae4d0f754bf7b83eaa8e9132ceb50f2d19287cdf472645a29bab3187ef39233ca1dda8adcfe63b3b6b2a04882a18cb50ff3ec327</checksum>
+    <open-checksum type="sha512">3c9530b787897a619e93672c061cf22c5ecc0eb4668c39fb27986201a605e3d51d21317417f597dec66346e5eaffaa282440643d2cf2f7c1695316d8e8e40ace</open-checksum>
+    <location href="repodata/c924cafa79b34de8454598d5ae4d0f754bf7b83eaa8e9132ceb50f2d19287cdf472645a29bab3187ef39233ca1dda8adcfe63b3b6b2a04882a18cb50ff3ec327-appdata.xml.gz"/>
+    <timestamp>1798430915</timestamp>
+    <size>9624857</size>
+    <open-size>33421971</open-size>
+  </data>
+  <data type="appdata-icons">
+    <checksum type="sha512">794df33cca09cb8003d6b5ad98687ba02defea16045a0a8bc8159d5fd3d366b185ca9f557778331d172a4fb3b695c55e52e6e33ac3aebb3d337a97aded477c08</checksum>
+    <open-checksum type="sha512">7603df3795b562a5abebd103b1741682f0e181fba50d05ea9b65c8750af3a1590712c4800faba1c7c52dbef8c5abbb8ee7cd400d6e3820e04a67d951f79f53c7</open-checksum>
+    <location href="repodata/794df33cca09cb8003d6b5ad98687ba02defea16045a0a8bc8159d5fd3d366b185ca9f557778331d172a4fb3b695c55e52e6e33ac3aebb3d337a97aded477c08-appdata-icons.tar.gz"/>
+    <timestamp>1798430916</timestamp>
+    <size>5496739</size>
+    <open-size>7117312</open-size>
+  </data>
+  <data type="license">
+    <checksum type="sha512">06a00321035620d2e2b84d18c22921544d3487e86a232dac5ff182e379c619331df2f10bf30c31eef6580bc1e8230d4a57ff2f81b6cce7b3865bbb8936c3fb77</checksum>
+    <open-checksum type="sha512">b80a00f788bbe9ad530957bae77ee8ff8f602454cd35408980fae57b47c88f2ea4a3ef422ab71fc675944552290c932b9b3f539d90bd8310c7899735ec08a3a1</open-checksum>
+    <location href="repodata/06a00321035620d2e2b84d18c22921544d3487e86a232dac5ff182e379c619331df2f10bf30c31eef6580bc1e8230d4a57ff2f81b6cce7b3865bbb8936c3fb77-license.tar.zst"/>
+    <timestamp>1798431021</timestamp>
+    <size>65306</size>
+    <open-size>194560</open-size>
+  </data>
+  <data type="susedata">
+    <checksum type="sha512">15058bcc1fb1a7c93b20092ec32524430064c2d26eba4400354fc644da3a191c63b55612781e708b9a5a5629603d1c73e9e46a14b5175dc0dcbbc52dd234d70e</checksum>
+    <open-checksum type="sha512">7a5c43b61c3ec1d3fe12c05e6cd17ee57a8cf99b3ff2fab2efc3c92de2fee1211c44724600701723f6dccf5702ea0e554da3d905a95d1c3d8f46383781b9c24c</open-checksum>
+    <location href="repodata/15058bcc1fb1a7c93b20092ec32524430064c2d26eba4400354fc644da3a191c63b55612781e708b9a5a5629603d1c73e9e46a14b5175dc0dcbbc52dd234d70e-susedata.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>6055098</size>
+    <open-size>38114716</open-size>
+  </data>
+  <data type="susedata.cs">
+    <checksum type="sha512">be7cc8fa3c6871dc8e62b1d935c4a70f0e85dcfd79a81964dcea43e150c8cd0073cbb47930eaeac6154ff95216d2d1da1fb2b95c81058355223708a75ca9d440</checksum>
+    <open-checksum type="sha512">752ff2b97f511017d01b3ce522950fc928a62175dd9e18dac0b8ab9e9755283c479944bc975a7848ffd83de709adccabbb42663c792ed1c68746fd8afa1e635e</open-checksum>
+    <location href="repodata/be7cc8fa3c6871dc8e62b1d935c4a70f0e85dcfd79a81964dcea43e150c8cd0073cbb47930eaeac6154ff95216d2d1da1fb2b95c81058355223708a75ca9d440-susedata.cs.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>276881</size>
+    <open-size>1031219</open-size>
+  </data>
+  <data type="susedata.de">
+    <checksum type="sha512">93b5d88bafd76e8cc7812c6bf8a2697df4c5857831ec4151f6dd5be27bfc44272c57fc73b5aadfe28a27af5f0c0ddee099bd3ab8d8466a61ca7ed7548df87cb6</checksum>
+    <open-checksum type="sha512">e11501659cf16824571d77f45f98a214125d13fc415512f53301ea72657e1acfdea4f292768a7636c61b9e9cdc7f6e5de35472e12af7b3c2f9a86a764b0d099d</open-checksum>
+    <location href="repodata/93b5d88bafd76e8cc7812c6bf8a2697df4c5857831ec4151f6dd5be27bfc44272c57fc73b5aadfe28a27af5f0c0ddee099bd3ab8d8466a61ca7ed7548df87cb6-susedata.de.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>267490</size>
+    <open-size>1026571</open-size>
+  </data>
+  <data type="susedata.es">
+    <checksum type="sha512">3b1c268ce3e11fb53ae69799caacc47f27caa2baeb1cb30087355c940b3fde7a3b4897df4d720a50cd12fc2551df52f26da208496ceffb1c9fc8ddaa9668aa1c</checksum>
+    <open-checksum type="sha512">44383a05206cfb95befaaa075867f502322973f42b23b30737e4209b998c00210b328916d38cd92965f1bce9bdfb7621f153fb44db99504e6453cf99f812e7bc</open-checksum>
+    <location href="repodata/3b1c268ce3e11fb53ae69799caacc47f27caa2baeb1cb30087355c940b3fde7a3b4897df4d720a50cd12fc2551df52f26da208496ceffb1c9fc8ddaa9668aa1c-susedata.es.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>278524</size>
+    <open-size>1046194</open-size>
+  </data>
+  <data type="susedata.fr">
+    <checksum type="sha512">0aef86b9a8eb429d4b704e1424c8fb7c9f003fb6dcc51b5d818b2e56dfbe53442e40422cfb14789eedb3741d3dce5bcade879935a70ee22d76dd0b4839a4f00d</checksum>
+    <open-checksum type="sha512">b3ba18aba6b48eb2a56977e360ca723f0527550984f2755a70666404333b95f1b9fa99a267d70a2d71ac45e8c5a657767e376421b8fcccd1815f9e6522413667</open-checksum>
+    <location href="repodata/0aef86b9a8eb429d4b704e1424c8fb7c9f003fb6dcc51b5d818b2e56dfbe53442e40422cfb14789eedb3741d3dce5bcade879935a70ee22d76dd0b4839a4f00d-susedata.fr.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>182637</size>
+    <open-size>723298</open-size>
+  </data>
+  <data type="susedata.hu">
+    <checksum type="sha512">9c7b156c0e07fe1eef440c2c56abdcf4e98407582a8c2a18dc58c635e2832490d77311990e3d87f04e4d1820bc8947bb20e41b01fbb0835cfdbf182486b60b41</checksum>
+    <open-checksum type="sha512">b5e08e3800e31bebe0ce30d3858f0849a590614872ce3e74f5c9e06c565c6ff2009cde226ff68a3ace9d60774c16372f23168164d4e8c7897cda600245ca9c20</open-checksum>
+    <location href="repodata/9c7b156c0e07fe1eef440c2c56abdcf4e98407582a8c2a18dc58c635e2832490d77311990e3d87f04e4d1820bc8947bb20e41b01fbb0835cfdbf182486b60b41-susedata.hu.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>236868</size>
+    <open-size>842891</open-size>
+  </data>
+  <data type="susedata.it">
+    <checksum type="sha512">e00be606a88f42fa989dc97f05fe648d3453f1fc20b5709bfa1e4440371f7218ee05a5cd1e1a47be230e9a771ad00c9645ec7b69b0d9e817dc3306ffeea74bf6</checksum>
+    <open-checksum type="sha512">c39a2b249f33470172212d50d830108cabe1b050dbdea29abd0ce5baa4ca6ed1c52685cd29bf199b90f4bfee7650e44d8c187dfa361e6104bff02d637a2c23d5</open-checksum>
+    <location href="repodata/e00be606a88f42fa989dc97f05fe648d3453f1fc20b5709bfa1e4440371f7218ee05a5cd1e1a47be230e9a771ad00c9645ec7b69b0d9e817dc3306ffeea74bf6-susedata.it.xml.zst"/>
+    <timestamp>1798430959</timestamp>
+    <size>704628</size>
+    <open-size>2691751</open-size>
+  </data>
+  <data type="susedata.ja">
+    <checksum type="sha512">b37d43fdefb33b7287ed7d25fc85e1a7df996c58fab1bc16ee71f54a3eafaea1308290dba67131e3faa52a28acb025c238e06811adcd010d2911d3a8f2eb41d8</checksum>
+    <open-checksum type="sha512">9ea09774e3bff73fef15a42b7cb013bdc70c5b1e990214b158fe8e3abe3672c3ad730151582ecb961fe1265e482a2a36390710099ce0c545d16718bb8841ae5b</open-checksum>
+    <location href="repodata/b37d43fdefb33b7287ed7d25fc85e1a7df996c58fab1bc16ee71f54a3eafaea1308290dba67131e3faa52a28acb025c238e06811adcd010d2911d3a8f2eb41d8-susedata.ja.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>2921780</size>
+    <open-size>11461961</open-size>
+  </data>
+  <data type="susedata.lt">
+    <checksum type="sha512">23ffec7783d4984d8a7ccf10aa1c01d0e5db7cc66c0a0eeb0952a1eebc9228347150d180612730783d439d3199d8492768a74565ff6d3d935277566d7b85a5ca</checksum>
+    <open-checksum type="sha512">478818db585f24d40351bdf8f272c72536a3eb366a8f82ed2314504628853fcf77e5e5dda52a9cca429a4b1aaf8a6d7892aad048ab7a1f3fc78120e30a5e5254</open-checksum>
+    <location href="repodata/23ffec7783d4984d8a7ccf10aa1c01d0e5db7cc66c0a0eeb0952a1eebc9228347150d180612730783d439d3199d8492768a74565ff6d3d935277566d7b85a5ca-susedata.lt.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>27773</size>
+    <open-size>94348</open-size>
+  </data>
+  <data type="susedata.nl">
+    <checksum type="sha512">aea91bc3f72d9192f0f90a68f29a8287ac232e270747339ba98ca4c5f8d5d89d63cdc0d341d2278c128ce9f2c239c01a334350c087b4473b6f4aed88937c6450</checksum>
+    <open-checksum type="sha512">cf283fc20cece620049e14b88338c0511adc72358be2d55e14125b0c168901441f9dcef1af65da5e80d9b7fcf44cf94cae1353bfa988e723b6b7dc93bece3fbc</open-checksum>
+    <location href="repodata/aea91bc3f72d9192f0f90a68f29a8287ac232e270747339ba98ca4c5f8d5d89d63cdc0d341d2278c128ce9f2c239c01a334350c087b4473b6f4aed88937c6450-susedata.nl.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>119480</size>
+    <open-size>438812</open-size>
+  </data>
+  <data type="susedata.nn">
+    <checksum type="sha512">38407b63dc63bd1dce21f0328809c80402ce9c655b3e86fe8796e893e74cf037b088c915594442b9065af583bc791054606ae16a4f07f23195ac9ea6ccddb9e6</checksum>
+    <open-checksum type="sha512">73f04249964dd12f85a7fafdc29f90eccc67aca1d149e78bb243b9f0c0c2dc8a6e5726627b37f49fb8bea9145b16519d6219376cdf724cd241df6eb83463f012</open-checksum>
+    <location href="repodata/38407b63dc63bd1dce21f0328809c80402ce9c655b3e86fe8796e893e74cf037b088c915594442b9065af583bc791054606ae16a4f07f23195ac9ea6ccddb9e6-susedata.nn.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>3120</size>
+    <open-size>9524</open-size>
+  </data>
+  <data type="susedata.ru">
+    <checksum type="sha512">135a44b40ecb576142182fdbc502bdaa24753bbe8750dde78608f2ed61a960be6e8209516ae8a79e3f9af5a65d287f3d70432a8ae24fbc1e2e4511a61d9654c0</checksum>
+    <open-checksum type="sha512">dfa9ccdae2af703dda43bc41e402eab5b1c5cb79e38d9a2037a0fe62127457fe882c5500998fbaf01abb4ebed0444b4b872af394e2d2fc8cfeff00b7364c50ed</open-checksum>
+    <location href="repodata/135a44b40ecb576142182fdbc502bdaa24753bbe8750dde78608f2ed61a960be6e8209516ae8a79e3f9af5a65d287f3d70432a8ae24fbc1e2e4511a61d9654c0-susedata.ru.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>1706999</size>
+    <open-size>6808403</open-size>
+  </data>
+  <data type="susedata.uk">
+    <checksum type="sha512">98fc5c205bc238f991a96b0853f49f3d4506cbde7faf9a33e5089525883de98e4814ee9fc54d50b1b9968830345eb27585c1a30552fff443b1c53488198bdaeb</checksum>
+    <open-checksum type="sha512">324f1d6c856190575b56287c8e703a252ef67cf2cb0b56d62788f4d2ed727995bcfa2afc90c507cfe11efa5c552808c1b5c8fd8c6ab77147fcd732f7fdf22f19</open-checksum>
+    <location href="repodata/98fc5c205bc238f991a96b0853f49f3d4506cbde7faf9a33e5089525883de98e4814ee9fc54d50b1b9968830345eb27585c1a30552fff443b1c53488198bdaeb-susedata.uk.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>273262</size>
+    <open-size>1102213</open-size>
+  </data>
+  <data type="susedata.zh_CN">
+    <checksum type="sha512">0ecf661676c70ed91c6e000ae86bbc38597ffc677c7e6ab9dc08c2064fe4f83994c824583ea9de104a5462ffc27926964829fea94190a6a2d9a23dbef04730a5</checksum>
+    <open-checksum type="sha512">25aab02d4fcdb2056017a35cd646dc7673e80917be48efd0a7b87da7e11fa10a36864beb3ba363ea77688981c10a4a25d6a8d7aa8e885ae1970a0d440a87285b</open-checksum>
+    <location href="repodata/0ecf661676c70ed91c6e000ae86bbc38597ffc677c7e6ab9dc08c2064fe4f83994c824583ea9de104a5462ffc27926964829fea94190a6a2d9a23dbef04730a5-susedata.zh_CN.xml.zst"/>
+    <timestamp>1798430960</timestamp>
+    <size>168825</size>
+    <open-size>624020</open-size>
+  </data>
+</repomd>
