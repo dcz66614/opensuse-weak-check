@@ -69,6 +69,15 @@ branch satisfiable. That keeps (dead or foo) masked, while
 r5 per-atom test wrongly masked every OR alternative by assuming
 all other dead atoms live at once.
 
+r8: empty comparator RHS (foo>=, foo>=!) and attached ! residue
+(foo!, !foo) fail closed without leaking plain atoms; a comparator
+after a boolean group ((foo or bar) >= 1) is residue, only a single
+(parenthesised) atom may carry a version constraint. Conditional
+trigger reachability: a dead atom shared between branch and trigger
+conjunction cannot be revived to make its own trigger fire, and a
+dead non-plain trigger counts only for solver-native modalias/
+packageand atoms, not file/soname/namespace triggers.
+
 r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
 after a parenthesised versioned atom) is residue and fails closed;
 only the first comparator+version is stripped. Conditional masked
@@ -86,7 +95,7 @@ COMPARATORS = {'>=', '<=', '!=', '>', '<', '='}
 _TOKEN_RE = re.compile(r'\(|\)|[^\s()]+(?:\([^()]*\)[^\s()]*)*')
 
 
-_VALID_ATTACHED = re.compile(r'^(?:>=|<=|!=|>|<|=)[^<>=]*$')
+_VALID_ATTACHED = re.compile(r'^(?:>=|<=|!=|>|<|=)[^<>=!]+$')
 _COMPARATOR_LIKE = re.compile(r'^[<>=!~]+(?:[^<>=!~].*)?$')
 
 
@@ -94,6 +103,8 @@ def _is_comparator_like(tok):
     """Standalone comparator/residue token: >=, ==, <>, !, ~>, >=1,
     ==1. A comparator inside capability parentheses is not depth 0
     and never reaches here as a standalone token."""
+    if tok.startswith('!') and not tok.startswith('!='):
+        return True
     return bool(_COMPARATOR_LIKE.match(tok)) and (
         any(c in tok for c in '<>=') or tok in ('!', '~'))
 
@@ -123,6 +134,10 @@ def _split_unspaced_version(tok):
             if _VALID_ATTACHED.match(rest):
                 return [tok[:i]]
             return [tok[:i], rest]
+        elif depth == 0 and ch == '!' and tok[i + 1:i + 2] != '=':
+            if i == 0:
+                return [tok]
+            return [tok[:i], tok[i:]]
     return [tok]
 
 
@@ -141,25 +156,29 @@ def parts_of(expr):
     # single constraint in (foo) >= 1.0 stays valid.
     just_version = False
     closed_version = False
+    closed_boolean = False
     paren_stack = []
     last_close = False
     while i < len(toks):
         tok = toks[i]
         prev_atom = bool(out) and out[-1] not in OPS \
             and out[-1] != '(' and not _is_comparator_like(out[-1])
-        chained = just_version or closed_version
+        chained = just_version or closed_version or closed_boolean
         if tok == '(':
             out.append(tok)
-            paren_stack.append(False)
-            just_version = closed_version = last_close = False
+            paren_stack.append([False, False])
+            just_version = closed_version = closed_boolean = False
+            last_close = False
             i += 1
             continue
         if tok == ')':
             out.append(tok)
-            popped = paren_stack.pop() if paren_stack else False
-            closed_version = popped or (closed_version and last_close)
+            popped = paren_stack.pop() if paren_stack else [False, False]
+            closed_version = popped[0] or (closed_version and last_close)
+            closed_boolean = popped[1] or (closed_boolean and last_close)
             if paren_stack:
-                paren_stack[-1] = paren_stack[-1] or popped
+                paren_stack[-1][0] = paren_stack[-1][0] or popped[0]
+                paren_stack[-1][1] = paren_stack[-1][1] or popped[1]
             just_version = False
             last_close = True
             i += 1
@@ -176,13 +195,14 @@ def parts_of(expr):
                     and toks[i + 1] not in ('(', ')')
                     and not _is_comparator_like(toks[i + 1])):
                 just_version = True
-                closed_version = last_close = False
+                closed_version = closed_boolean = last_close = False
                 if paren_stack:
-                    paren_stack[-1] = True
+                    paren_stack[-1][0] = True
                 i += 2
                 continue
             out.append(tok)
-            just_version = closed_version = last_close = False
+            just_version = closed_version = closed_boolean = False
+            last_close = False
             i += 1
             continue
         if _is_comparator_like(tok):
@@ -192,23 +212,26 @@ def parts_of(expr):
             if (prev_atom and not chained
                     and _VALID_ATTACHED.match(tok) and len(tok) > 1):
                 just_version = True
-                closed_version = last_close = False
+                closed_version = closed_boolean = last_close = False
                 if paren_stack:
-                    paren_stack[-1] = True
+                    paren_stack[-1][0] = True
                 i += 1
                 continue
             out.append(tok)
-            just_version = closed_version = last_close = False
+            just_version = closed_version = closed_boolean = False
+            last_close = False
             i += 1
             continue
+        if tok in OPS and paren_stack:
+            paren_stack[-1][1] = True
         split = _split_unspaced_version(tok)
         out.extend(split)
         # foo>=1.0 split to [foo]: a version constraint was stripped,
         # so a following comparator is chained residue (foo>=1 <= 2).
         just_version = len(split) == 1 and split[0] != tok
         if just_version and paren_stack:
-            paren_stack[-1] = True
-        closed_version = last_close = False
+            paren_stack[-1][0] = True
+        closed_version = closed_boolean = last_close = False
         i += 1
     return out
 
@@ -492,6 +515,17 @@ def conditional_dead_plain(expr, universe):
         all_atoms = list(dict.fromkeys(
             a for node, _ in constraints for a in _atoms(node)))
         plain_set = set(plain)
+        # r8 trigger reachability: dead atoms appearing in a context
+        # constraint cannot be revived to fire their own trigger
+        # (shared branch/trigger conjunction), and dead non-plain
+        # triggers are reachable only for solver-native modalias/
+        # packageand atoms.
+        context_atoms = {a for node, _ in context
+                         for a in _atoms(node)}
+        forced_false = {a for a in context_atoms
+                        if a not in universe
+                        and atom_kind(a) not in ('modalias',
+                                                 'packageand')}
         variables = plain + [a for a in all_atoms
                              if a not in plain_set]
         minimal = []
@@ -520,8 +554,10 @@ def conditional_dead_plain(expr, universe):
             a = variables[i]
             # Dead plain atoms outside the branch (e.g. in a trigger)
             # stay dead; only branch plain atoms may be revived.
-            bits = (False,) if (a not in universe and is_plain(a)
-                                and a not in plain_set) else (True, False)
+            bits = (False,) if (a in forced_false
+                                or (a not in universe and is_plain(a)
+                                    and a not in plain_set)) \
+                else (True, False)
             for bit in bits:
                 env[a] = bit
                 search(i + 1)

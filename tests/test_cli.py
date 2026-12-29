@@ -235,11 +235,11 @@ class EvalTest(unittest.TestCase):
         self.assertFalse(self.sat('deadpkg>=1.0'))
 
     def test_comparator_empty_and_nonversion_rhs(self):
-        # r4: depth-0 comparator stripped even with empty (foo>=)
-        # or non-numeric (foo=de) RHS; never a dead plain foo>= atom.
-        self.assertEqual(parts_of('foo>='), ['foo'])
+        # r8: empty RHS (foo>=) is residue and fails closed (r4
+        # stripped it); non-numeric RHS (foo=de) still strips.
+        self.assertEqual(parts_of('foo>='), ['foo', '>='])
         self.assertEqual(parts_of('foo=de'), ['foo'])
-        self.assertTrue(self.sat('foo>='))
+        self.assertFalse(self.sat('foo>='))
         sat, dead, live = eval_expr('deadpkg>=', U)
         self.assertEqual(dead, ['deadpkg'])
 
@@ -380,6 +380,37 @@ class EvalTest(unittest.TestCase):
             '(not (deadpkg if foo))', U), [])
         self.assertEqual(conditional_dead_plain(
             '(foo if (deadpkg if bar))', U), [])
+
+    def test_r8_residue_and_conditional_trigger(self):
+        # Empty RHS / attached ! residue / boolean-group comparator
+        # fail closed, no plain leaks, real dead atom kept.
+        for expr in ('foo>=', 'foo>=!', 'foo!', '!foo', 'foo ! bar',
+                     '(foo or bar) >= 1', '((foo and bar))>=1',
+                     '(not foo) >= 1'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertFalse(sat, expr)
+            self.assertEqual(dead, [], expr)
+        self.assertEqual(eval_expr('deadpkg!', U)[1], ['deadpkg'])
+        for expr in ('foo>=1', 'foo!=1', '(foo) >= 1', '((foo))>=1'):
+            self.assertTrue(self.sat(expr), expr)
+        # Shared trigger conjunction: dead atom cannot revive to
+        # fire its own trigger.
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if (deadpkg and foo))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or not foo) if (foo and bar))', U),
+            ['deadpkg'])
+        # Non-plain trigger: only solver-native modalias/packageand
+        # dead triggers are reachable.
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if modalias(x))', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if packageand(foo:bar))', U), ['deadpkg'])
+        for expr in ('(deadpkg if /usr/bin/dead)',
+                     '(deadpkg if libdead.so.1)',
+                     '(deadpkg if perl(Dead))'):
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
 
 
 class KindTest(unittest.TestCase):
