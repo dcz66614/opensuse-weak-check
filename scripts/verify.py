@@ -226,13 +226,14 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 66/66', '212/263', '262/733',
+                       'Tests 67/67', '212/263', '262/733',
+                       '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'solver-native\nreachable for conditional rot',
-                      '66 tests', 'r1--r11', '212 have every component',
+                      '67 tests', 'r1--r12', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -270,7 +271,7 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
 import unittest
 _n_tests = unittest.TestLoader().discover(
     os.path.join(ROOT, 'tests')).countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 66)
+ck(f'live test count {_n_tests}', _n_tests == 67)
 for doc, needle in (('paper.tex', f'({_n_tests} tests'),
                     ('RESULTS.md', f'Tests {_n_tests}/{_n_tests}')):
     ck(f'{doc} test count current',
@@ -279,7 +280,7 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
             'TAXONOMY_AUDIT.md'):
     text = open(os.path.join(ROOT, doc)).read()
     for stale in ('62 tests', '64 tests', '65 tests', 'r1--r7', 'r1--r10', '263 dead atoms', '260/733', '51/51',
-                  '8,015/263 dead', 'Tests 63',
+                  '8,015/263 dead', 'Tests 63', 'r1--r11', '66 tests',
                   'dead modalias/packageand trigger is solver-native',
                   'dead modalias/\npackageand trigger'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)

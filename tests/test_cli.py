@@ -526,6 +526,51 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(conditional_dead_plain(
             '(deadpkg if (foo or not foo))', U), [])
 
+    def test_r12_root_pivotal_conditional(self):
+        # Tautology / self-masking writings never count.
+        for expr in ('((deadpkg if foo) or ((deadpkg or foo) if bar))',
+                     '((deadpkg or foo) if (bar or not bar))',
+                     '(deadpkg or foo)',
+                     '((deadpkg if foo) or (bar and baz))'):
+            self.assertEqual(conditional_dead_plain(expr, U), [], expr)
+        # Compound DeMorgan condition is the same conditional.
+        for expr in ('not ((foo or bar) and not deadpkg)',
+                     '((not foo and not bar) or deadpkg)',
+                     'not (foo and (not deadpkg or bar))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        # without/not siblings do not block: the scenario leaves
+        # the sibling atom absent, and installing it would not
+        # satisfy the root entry.
+        for expr in ('((deadpkg if foo) without bar)',
+                     '((deadpkg if foo) and not bar)',
+                     '(((deadpkg or bar) if foo) without bar)',
+                     '((not foo or deadpkg) without bar)',
+                     '((deadpkg if foo else baz) without bar)'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        # Sibling search is root-wide: an impossible sibling
+        # trigger path does not block the other target, and a
+        # negated sibling conditional is judged by the root.
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 if foo) and (dead2 if bar) and not bar)', U),
+            ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo) and (not bar if baz))', U),
+            ['deadpkg'])
+        # OR/ite siblings: live alternative masks, conditional
+        # alternatives count jointly.
+        for expr in ('((deadpkg if foo else bar) or baz)',
+                     '((foo if bar else deadpkg) or baz)',
+                     '((deadpkg if foo else dead2) or bar)'):
+            self.assertEqual(conditional_dead_plain(expr, U), [], expr)
+        self.assertEqual(conditional_dead_plain(
+            '((bar if foo else deadpkg) or '
+            '(baz if qux else dead2))', U), ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg if foo else bar) or (dead2 if baz))', U),
+            ['deadpkg', 'dead2'])
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

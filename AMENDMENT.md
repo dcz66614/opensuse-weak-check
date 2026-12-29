@@ -233,3 +233,21 @@ declarant-name based: 262/733 python313-/314- declarants (r10
 260 was a dead-atom filter), deduped 603/15,073. is_strict_token
 fails closed on comparator residue and the python3%{_pyalt}
 macro literal: census strict 692 -> 691. Tests 66.
+
+r12 review corrections (2026-12-29, headline genuine unchanged):
+conditional detection rewritten as a root-pivotal witness
+(trigger holds in reality and revival, root False in reality /
+True after minimal revival, no subset of available positive
+alternatives installs instead under the trigger). Fixes
+tautology self-masking ((dead if foo) or ((dead or foo) if bar)
+no longer counts), compound DeMorgan conditions
+((not foo and not bar) or dead counts), without/not siblings
+blocking via forced-available atoms, root-wide sibling search,
+and OR/ite conditional siblings counting jointly while live
+alternatives mask. RESULTS/TAXONOMY line-20 broken sentences
+restored. Strict macro-literal exclusion disclosed everywhere
+(qbittorrent python3%{_pyalt}, strict 692 -> 691). Python
+flavor dedup now always quoted with denominator and ratio
+(603/15,073, 4.0%, vs 733/15,746, 4.7%) and atom labels
+corrected (380 distinct dead plain atoms carried by the 262
+flavor declarants, 492 census-wide occurrences). Tests 67.

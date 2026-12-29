@@ -39,9 +39,11 @@ reachable for conditional rot; a packageand trigger only when
 every component is live; dead file/soname/namespace triggers are
 not. Genuine is an upper bound on unintentional plain-name rot, a
 lower bound on all dead-name rot; strict 691 is its direct
-non-rich subset. Python flavor-split: 262/733 genuine declarants
-are python313-/314- flavor copies (deduped 603 names vs 733), so
-the declarant rate double-counts flavor pairs. Namespace atoms
+non-rich subset (excluding the one macro-literal genuine
+declarant qbittorrent, `python3%{_pyalt}`). Python flavor-split:
+262/733 genuine declarants are python313-/314- flavor copies;
+deduped 603/15,073 (4.0%) vs headline 733/15,746 (4.7%), so the
+declarant rate double-counts flavor pairs. Namespace atoms
 (139/102) are ordinary capability namespaces, one kind colon or not.
 Patterns declarants: 70/149 genuine, 507 atoms; non-pattern genuine
 663/15,597. Categories: cupy 8 declarants (6 only; GPU-optional, 4 Suggests +

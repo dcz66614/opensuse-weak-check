@@ -21,7 +21,10 @@ dead-component/never-fire) Supplements triggers are solver-native
 and excluded from genuine. Genuine is an upper bound on
 unintentional plain-name rot, a lower bound on all dead-name rot;
 strict is its direct non-rich subset. Python flavor-split:
-262/733 genuine declarants are flavor copies (deduped 603 names).
+262/733 genuine declarants are flavor copies (deduped
+603/15,073, 4.0%, vs headline 733/15,746, 4.7%). Strict excludes
+the one macro-literal genuine declarant (qbittorrent,
+`python3%{_pyalt}`).
 
 Run: `python3 src/opensuse_weak_check.py raw`
 Verify: `python3 scripts/verify.py` · Tests:

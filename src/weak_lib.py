@@ -104,6 +104,18 @@ conjunction trigger, not a dead atom -- it is reachable only when
 every component is live; a dead component (packageand(foo:dead))
 makes the trigger unreachable, in context and as a branch mask.
 
+r12: conditional detection is a root-pivotal witness (trigger
+holds in reality and revival, root entry False in reality and
+True after a minimal dead-plain revival, and no subset of the
+available positive alternatives can be installed instead to
+satisfy the root under the trigger). This replaces the
+branch/context sibling heuristics: tautology self-masking
+((dead if foo) or ((dead or foo) if bar)) no longer counts,
+compound DeMorgan conditions ((not foo and not bar) or dead)
+count, without/not siblings no longer block via forced-available
+atoms, sibling search is root-wide, and OR/ite conditional
+siblings count jointly while live OR/ite alternatives mask.
+
 r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
 after a parenthesised versioned atom) is residue and fails closed;
 only the first comparator+version is stripped. Conditional masked
@@ -571,31 +583,54 @@ def _nnf(node, neg=False):
     raise ValueError(kind)
 
 
+def _negative_form(node):
+    """All literals negative (not foo, and(not foo, not bar),
+    or(not foo, not bar)): the DeMorgan writing of a condition.
+    A plain live alternative (dead or foo) has no negative side
+    and is not a conditional (r12)."""
+    if node[0] == 'not':
+        return node[1][0] == 'atom'
+    if node[0] in ('and', 'or'):
+        return _negative_form(node[1]) and _negative_form(node[2])
+    return False
+
+
 def _as_implies(node):
-    """(not B or A) / (A or not B) is B -> A (r10): recognise the
-    DeMorgan writing of a conditional branch. Returns
-    (cond, branch) or None."""
+    """(not B or A) is B -> A, including compound B written in
+    DeMorgan form: ((not foo and not bar) or dead) is
+    (dead if (foo or bar)) (r12). Returns (cond, branch) or None.
+    Either side may be the negative (condition) side."""
     if node[0] != 'or':
         return None
     for neg_side, branch in ((node[1], node[2]), (node[2], node[1])):
-        if neg_side[0] == 'not':
-            return neg_side[1], branch
+        if _negative_form(neg_side):
+            return _nnf(neg_side, True), branch
     return None
 
 
-def _cond_branch_atoms(node):
-    """Dead-target position atoms of a conditional node (implies /
-    unless / ite / DeMorgan or-form), else empty set. Used to tell
-    a same-target sibling branch from a masking alternative."""
-    imp = _as_implies(node)
-    if imp:
-        return set(_atoms(imp[1]))
-    if node[0] == 'implies':
-        return set(_atoms(node[2]))
-    if node[0] == 'unless':
-        return set(_atoms(node[1]))
-    if node[0] == 'ite':
-        return set(_atoms(node[2])) | set(_atoms(node[3]))
+def _positive_atoms(node, polarity=True, in_cond=False):
+    """Atoms with a positive literal occurrence outside condition
+    position. Condition atoms are scenario variables, not
+    installable alternatives; branch/sibling positive atoms are
+    available to install (r12)."""
+    kind = node[0]
+    if kind == 'atom':
+        return {node[1]} if polarity and not in_cond else set()
+    if kind == 'not':
+        return _positive_atoms(node[1], not polarity, in_cond)
+    if kind in ('and', 'or'):
+        return (_positive_atoms(node[1], polarity, in_cond)
+                | _positive_atoms(node[2], polarity, in_cond))
+    if kind == 'implies':
+        return (_positive_atoms(node[1], polarity, True)
+                | _positive_atoms(node[2], polarity, in_cond))
+    if kind == 'unless':
+        return (_positive_atoms(node[1], polarity, in_cond)
+                | _positive_atoms(node[2], polarity, True))
+    if kind == 'ite':
+        return (_positive_atoms(node[1], polarity, True)
+                | _positive_atoms(node[2], polarity, in_cond)
+                | _positive_atoms(node[3], polarity, in_cond))
     return set()
 
 
@@ -603,7 +638,25 @@ def conditional_dead_plain(expr, universe):
     """Dead plain atoms in a triggered branch of if/unless/else
     (or its DeMorgan equivalent) whose trigger is reachable:
     satisfiable entry, silently dead target when the condition
-    holds. Reported separately from the headline."""
+    holds. Reported separately from the headline.
+
+    r12 root-pivotal witness: a candidate counts iff it belongs
+    to a minimal revival set R of dead plain atoms for which
+    some scenario assignment (live atoms free, dead plain atoms
+    False in reality, dead non-plain atoms free only if
+    solver-native modalias / all-components-live packageand,
+    other dead non-plain atoms False) makes the trigger hold in
+    both reality and revival, the whole entry False in reality
+    and True after reviving R, and no subset of the available
+    positive alternatives (live/native atoms occurring positively
+    outside condition position) can be installed instead to
+    satisfy the entry under the trigger. Sibling constraints
+    need no special casing: they are part of the root entry, so
+    without/not siblings, OR/ite siblings and same-trigger
+    conjunctions are all judged by the same witness. A live OR
+    sibling masks because installing it satisfies the root; a
+    without sibling does not block because the scenario leaves
+    it absent and installing it would not satisfy the root."""
     if expr in universe:
         return []
     # Conditional rot is separate from the headline: an entry that
@@ -617,231 +670,146 @@ def conditional_dead_plain(expr, universe):
     except ValueError:
         return []
     out = []
+    all_atoms = list(dict.fromkeys(_atoms(ast)))
 
-    def collect(branch, context):
-        # Two-assignment minimal-subset check (r9), sharing one
-        # live/non-plain assignment: (1) context holds in reality
-        # (dead plain False; dead non-plain free only if solver-
-        # native modalias, or packageand with every component
-        # live -- r10: packageand(foo:dead) can never fire),
-        # so a shared branch/trigger conjunction cannot fire its
-        # own trigger, but an alternative live trigger path can;
-        # (2) branch+context is not already satisfiable in reality
-        # (masked by a live alternative); (3) a minimal revival set
-        # of branch dead plain atoms makes branch and context hold
-        # together under that same assignment, so tautology
-        # triggers count only when genuinely required and negated
-        # self-implication (dead if not dead) never counts.
-        # Context entries are (node, want, origin); a sibling
-        # conditional branch whose target contains a candidate
-        # dead plain atom is dropped (r10 same-trigger duplicate:
-        # ((dead if foo) or (dead if foo)) -- the sibling is the
-        # same conditional, not a masking alternative; a sibling
-        # like (not dead) is kept and still masks).
-        plain = [a for a in dict.fromkeys(_atoms(branch))
-                 if a not in universe and is_plain(a)]
-        if not plain:
+    def native_reachable(a):
+        if atom_kind(a) == 'modalias':
+            return True
+        if atom_kind(a) == 'packageand':
+            return all(c in universe
+                       for c in packageand_components(a))
+        return False
+
+    positive = _positive_atoms(ast)
+    available = {a for a in positive
+                 if a in universe or native_reachable(a)}
+    revival_atoms = [a for a in all_atoms
+                     if a not in universe and is_plain(a)
+                     and a in positive]
+    scenario_atoms = [a for a in all_atoms
+                      if a in universe or native_reachable(a)]
+
+    def collect(branch, triggers):
+        candidates = [a for a in dict.fromkeys(_atoms(branch))
+                      if a in revival_atoms
+                      and a in _positive_atoms(branch)]
+        if not candidates:
             return
-        plain_set = set(plain)
-        # r11: a sibling conditional whose branch contains any
-        # dead plain atom is a co-requirement, not a masking
-        # alternative: ((dead1 if foo) and (dead2 if foo)) counts
-        # both (the sibling is satisfied by reviving dead2, or by
-        # the trigger not firing -- neither masks dead1 when foo
-        # fires). A sibling whose branch is negated, e.g.
-        # (not deadpkg or not foo), is kept and still masks.
-        def _sibling_co_requirement(node):
-            imp = _as_implies(node)
-            branch = imp[1] if imp else (
-                node[2] if node[0] == 'implies' else
-                node[1] if node[0] == 'unless' else None)
-            if branch is None:
-                return False
-            # positive dead plain atoms only: walk without
-            # descending into `not`.
-            stack = [branch]
-            while stack:
-                n = stack.pop()
-                if n[0] == 'atom':
-                    if n[1] not in universe and is_plain(n[1]):
-                        return True
-                elif n[0] != 'not':
-                    stack.extend(n[1:])
-            return False
-        context = [(node, want, origin) for node, want, origin in context
-                   if not (origin == 'sibling'
-                           and _sibling_co_requirement(node))]
-        context_atoms = {a for node, _, _ in context
-                         for a in _atoms(node)}
-        all_atoms = list(dict.fromkeys(
-            _atoms(branch) + [a for node, _, _ in context
-                              for a in _atoms(node)]))
-
-        def reachable(a):
-            # Dead non-plain atom free only if solver-native:
-            # modalias hardware match, or packageand whose every
-            # component is live (r10). In branch position the same
-            # rule applies, so packageand(foo:dead) cannot mask.
-            if atom_kind(a) == 'modalias':
-                return True
-            if atom_kind(a) == 'packageand':
-                return all(c in universe
-                           for c in packageand_components(a))
-            return a not in context_atoms
-
-        # Variables: revival bits for branch plain atoms, plus one
-        # shared bit per live / reachable non-plain atom. Other
-        # dead plain atoms are False in both assignments.
-        trigger_atoms = {a for node, _, origin in context
-                         if origin == 'trigger'
-                         for a in _atoms(node)}
-        shared = []
-        available = []
-        for a in all_atoms:
-            if a in plain_set:
-                continue
-            if a not in universe and is_plain(a):
-                continue
-            if a not in universe and not reachable(a):
-                continue  # dead non-native/unreachable atom: False
-            if a in trigger_atoms or a not in universe:
-                shared.append(a)
-            else:
-                # r11: a live atom outside trigger position is
-                # available to install, so it masks in every
-                # writing: ((dead if foo) or bar) and
-                # (dead or bar or not foo) agree (both masked by
-                # bar), instead of forcing the sibling False.
-                available.append(a)
-        variables = plain + shared
         minimal = []
+        variables = ([('s', a) for a in scenario_atoms]
+                     + [('r', a) for a in revival_atoms])
         assign = {}
 
-        def envs():
+        def envs(completed=False):
             reality, revival = {}, {}
             for a in all_atoms:
-                if a in plain_set:
+                if a not in universe and is_plain(a):
                     reality[a] = False
-                    revival[a] = assign.get(a)
-                elif a in available:
-                    reality[a] = revival[a] = True
-                elif a in assign:
-                    reality[a] = revival[a] = assign[a]
-                elif a not in universe and a not in shared:
+                    revival[a] = assign.get(('r', a),
+                                           False if completed else None)
+                elif ('s', a) in assign:
+                    reality[a] = revival[a] = assign[('s', a)]
+                elif completed:
+                    reality[a] = revival[a] = a in available
+                elif a not in universe and not native_reachable(a):
                     reality[a] = revival[a] = False
             return reality, revival
 
-        def decided(env, constraints):
-            vals = [_eval3(node, env) for node, _ in constraints]
-            bad = any(v is not None and v != want
-                      for v, (_, want) in zip(vals, constraints))
-            done = all(v == want
-                       for v, (_, want) in zip(vals, constraints))
-            return bad, done
-
-        # (2) masked check: branch+context satisfiable in reality?
-        def masked(i):
-            reality, _ = envs()
-            bad, done = decided(reality,
-                                [(branch, True)] + [(n, w) for n, w, _ in context])
-            if done:
-                return True
-            if bad or i == len(shared):
-                return False
-            a = shared[i]
-            for bit in (True, False):
-                assign[a] = bit
-                if masked(i + 1):
-                    del assign[a]
+        def masked_by_available(reality):
+            # Installing some subset of the available alternatives
+            # currently absent satisfies entry+trigger in reality:
+            # the dead target is masked, witness invalid.
+            absent = [a for a in available if not reality.get(a)]
+            for mask in range(1, 1 << len(absent)):
+                env = dict(reality)
+                for i, a in enumerate(absent):
+                    if mask >> i & 1:
+                        env[a] = True
+                if (all(_eval(node, env) == want
+                        for node, want in triggers)
+                        and _eval(ast, env)):
                     return True
-                del assign[a]
             return False
 
-        if masked(0):
-            return
-        assign.clear()
-
         def search(i):
-            true_plain = {a for a in plain if assign.get(a) is True}
-            if any(m <= true_plain for m in minimal):
+            true_revived = {a for a in revival_atoms
+                            if assign.get(('r', a)) is True}
+            if any(m <= true_revived for m in minimal):
                 return
             reality, revival = envs()
-            bad_r, done_r = decided(reality, [(n, w) for n, w, o in context if o == 'trigger'])
-            bad_v, done_v = decided(
-                revival, [(branch, True)] + [(n, w) for n, w, _ in context])
-            if bad_r or bad_v:
+            for node, want in triggers:
+                for env in (reality, revival):
+                    v = _eval3(node, env)
+                    if v is not None and v != want:
+                        return
+            if _eval3(ast, reality) is True:
                 return
-            if done_r and done_v:
-                if true_plain:
-                    minimal[:] = [m for m in minimal
-                                  if not true_plain < m]
-                    minimal.append(true_plain)
+            if _eval3(ast, revival) is False:
                 return
-            if i == len(variables):
+            decided = (
+                _eval3(ast, reality) is False
+                and _eval3(ast, revival) is True
+                and all(_eval3(node, env) == want
+                        for node, want in triggers
+                        for env in (reality, revival)))
+            if decided or i == len(variables):
+                if not true_revived:
+                    return
+                reality, revival = envs(completed=True)
+                if not (all(_eval(node, env) == want
+                            for node, want in triggers
+                            for env in (reality, revival))
+                        and not _eval(ast, reality)
+                        and _eval(ast, revival)):
+                    return
+                if masked_by_available(reality):
+                    return
+                minimal[:] = [m for m in minimal
+                              if not true_revived < m]
+                minimal.append(true_revived)
                 return
-            a = variables[i]
+            var = variables[i]
             for bit in (True, False):
-                assign[a] = bit
+                assign[var] = bit
                 search(i + 1)
-                del assign[a]
+                del assign[var]
 
         search(0)
-        out.extend(a for a in plain
+        out.extend(a for a in candidates
                    if any(a in m for m in minimal))
 
-    def visit(node, context=(), required=True):
-        # required: this subexpression must take that value for the
-        # entry to be satisfied in the scenario being traced.
+    def visit(node, triggers=()):
         # Condition subexpressions are not visited: a dead atom in
-        # condition position is not a conditional target.
-        imp = _as_implies(node) if required else None
+        # condition position is not a conditional target. Sibling
+        # subexpressions are visited with the same triggers; the
+        # root-pivotal witness in collect() judges siblings.
+        imp = _as_implies(node)
         if imp:
             cond, branch = imp
-            ctx = context + ((cond, True, 'trigger'),)
+            ctx = triggers + ((cond, True),)
             collect(branch, ctx)
-            visit(branch, ctx, True)
+            visit(branch, ctx)
             return
         kind = node[0]
         if kind == 'implies':
-            if required:
-                ctx = context + ((node[1], True, 'trigger'),)
-                collect(node[2], ctx)
-                visit(node[2], ctx, True)
+            ctx = triggers + ((node[1], True),)
+            collect(node[2], ctx)
+            visit(node[2], ctx)
         elif kind == 'unless':
-            if required:
-                ctx = context + ((node[2], False, 'trigger'),)
-                collect(node[1], ctx)
-                visit(node[1], ctx, True)
+            ctx = triggers + ((node[2], False),)
+            collect(node[1], ctx)
+            visit(node[1], ctx)
         elif kind == 'ite':
-            if required:
-                ctx_t = context + ((node[1], True, 'trigger'),)
-                ctx_f = context + ((node[1], False, 'trigger'),)
-                collect(node[2], ctx_t)
-                collect(node[3], ctx_f)
-                visit(node[2], ctx_t, True)
-                visit(node[3], ctx_f, True)
-        elif kind == 'and':
-            if required:
-                visit(node[1],
-                      context + ((node[2], True, 'sibling'),), True)
-                visit(node[2],
-                      context + ((node[1], True, 'sibling'),), True)
-            else:
-                visit(node[1], context, False)
-                visit(node[2], context, False)
-        elif kind == 'or':
-            if required:
-                visit(node[1],
-                      context + ((node[2], False, 'sibling'),), True)
-                visit(node[2],
-                      context + ((node[1], False, 'sibling'),), True)
-            else:
-                visit(node[1],
-                      context + ((node[2], False, 'sibling'),), False)
-                visit(node[2],
-                      context + ((node[1], False, 'sibling'),), False)
-        elif kind == 'not':
-            visit(node[1], context, not required)
+            ctx_t = triggers + ((node[1], True),)
+            ctx_f = triggers + ((node[1], False),)
+            collect(node[2], ctx_t)
+            collect(node[3], ctx_f)
+            visit(node[2], ctx_t)
+            visit(node[3], ctx_f)
+        elif kind in ('and', 'or'):
+            visit(node[1], triggers)
+            visit(node[2], triggers)
+        # 'not' only wraps atoms after NNF; nothing to visit.
 
     visit(ast)
     return list(dict.fromkeys(out))

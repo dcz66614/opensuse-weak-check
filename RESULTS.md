@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r11 review corrections
+NO-GO 2/36, which explicitly required this). r1-r12 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -16,8 +16,12 @@ rot (plain names only; file/capability/soname rot and conditional
 rot are additional). Strict (691/15,746) is the subset whose dead
 plain atom is a direct non-rich entry (one plain atom, optionally
 version-constrained); genuine-minus-strict is rich-entry rot, not
-a different estimand.
-not proof of it: dead names include renamed/removed targets,
+a different estimand. Strict excludes the one macro-literal
+genuine declarant (qbittorrent, `python3%{_pyalt}`: an
+unexpanded RPM macro, not a plain package name; r11 fail-closed
+is_strict_token, census strict 692 -> 691), which stays in
+genuine. A dead plain name is not proof of rot: dead names
+include renamed/removed targets,
 versioned names, legacy/binary names, names that resolve only in
 external repos (Packman) or other products (Leap/SLES/Aeon/Kalpa),
 unresolved external-CUDA targets (cupy: not recognisable or
@@ -125,7 +129,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 66/66 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 67/67 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -164,13 +168,17 @@ by patterns-*-32bit meta-bundles. Patterns declarants overall:
 70/149 eligible patterns are genuine with 507 dead plain atoms;
 excluding patterns, genuine is 663/15,597 non-pattern declarants
 (4.3%), so patterns inflate atom counts, not the declarant rate.
-Python flavor-split caveat (r10): 262/733 genuine declarants are
-python313-/python314- flavor copies (380 distinct dead flavor
-atoms, 492 occurrences; the same missing flavor target counted
-once per flavor declarant). Deduping flavor in declarant names
-gives 603 distinct genuine declarant names vs 733 declarants
-(eligible denominator likewise deduped: 15,073 vs 15,746), so
-the declarant rate double-counts flavor pairs; pilot/main flavor
+Python flavor-split caveat (r10, labels corrected r12): 262/733
+genuine declarants are python313-/python314- flavor copies.
+Those 262 declarants carry 380 distinct dead plain atoms between
+them (not all flavor-named atoms), with 492 census-wide
+occurrences of those atoms; the same missing flavor target is
+counted once per flavor declarant. Deduping flavor in declarant
+names gives 603 distinct genuine declarant names vs 733
+declarants, on a likewise deduped eligible denominator of
+15,073 vs 15,746: a deduped rate of 603/15,073 (4.0%) against
+the headline 733/15,746 (4.7%), so the declarant rate
+double-counts flavor pairs; pilot/main flavor
 cases (cupy/hist, dataclasses/rasterio) are the same phenomenon
 in miniature. Headline stays declarant-based (frozen).
 Masked/version-marker sensitivity (corrected r6): of 1,498 genuine

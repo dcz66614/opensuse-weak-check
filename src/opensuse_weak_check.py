@@ -362,6 +362,9 @@ def analyze(raw_dir):
     # declarant-name count is 262 python313-/314- declarants.
     # Denominator is flavor-deduped too, so the deduped rate
     # compares like with like.
+    # distinct_atoms/occurrences below are the dead plain atoms
+    # carried by those flavor declarants (380 distinct, 492
+    # census-wide occurrences), not flavor-named atoms (r12).
     flavor_decl = [(n, ats) for n, ats in genuine_decl_atoms
                    if re.match(r'python31[34]-', n)]
     flavor_atoms = {a for _n, ats in flavor_decl for a in ats}

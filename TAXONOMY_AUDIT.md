@@ -13,11 +13,16 @@ product(openSUSE), user(nobody)-32bit), ordinary capability
 namespaces, not triggers. Genuine counts only dead plain names
 (733/15,746 census, 4/36 pilot, 7/240 main): an upper bound on
 unintentional plain-name rot, a lower bound on all dead-name rot;
-strict 691 is the direct non-rich subset. Python flavor-split:
-262/733 genuine declarants are python313-/314- flavor copies
-(380 atoms, 492 occurrences; deduped 603 declarant names), so the
-declarant rate double-counts flavor pairs.
-file/capability/soname dead atoms are F but not genuine because
+strict 691 is the direct non-rich subset (excluding the one
+macro-literal genuine declarant qbittorrent,
+`python3%{_pyalt}`, an unexpanded RPM macro; strict 692 -> 691
+at r11). Python flavor-split: 262/733 genuine declarants are
+python313-/314- flavor copies, carrying 380 distinct dead plain
+atoms between them (492 census-wide occurrences of those atoms);
+deduping flavor in declarant names gives 603/15,073 (4.0%)
+against the headline 733/15,746 (4.7%), so the declarant rate
+double-counts flavor pairs. File/capability/soname dead atoms
+are F but not genuine because
 primary metadata does not enumerate every file/capability. The
 single dead soname is libyaml-cpp.so.0.8()(64bit) (kailee
 Recommends); the tokenizer keeps `(64bit)` attached so it no longer
