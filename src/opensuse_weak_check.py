@@ -112,6 +112,9 @@ def analyze(raw_dir):
                for lab in ('F', 'genuine', 'strict', 'conditional')}
         out['n'] = len(rows)
         out['genuine_wilson'] = wilson(out['genuine'], len(rows))
+        out['genuine_atoms_distinct'] = len({
+            a for r in rows for e in r['dead'] for a in e['dead_atoms']
+            if is_plain(a)})
         out['rows'] = rows
         return out
 
@@ -128,15 +131,38 @@ def analyze(raw_dir):
                   n=len(elig))
     cnt = collections.Counter()
     tax = collections.Counter()
+    tax_decl = collections.defaultdict(set)
     examples = collections.defaultdict(list)
+    per_field = {f: dict(declarants=0, entries=0, F_declarants=0,
+                         genuine_declarants=0, strict_declarants=0,
+                         F_entries=0, genuine_entries=0,
+                         strict_entries=0) for f in FIELDS}
     for p, (de, g, s, cond) in zip(elig, census_rows):
         for f in FIELDS:
+            pf = per_field[f]
+            if p[f]:
+                pf['declarants'] += 1
+            pf['entries'] += len(p[f])
+            seen = set()
             for tok in p[f]:
                 sat, dead, live = eval_expr(tok, universe)
                 cnt[(f, 'sat' if sat else 'unsat')] += 1
+                if not sat:
+                    pf['F_entries'] += 1
+                    seen.add('F')
+                    if any(is_plain(a) for a in dead):
+                        pf['genuine_entries'] += 1
+                        seen.add('genuine')
+                        if not any(op in tok
+                                   for op in ('(', ' and ', ' or ')):
+                            pf['strict_entries'] += 1
+                            seen.add('strict')
+            for lab in seen:
+                pf[f'{lab}_declarants'] += 1
         for e in de:
             for a in e['dead_atoms']:
                 tax[atom_kind(a)] += 1
+                tax_decl[atom_kind(a)].add((p['name'], p['arch']))
                 if len(examples[atom_kind(a)]) < 12:
                     examples[atom_kind(a)].append(
                         (p['name'], e['field'], e['token'], a))
@@ -152,6 +178,44 @@ def analyze(raw_dir):
             if len(conditional_examples) < 20:
                 conditional_examples.append(
                     (p['name'], e['field'], e['token'], e['dead_atoms']))
+
+    # Masked-genuine sensitivity (r2): a genuine entry where no single
+    # dead plain atom is pivotal (making it live still leaves the entry
+    # unsatisfiable) -- e.g. a modalias trigger AND a version-marked
+    # dead name. Headline keeps the frozen definition; this bounds it.
+    masked_entries = 0
+    masked_examples = []
+    masked_only_decl = 0
+    genuine_entry_n = 0
+    for p, (de, g, s, cond) in zip(elig, census_rows):
+        pivotal_any = False
+        for e in g:
+            genuine_entry_n += 1
+            atoms = [a for a in e['dead_atoms'] if is_plain(a)]
+            if any(eval_expr(e['token'], universe,
+                             extra_live={a})[0] for a in atoms):
+                pivotal_any = True
+            else:
+                masked_entries += 1
+                if len(masked_examples) < 10:
+                    masked_examples.append(
+                        [p['name'], e['field'], e['token'], atoms])
+        if g and not pivotal_any:
+            masked_only_decl += 1
+    # Cluster stats are declarant-based (an atom in two entries of one
+    # declarant is still one cluster member).
+    decl_atoms = [{a for e in g for a in e['dead_atoms'] if is_plain(a)}
+                  for de, g, s, cond in census_rows]
+    atom_decl = collections.Counter(
+        a for atoms in decl_atoms for a in atoms)
+    cluster = dict(
+        genuine_atoms_distinct=len(atom_decl),
+        atoms_shared_by_2plus_declarants=sum(
+            1 for c in atom_decl.values() if c >= 2),
+        declarants_whose_atoms_all_shared=sum(
+            1 for atoms in decl_atoms
+            if atoms and all(atom_decl[a] >= 2 for a in atoms)),
+        top_shared_atoms=[list(x) for x in atom_decl.most_common(5)])
 
     def hard_dead(p):
         return [t for t in p['requires'] if not t.startswith('rpmlib(')
@@ -183,10 +247,21 @@ def analyze(raw_dir):
                  atoms=sorted({a for e in cond for a in e['dead_atoms']}))
             for p, (de, g, s, cond) in zip(elig, census_rows) if cond],
         conditional_examples=conditional_examples,
+        per_field=per_field,
+        taxonomy_declarants={k: len(v) for k, v in tax_decl.items()},
+        masked_genuine=dict(
+            genuine_entries=genuine_entry_n,
+            no_single_pivotal_entries=masked_entries,
+            declarants_only_no_single_pivotal=masked_only_decl,
+            examples=masked_examples),
+        cluster=cluster,
         hard_plain=dict(
             pilot=sum(1 for p in ordered[:36] if hard_plain(p)),
             main=sum(1 for p in ordered[36:276] if hard_plain(p)),
             census=sum(1 for p in elig if hard_plain(p))),
+        hard_plain_examples=[
+            dict(name=p['name'], arch=p['arch'], token=tok)
+            for p in elig for tok in hard_plain(p)],
     )
 
 
@@ -195,7 +270,9 @@ def main(argv):
     r = analyze(raw_dir)
     headline = {k: r[k] for k in
                 ('binary_pkgs', 'universe', 'eligible', 'gate_go',
-                 'pilot', 'main', 'census', 'taxonomy', 'hard_plain')}
+                 'pilot', 'main', 'census', 'taxonomy',
+                 'taxonomy_declarants', 'per_field', 'masked_genuine',
+                 'cluster', 'hard_plain', 'hard_plain_examples')}
     print(json.dumps(headline, indent=1, sort_keys=True))
     return 0
 

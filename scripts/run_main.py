@@ -16,6 +16,10 @@ summary = dict(
     pilot_counts=r['pilot'], main_counts=r['main'],
     census=r['census'], entries=r['entries'], taxonomy=r['taxonomy'],
     examples=r['examples'], hard_plain=r['hard_plain'],
+    hard_plain_examples=r['hard_plain_examples'],
+    per_field=r['per_field'],
+    taxonomy_declarants=r['taxonomy_declarants'],
+    masked_genuine=r['masked_genuine'], cluster=r['cluster'],
     genuine_dead_atoms=r['genuine_dead_atoms'],
     conditional_examples=r['conditional_examples'])
 with open(os.path.join(ROOT, 'summary.json'), 'w') as fh:

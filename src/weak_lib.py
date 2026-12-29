@@ -12,6 +12,7 @@ Operators (RPM rich dependencies):
   A if B        = B -> A
   A if B else C = (B and A) or ((not B) and C)
   A unless B    = (not B) -> A  (= A or B)
+  A unless B else C = (B and C) or ((not B) and A)
 
 r1 fixes: `if` was approximated as AND, which is stricter than
 implication (conservative toward UNSAT, inflating F -- the opposite of
@@ -26,11 +27,17 @@ Capability atoms with parenthesised suffixes (`libfoo.so.1()(64bit)`,
 dead plain atom `64bit` wrongly counted as genuine.
 
 Conditional rot: a dead plain target in the triggered branch of
-`A if B` / `A unless B` / `A if B else C` leaves the entry satisfiable
-(the condition can be avoided) yet the target silently never arrives
-when the condition holds. Reported separately via
-conditional_dead_plain(), not folded into the preregistered
-unsatisfiable-entry headline.
+`A if B` / `A unless B` / `A if B else C` / `A unless B else C`
+leaves the entry satisfiable (the condition can be avoided) yet the
+target silently never arrives when the condition holds. Reported
+separately via conditional_dead_plain(), not folded into the
+preregistered unsatisfiable-entry headline. r2: a dead plain atom
+masked by a live alternative in the same branch (`(dead or foo) if
+bar`) is not conditional rot -- the branch must itself be
+unsatisfiable with dead atoms false. Version constraints may also be
+written unspaced (`foo>=1.0`); comparator+version is stripped either
+way (versions ignored for existence), so a version marker never
+becomes part of a dead plain atom.
 
 No eval(): recursive-descent parser, AST evaluated per assignment.
 """
@@ -53,7 +60,10 @@ def parts_of(expr):
         if toks[i] in COMPARATORS:
             i += 2
             continue
-        out.append(toks[i])
+        m = re.match(r'^(.+?)(>=|<=|!=|=|>|<)(.+)$', toks[i])
+        # Unspaced version constraint (foo>=1.0, foo(x86-64)=1.0):
+        # keep only the atom. Plain names never contain comparators.
+        out.append(m.group(1) if m else toks[i])
         i += 1
     return out
 
@@ -88,7 +98,12 @@ class _Parser:
             return ('implies', cond, node)
         if self.peek() == 'unless':
             self.take()
-            return ('unless', node, self.parse_or())
+            cond = self.parse_or()
+            if self.peek() == 'else':
+                self.take()
+                # A unless B else C: B -> C, (not B) -> A.
+                return ('ite', cond, self.parse_cond(), node)
+            return ('unless', node, cond)
         return node
 
     def parse_or(self):
@@ -154,9 +169,9 @@ def _atoms(node, acc=None):
     return acc
 
 
-def _assignments(atoms, universe):
+def _assignments(atoms, universe, extra_live=frozenset()):
     uniq = list(dict.fromkeys(atoms))
-    dead = [a for a in uniq if a not in universe]
+    dead = [a for a in uniq if a not in universe and a not in extra_live]
     for bits in itertools.product([False, True], repeat=len(uniq)):
         env = dict(zip(uniq, bits))
         for d in dead:
@@ -164,16 +179,17 @@ def _assignments(atoms, universe):
         yield env
 
 
-def eval_expr(expr, universe):
-    """Return (satisfiable, dead_atoms, live_atoms)."""
-    if expr in universe:
+def eval_expr(expr, universe, extra_live=frozenset()):
+    """Return (satisfiable, dead_atoms, live_atoms). extra_live atoms
+    are treated as live (pivotal-atom sensitivity checks)."""
+    if expr in universe or expr in extra_live:
         return True, [], [expr]
     parts = parts_of(expr)
     atoms = [p for p in parts if p not in OPS and p not in ('(', ')')]
     if len(atoms) <= 1 and not any(p in OPS for p in parts):
         return False, atoms, []
-    live = [a for a in atoms if a in universe]
-    dead = [a for a in atoms if a not in universe]
+    live = [a for a in atoms if a in universe or a in extra_live]
+    dead = [a for a in atoms if a not in universe and a not in extra_live]
     uniq = list(dict.fromkeys(atoms))
     if len(uniq) > 16:
         return bool(live), dead, live
@@ -181,7 +197,7 @@ def eval_expr(expr, universe):
         ast = _Parser(parts).parse()
     except ValueError:
         return bool(live), dead, live
-    for env in _assignments(uniq, universe):
+    for env in _assignments(uniq, universe, extra_live):
         if _eval(ast, env):
             return True, dead, live
     return False, dead, live
@@ -211,6 +227,10 @@ def conditional_dead_plain(expr, universe):
     out = []
 
     def collect(branch):
+        # Masked dead atoms do not count: if the triggered branch is
+        # still satisfiable via a live alternative, nothing is lost.
+        if _can_be(branch, universe, True):
+            return
         out.extend(a for a in _atoms(branch)
                    if a not in universe and is_plain(a))
 
@@ -245,6 +265,15 @@ def conditional_dead_plain(expr, universe):
 def atom_kind(a):
     if a.startswith('/'):
         return 'file-path'
+    # Solver-native Supplements triggers are their own kinds (r2):
+    # modalias(...) hardware matches and packageand(a:b) conjunctions
+    # must not be lumped into generic namespace/paren counts, and the
+    # remaining namespace atoms (perl(...), rubygem(...), autoyast(...))
+    # are ordinary capability namespaces, not triggers.
+    if a.startswith('modalias('):
+        return 'modalias'
+    if a.startswith('packageand('):
+        return 'packageand'
     if '.so' in a:
         return 'soname'
     if ':' in a:

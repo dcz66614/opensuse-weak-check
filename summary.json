@@ -3643,7 +3643,8 @@
   "genuine_wilson": [
    0.0441,
    0.2532
-  ]
+  ],
+  "genuine_atoms_distinct": 5
  },
  "main_counts": {
   "F": 11,
@@ -3654,7 +3655,8 @@
   "genuine_wilson": [
    0.0142,
    0.059
-  ]
+  ],
+  "genuine_atoms_distinct": 6
  },
  "census": {
   "F": 1173,
@@ -3676,9 +3678,11 @@
  },
  "taxonomy": {
   "plain-name": 1499,
-  "namespace": 8341,
+  "packageand": 263,
   "file-path": 43,
-  "paren-capability": 75,
+  "modalias": 8015,
+  "namespace": 80,
+  "paren-capability": 58,
   "soname": 1
  },
  "examples": {
@@ -3756,7 +3760,7 @@
     "acroread"
    ]
   ],
-  "namespace": [
+  "packageand": [
    [
     "CoreFreq-kmp-default",
     "supplements",
@@ -3782,52 +3786,52 @@
     "packageand(PackageKit:branding-openSUSE)"
    ],
    [
-    "adaptec-firmware",
+    "alsa-plugins-jack-32bit",
     "supplements",
-    "modalias(pci:v00009005d00000410sv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d00000410sv*sd*bc*sc*i*)"
+    "packageand(jack:libasound2-32bit)",
+    "packageand(jack:libasound2-32bit)"
    ],
    [
-    "adaptec-firmware",
+    "alsa-plugins-pulse-32bit",
     "supplements",
-    "modalias(pci:v00009005d00000412sv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d00000412sv*sd*bc*sc*i*)"
+    "packageand(pulseaudio:libasound2-32bit)",
+    "packageand(pulseaudio:libasound2-32bit)"
    ],
    [
-    "adaptec-firmware",
+    "awesome-branding-openSUSE",
     "supplements",
-    "modalias(pci:v00009005d0000041Esv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d0000041Esv*sd*bc*sc*i*)"
+    "packageand(awesome:branding-openSUSE)",
+    "packageand(awesome:branding-openSUSE)"
    ],
    [
-    "adaptec-firmware",
+    "ayaneo-platform-kmp-default",
     "supplements",
-    "modalias(pci:v00009005d0000041Fsv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d0000041Fsv*sd*bc*sc*i*)"
+    "packageand(kernel-default:ayaneo-platform)",
+    "packageand(kernel-default:ayaneo-platform)"
    ],
    [
-    "adaptec-firmware",
+    "bbswitch-kmp-default",
     "supplements",
-    "modalias(pci:v00009005d00000430sv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d00000430sv*sd*bc*sc*i*)"
+    "packageand(kernel-default:bbswitch)",
+    "packageand(kernel-default:bbswitch)"
    ],
    [
-    "adaptec-firmware",
+    "bcachefs-kmp-default",
     "supplements",
-    "modalias(pci:v00009005d00000432sv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d00000432sv*sd*bc*sc*i*)"
+    "packageand(kernel-default:bcachefs)",
+    "packageand(kernel-default:bcachefs)"
    ],
    [
-    "adaptec-firmware",
+    "bootsplash-branding-KDE",
     "supplements",
-    "modalias(pci:v00009005d0000043Esv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d0000043Esv*sd*bc*sc*i*)"
+    "packageand(bootsplash:branding-KDE)",
+    "packageand(bootsplash:branding-KDE)"
    ],
    [
-    "adaptec-firmware",
+    "bootsplash-branding-upstream",
     "supplements",
-    "modalias(pci:v00009005d0000043Fsv*sd*bc*sc*i*)",
-    "modalias(pci:v00009005d0000043Fsv*sd*bc*sc*i*)"
+    "packageand(bootsplash:branding-upstream)",
+    "packageand(bootsplash:branding-upstream)"
    ]
   ],
   "file-path": [
@@ -3902,6 +3906,154 @@
     "recommends",
     "/sbin/mkfs.xfs",
     "/sbin/mkfs.xfs"
+   ]
+  ],
+  "modalias": [
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000410sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000410sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000412sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000412sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000041Esv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000041Esv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000041Fsv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000041Fsv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000430sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000430sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d00000432sv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d00000432sv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000043Esv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000043Esv*sd*bc*sc*i*)"
+   ],
+   [
+    "adaptec-firmware",
+    "supplements",
+    "modalias(pci:v00009005d0000043Fsv*sd*bc*sc*i*)",
+    "modalias(pci:v00009005d0000043Fsv*sd*bc*sc*i*)"
+   ],
+   [
+    "alsa-firmware",
+    "supplements",
+    "modalias(pci:v00001013d00006001sv*sd*bc*sc*i*)",
+    "modalias(pci:v00001013d00006001sv*sd*bc*sc*i*)"
+   ],
+   [
+    "alsa-firmware",
+    "supplements",
+    "modalias(pci:v00001013d00006003sv*sd*bc*sc*i*)",
+    "modalias(pci:v00001013d00006003sv*sd*bc*sc*i*)"
+   ],
+   [
+    "alsa-firmware",
+    "supplements",
+    "modalias(pci:v00001013d00006004sv*sd*bc*sc*i*)",
+    "modalias(pci:v00001013d00006004sv*sd*bc*sc*i*)"
+   ],
+   [
+    "alsa-firmware",
+    "supplements",
+    "modalias(pci:v0000104Cd0000A106sv0000175Csd*bc*sc*i*)",
+    "modalias(pci:v0000104Cd0000A106sv0000175Csd*bc*sc*i*)"
+   ]
+  ],
+  "namespace": [
+   [
+    "autoyast2-installation",
+    "supplements",
+    "autoyast(files:general:report:scripts:partitioning:software)",
+    "autoyast(files:general:report:scripts:partitioning:software)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(GD::Graph::area)",
+    "perl(GD::Graph::area)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(GD::Graph::bars)",
+    "perl(GD::Graph::bars)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(GD::Graph::pie)",
+    "perl(GD::Graph::pie)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(MP3::Info)",
+    "perl(MP3::Info)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(MP3::Tag)",
+    "perl(MP3::Tag)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(Net::FreeDB)",
+    "perl(Net::FreeDB)"
+   ],
+   [
+    "gcstar",
+    "recommends",
+    "perl(Ogg::Vorbis::Header::PurePerl)",
+    "perl(Ogg::Vorbis::Header::PurePerl)"
+   ],
+   [
+    "perl-AnyEvent",
+    "recommends",
+    "perl(Async::Interrupt)",
+    "perl(Async::Interrupt)"
+   ],
+   [
+    "perl-AnyEvent-WebSocket-Client",
+    "recommends",
+    "perl(Math::Random::Secure)",
+    "perl(Math::Random::Secure)"
+   ],
+   [
+    "perl-AnyEvent-WebSocket-Client",
+    "recommends",
+    "perl(PerlX::Maybe::XS)",
+    "perl(PerlX::Maybe::XS)"
+   ],
+   [
+    "perl-Apache-AuthCookie",
+    "recommends",
+    "perl(WWW::Form::UrlEncoded::XS)",
+    "perl(WWW::Form::UrlEncoded::XS)"
    ]
   ],
   "paren-capability": [
@@ -3991,6 +4143,120 @@
   "pilot": 0,
   "main": 0,
   "census": 2
+ },
+ "hard_plain_examples": [
+  {
+   "name": "gettext-tools-mini",
+   "arch": "x86_64",
+   "token": "this-is-only-for-build-envs"
+  },
+  {
+   "name": "systemd-mini",
+   "arch": "x86_64",
+   "token": "this-is-only-for-build-envs"
+  }
+ ],
+ "per_field": {
+  "recommends": {
+   "declarants": 3144,
+   "entries": 8983,
+   "F_declarants": 477,
+   "genuine_declarants": 408,
+   "strict_declarants": 408,
+   "F_entries": 1023,
+   "genuine_entries": 899,
+   "strict_entries": 899
+  },
+  "suggests": {
+   "declarants": 6204,
+   "entries": 8563,
+   "F_declarants": 297,
+   "genuine_declarants": 291,
+   "strict_declarants": 291,
+   "F_entries": 543,
+   "genuine_entries": 536,
+   "strict_entries": 534
+  },
+  "enhances": {
+   "declarants": 468,
+   "entries": 733,
+   "F_declarants": 6,
+   "genuine_declarants": 3,
+   "strict_declarants": 3,
+   "F_entries": 253,
+   "genuine_entries": 3,
+   "strict_entries": 3
+  },
+  "supplements": {
+   "declarants": 6565,
+   "entries": 14387,
+   "F_declarants": 439,
+   "genuine_declarants": 54,
+   "strict_declarants": 10,
+   "F_entries": 8136,
+   "genuine_entries": 60,
+   "strict_entries": 14
+  }
+ },
+ "taxonomy_declarants": {
+  "plain-name": 733,
+  "packageand": 240,
+  "file-path": 22,
+  "modalias": 121,
+  "namespace": 49,
+  "paren-capability": 54,
+  "soname": 1
+ },
+ "masked_genuine": {
+  "genuine_entries": 1498,
+  "no_single_pivotal_entries": 2,
+  "declarants_only_no_single_pivotal": 1,
+  "examples": [
+   [
+    "pantheon-sideload",
+    "supplements",
+    "(pantheon-appcenter and pantheon-session)",
+    [
+     "pantheon-appcenter",
+     "pantheon-session"
+    ]
+   ],
+   [
+    "suse-prime",
+    "supplements",
+    "(modalias(pci:v00008086d*sv*sd*bc03sc*i*) and (nvidia_driver < 550.54.14))",
+    [
+     "nvidia_driver"
+    ]
+   ]
+  ]
+ },
+ "cluster": {
+  "genuine_atoms_distinct": 1202,
+  "atoms_shared_by_2plus_declarants": 126,
+  "declarants_whose_atoms_all_shared": 238,
+  "top_shared_atoms": [
+   [
+    "texlive-collection-genericrecommended",
+    87
+   ],
+   [
+    "python313-sphinx",
+    19
+   ],
+   [
+    "python314-sphinx",
+    19
+   ],
+   [
+    "bundle-lang-other",
+    6
+   ],
+   [
+    "galculator",
+    5
+   ]
+  ]
  },
  "genuine_dead_atoms": {
   "texlive-collection-genericrecommended": 87,

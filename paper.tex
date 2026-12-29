@@ -13,14 +13,19 @@ or removed targets silently stop firing. On frozen openSUSE Tumbleweed
 Provides; 15,746 eligible declarants), a preregistered pilot found
 genuine dead plain names in 4/36 declarants, a disjoint main sample in
 7/240 (2.9\%, Wilson 1.4--5.9\%), and the full census in 733/15,746
-(4.7\%; strict 692/15,746; raw F 1,173/15,746). Conditional rot (dead
-plain target in a triggered \texttt{if}/\texttt{unless}/\texttt{else}
-branch) adds 4/15,746 census declarants outside the headline. A
-Packman external-repo audit fully explains 14/733 genuine declarants
-(sensitivity 719/15,746, 4.6\%). Hard-Requires plain-name dead
-declarants are 2/15,746 (0.01\%) by contrast. Namespace solver-native
-triggers (modalias, packageand; 8,341 dead atoms) are excluded from
-the genuine estimand by design.
+(4.7\%; strict 692/15,746; raw F 1,173/15,746). Genuine dead names
+concentrate in the forward fields: Recommends 408/3,144 declarants
+(13.0\%) and Suggests 291/6,204 (4.7\%), against Enhances 3/468 and
+Supplements 54/6,565 (0.8\%). Conditional rot (dead plain target in a
+triggered \texttt{if}/\texttt{unless}/\texttt{else} branch, masked
+alternatives excluded) adds at most 4/15,746 census declarants
+outside the headline. A Packman external-repo audit fully explains
+14/733 genuine declarants (sensitivity 719/15,746, 4.6\%).
+Hard-Requires plain-name dead declarants are 2/15,746 (0.01\%), both
+the intentional \texttt{this-is-only-for-build-envs} sentinel.
+Solver-native Supplements triggers (modalias 8,015 and packageand
+263 dead atoms) are excluded from the genuine estimand by design.
+The dead-name rate is an upper bound on unintentional rot.
 \end{abstract}
 
 \section{Introduction}
@@ -67,8 +72,11 @@ file or capability; genuine is therefore a lower bound.
 Operator semantics follow RPM rich dependencies: \texttt{and}/
 \texttt{with} conjunction, \texttt{or} disjunction,
 \texttt{without} AND NOT, \texttt{A if B} implication $B \rightarrow
-A$, \texttt{A if B else C} the conditional, and \texttt{A unless B}
-$(\neg B) \rightarrow A$. An earlier draft approximated \texttt{if}
+A$, \texttt{A if B else C} the conditional, \texttt{A unless B}
+$(\neg B) \rightarrow A$, and \texttt{A unless B else C}
+$B \rightarrow C$, $(\neg B) \rightarrow A$ (zero occurrences in
+this frame). Version markers are stripped spaced or unspaced
+(\texttt{foo>=1.0}). An earlier draft approximated \texttt{if}
 as AND; review (r1) showed that is stricter than implication and
 inflates F, the opposite of the intended conservative direction, and
 the evaluator was corrected (AMENDMENT.md). The same review fixed
@@ -82,8 +90,10 @@ corrections; census genuine moved 741 to 733.
 A dead plain target in the triggered branch of an
 \texttt{if}/\texttt{unless}/\texttt{else} entry is conditional rot:
 the entry is satisfiable (avoid the condition), yet the target
-silently never arrives when the condition holds. Conditional rot is
-counted separately and never folded into the preregistered headline.
+silently never arrives when the condition holds. A dead atom masked
+by a live OR alternative in the same branch is not conditional rot;
+the branch must itself be unsatisfiable. Conditional rot is counted
+separately and never folded into the preregistered headline.
 
 \subsection{Sampling}
 Eligible declarants are ordered by SHA256 of
@@ -91,7 +101,14 @@ Eligible declarants are ordered by SHA256 of
 sample the next disjoint 240. The gate (pilot genuine-F $\ge 3/36$)
 was frozen before download; the census over all 15,746 eligible
 declarants is exploratory context, never a rescue for a failed pilot.
-Wilson 95\% intervals accompany pilot/main proportions.
+Wilson 95\% intervals accompany pilot/main proportions, with a
+cluster caveat: declarants share dead atoms and source families
+(census: 126/1,202 genuine atoms shared by $\ge$2 declarants,
+238/733 genuine declarants have only shared atoms, top atom
+\texttt{texlive-collection-genericrecommended} in 87 declarants), so
+effective sample size is below $n$ and Wilson intervals understate
+generalisation uncertainty. The census proportion is exact for this
+snapshot.
 
 \section{Results}
 \begin{center}
@@ -110,27 +127,46 @@ Suggests the absent python313-cupy; python314-uproot Suggests absent
 python314-cupy and python314-hist; kio Recommends kinit, a binary
 name with no such package or Provide; FlightGear-data Recommends
 FlightGear-docs-2024.1.7 where only unversioned FlightGear-docs
-exists (versioned-name rot). Main-sample cases include
+exists (versioned-name rot). The kinit case has no package or
+Provide in the frame (only blanket \texttt{weakremover(kinit)}
+provides from the release packages) and reads as a legacy binary
+name; excluding it, pilot genuine is 3/36, still meeting the gate.
+Main-sample cases include
 texlive-collection-genericrecommended (two declarants),
 python313-dataclasses, xfce4-session-doc, python314-rasterio, and
 agfa-fonts. Conditional rot is 0/36 pilot, 0/240 main, and 4/15,746
 census declarants (libcontainers-common, patterns-base-base,
 plasma6-workspace, python314-urllib3; five dead plain conditional
-atoms), giving genuine-or-conditional 737/15,746.
-Dead-atom taxonomy over unsatisfiable census entries: plain-name
-1,499; namespace 8,341; file-path 43; paren-capability 75; soname 1.
-The namespace mass is libzypp solver-native Supplements triggers
-(modalias hardware matches and packageand conjunctions), excluded
-from genuine by design; raw F must never be quoted without that
-exclusion. Entry-level unsatisfiable rates: Recommends
-1,023/8,983, Suggests 543/8,563, Enhances 253/733, Supplements
-8,136/14,387 (namespace-inflated).
+atoms), giving genuine-or-conditional 737/15,746. Two of the four
+conditional declarants are product/version-gated (Leap/product
+atoms; \texttt{python314-base < 3.14} against frame 3.14.11) and may
+not fire on this snapshot, so 4 is an upper bound.
+Per-field genuine declarants: Recommends 408/3,144 (13.0\%),
+Suggests 291/6,204 (4.7\%), Enhances 3/468 (0.6\%), Supplements
+54/6,565 (0.8\%); genuine entries 899/8,983, 536/8,563, 3/733,
+60/14,387. Rot is a forward-field phenomenon; the pooled census
+rate dilutes it. Of 1,498 genuine entries, 2 have no single pivotal
+dead plain atom; one declarant (suse-prime, a modalias trigger AND
+version-marked \texttt{nvidia\_driver < 550.54.14}) is genuine only
+that way, a 732/15,746 sensitivity.
+Dead-atom taxonomy over unsatisfiable census entries (atoms):
+plain-name 1,499; modalias 8,015; packageand 263; namespace 80;
+paren-capability 58; file-path 43; soname 1. Modalias hardware
+matches and packageand conjunctions are libzypp solver-native
+Supplements triggers, excluded from genuine by design; the
+remaining 80 namespace atoms are ordinary capability namespaces
+(perl, rubygem, autoyast), not triggers. Raw F must never be quoted
+without the modalias/packageand exclusion. Entry-level
+unsatisfiable rates: Recommends 1,023/8,983, Suggests 543/8,563,
+Enhances 253/733, Supplements 8,136/14,387 (trigger-inflated).
 For contrast, plain-name hard-Requires dead declarants are 0/36
-pilot, 0/240 main, and 2/15,746 census (0.01\%): names the solver
-must resolve almost never rot, while weak names, which nobody is
-forced to resolve, rot at 4.7\% of declarants. (Raw hard unsat is
-dominated by file-path requires that primary Provides does not
-enumerate and is not comparable.)
+pilot, 0/240 main, and 2/15,746 census (0.01\%). Both census cases
+are the same intentional sentinel, \texttt{this-is-only-for-build-envs}
+required by gettext-tools-mini and systemd-mini as a
+build-environment guard: apparent hard plain-name rot is 0, while
+weak names, which nobody is forced to resolve, are dead for 4.7\%
+of declarants. (Raw hard unsat is dominated by file-path requires
+that primary Provides does not enumerate and is not comparable.)
 
 \section{External-repo sensitivity}
 The headline universe is the default-enabled oss+non-oss set. Some
@@ -149,7 +185,11 @@ so external availability here is a lower bound; the estimand remains
 deadness against the default repository set a fresh install sees.
 
 \section{Limitations}
-Static name resolvability, not measured install impact: a dead
+A dead plain name is not automatically unintentional rot: categories
+include renamed/removed, versioned-name, legacy/binary name (kinit),
+external-repo, other-product, and conditional/version-gated targets,
+so the genuine rate bounds unintentional rot from above. Static
+name resolvability, not measured install impact: a dead
 Suggests may matter less than a dead Recommends, and reverse-field
 rot (Enhances/Supplements) means a supplement never triggers rather
 than a companion never arriving. Rolling Tumbleweed snapshot, not
@@ -171,7 +211,8 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (39 tests) covers operator semantics
-including the r1 regressions. \texttt{scripts/external\_audit.py}
+\texttt{tests/test\_cli.py} (48 tests, including a synthetic
+end-to-end CLI test) covers operator semantics including the r1/r2
+regressions. \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}

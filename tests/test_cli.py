@@ -1,5 +1,8 @@
+import json
 import os
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -140,6 +143,49 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(parts_of('(foo(x86-64) and bar)'),
                          ['(', 'foo(x86-64)', 'and', 'bar', ')'])
 
+    def test_unless_else_dead_alt_conditional(self):
+        # A unless B else C: B -> C, (not B) -> A.
+        self.assertTrue(self.sat('(foo unless bar else deadpkg)'))
+        self.assertEqual(
+            conditional_dead_plain('(foo unless bar else deadpkg)', U),
+            ['deadpkg'])
+        self.assertTrue(self.sat('(deadpkg unless foo else bar)'))
+        self.assertEqual(
+            conditional_dead_plain('(deadpkg unless foo else bar)', U),
+            ['deadpkg'])
+
+    def test_unless_else_both_dead_unsat(self):
+        self.assertFalse(self.sat('(deadpkg unless foo else alsodead)'))
+        self.assertFalse(self.sat('(deadpkg unless deadcond else alsodead)'))
+
+    def test_conditional_masked_by_live_alternative(self):
+        # Dead atom masked by live OR alternative: nothing is lost
+        # when the condition fires, so no conditional rot.
+        self.assertEqual(
+            conditional_dead_plain('((deadpkg or foo) if bar)', U), [])
+        self.assertEqual(
+            conditional_dead_plain('(foo if bar else (deadpkg or baz))', U),
+            [])
+        self.assertEqual(
+            conditional_dead_plain(
+                '((deadpkg or foo) unless bar else baz)', U), [])
+
+    def test_conditional_unmasked_and_branch_counts(self):
+        self.assertEqual(
+            conditional_dead_plain('((deadpkg and foo) if bar)', U),
+            ['deadpkg'])
+
+    def test_unspaced_version_marker_stripped(self):
+        self.assertEqual(parts_of('(foo>=1.0 and deadpkg<2)'),
+                         ['(', 'foo', 'and', 'deadpkg', ')'])
+        self.assertFalse(self.sat('(foo>=1.0 and deadpkg)'))
+        self.assertTrue(self.sat('(deadpkg>=3.6 if foo<3.8)'))
+        self.assertEqual(
+            conditional_dead_plain('(deadpkg>=3.6 if foo<3.8)', U),
+            ['deadpkg'])
+        sat, dead, live = eval_expr('deadpkg=7.1', U)
+        self.assertEqual(dead, ['deadpkg'])
+
     def test_malformed_fails_toward_live(self):
         self.assertTrue(self.sat('(foo and'))
 
@@ -164,8 +210,84 @@ class KindTest(unittest.TestCase):
         self.assertEqual(atom_kind('libfoo.so.1()(64bit)'), 'soname')
         self.assertEqual(atom_kind('libfoo.so.1(64bit)'), 'soname')
 
+    def test_modalias_own_kind(self):
+        self.assertEqual(atom_kind('modalias(pci:v0000d0001)'), 'modalias')
+        self.assertFalse(is_plain('modalias(pci:v0000d0001)'))
+
+    def test_packageand_own_kind(self):
+        self.assertEqual(atom_kind('packageand(foo:bar)'), 'packageand')
+        self.assertEqual(atom_kind('packageand(foo)'), 'packageand')
+
+    def test_capability_namespace_not_trigger(self):
+        self.assertEqual(atom_kind('perl(Foo::Bar)'), 'namespace')
+        self.assertEqual(atom_kind('rubygem(foo)'), 'paren-capability')
+
     def test_versioned_name_plain(self):
         self.assertTrue(is_plain('FlightGear-docs-2024.1.7'))
+
+
+def _pkg(name, provides=(), requires=(), **weak):
+    fmt = []
+    for tag, names in [('provides', provides), ('requires', requires)] + \
+            [(f, weak.get(f, ())) for f in
+             ('recommends', 'suggests', 'enhances', 'supplements')]:
+        if names:
+            entries = ''.join(f'<rpm:entry name="{n}"/>' for n in names)
+            fmt.append(f'<rpm:{tag}>{entries}</rpm:{tag}>')
+    return (f'<package type="rpm"><name>{name}</name><arch>x86_64</arch>'
+            f'<version epoch="0" ver="1" rel="1"/>'
+            f'<format>{"".join(fmt)}</format></package>')
+
+
+class CliTest(unittest.TestCase):
+    """End-to-end CLI on synthetic primary metadata: load, classify,
+    per-field rates, taxonomy split, hard examples, cluster/masked."""
+
+    def test_cli_synthetic(self):
+        pkgs = [
+            _pkg('alpha', provides=['alpha'],
+                 recommends=['deadpkg', '(conddead if beta)'],
+                 suggests=['((maskeddead or beta) if gamma)']),
+            _pkg('beta', provides=['beta']),
+            _pkg('gamma', provides=['gamma'], enhances=['dead2'],
+                 supplements=['modalias(pci:v0001)',
+                              'packageand(beta:alpha)']),
+            _pkg('delta', provides=['delta'],
+                 requires=['this-is-only-for-build-envs'],
+                 recommends=['beta']),
+        ]
+        xml = ('<?xml version="1.0"?>'
+               '<metadata xmlns="http://linux.duke.edu/metadata/common" '
+               'xmlns:rpm="http://linux.duke.edu/metadata/rpm">'
+               + ''.join(pkgs) + '</metadata>')
+        with tempfile.TemporaryDirectory() as td:
+            for repo, body in [('oss', xml), ('nonoss', xml.replace(
+                    ''.join(pkgs), ''))]:
+                proc = subprocess.run(
+                    ['zstd', '-q', '-o',
+                     os.path.join(td, f'primary-{repo}.xml.zst')],
+                    input=body.encode(), check=True)
+            out = subprocess.run(
+                [sys.executable,
+                 os.path.join(ROOT, 'src', 'opensuse_weak_check.py'), td],
+                capture_output=True, text=True, check=True)
+        r = json.loads(out.stdout)
+        self.assertEqual(r['eligible'], 3)  # alpha, gamma, delta
+        self.assertEqual(r['census']['genuine'], 2)  # alpha, gamma
+        self.assertEqual(r['census']['conditional'], 1)  # conddead only
+        self.assertEqual(r['taxonomy']['modalias'], 1)
+        self.assertEqual(r['taxonomy']['packageand'], 1)
+        self.assertEqual(r['taxonomy_declarants']['plain-name'], 2)
+        self.assertEqual(
+            r['per_field']['recommends']['genuine_declarants'], 1)
+        self.assertEqual(
+            r['per_field']['enhances']['genuine_declarants'], 1)
+        self.assertEqual(
+            r['per_field']['supplements']['genuine_declarants'], 0)
+        self.assertEqual(r['hard_plain']['census'], 1)
+        self.assertEqual(r['hard_plain_examples'][0]['name'], 'delta')
+        self.assertEqual(r['cluster']['genuine_atoms_distinct'], 2)
+        self.assertEqual(r['masked_genuine']['genuine_entries'], 2)
 
 
 if __name__ == '__main__':

@@ -60,9 +60,17 @@ ck('no 64bit plain atom', '64bit' not in r['genuine_dead_atoms'])
 ck('no comparator atoms',
    not ({'=', '>=', '<', 'unless', 'if'} & set(r['genuine_dead_atoms'])))
 ck('taxonomy plain 1499', r['taxonomy'].get('plain-name') == 1499)
-ck('taxonomy namespace 8341', r['taxonomy'].get('namespace') == 8341)
+ck('taxonomy modalias 8015', r['taxonomy'].get('modalias') == 8015)
+ck('taxonomy packageand 263', r['taxonomy'].get('packageand') == 263)
+ck('taxonomy namespace 80', r['taxonomy'].get('namespace') == 80)
 ck('taxonomy file 43', r['taxonomy'].get('file-path') == 43)
-ck('taxonomy paren 75', r['taxonomy'].get('paren-capability') == 75)
+ck('taxonomy paren 58', r['taxonomy'].get('paren-capability') == 58)
+ck('taxonomy declarants modalias 121',
+   r['taxonomy_declarants'].get('modalias') == 121)
+ck('taxonomy declarants packageand 240',
+   r['taxonomy_declarants'].get('packageand') == 240)
+ck('taxonomy declarants namespace 49',
+   r['taxonomy_declarants'].get('namespace') == 49)
 ck('taxonomy soname 1', r['taxonomy'].get('soname') == 1)
 ck('entries recommends unsat 1023',
    r['entries'].get('recommends:unsat') == 1023)
@@ -73,6 +81,40 @@ ck('entries supplements unsat 8136',
 ck('hard plain pilot 0', r['hard_plain']['pilot'] == 0)
 ck('hard plain main 0', r['hard_plain']['main'] == 0)
 ck('hard plain census 2', r['hard_plain']['census'] == 2)
+ck('hard examples sentinel x2',
+   [e['name'] for e in r['hard_plain_examples']]
+   == ['gettext-tools-mini', 'systemd-mini']
+   and all(e['token'] == 'this-is-only-for-build-envs'
+           for e in r['hard_plain_examples']))
+ck('per-field recommends genuine 408/3144',
+   (r['per_field']['recommends']['genuine_declarants'],
+    r['per_field']['recommends']['declarants']) == (408, 3144))
+ck('per-field suggests genuine 291/6204',
+   (r['per_field']['suggests']['genuine_declarants'],
+    r['per_field']['suggests']['declarants']) == (291, 6204))
+ck('per-field enhances genuine 3/468',
+   (r['per_field']['enhances']['genuine_declarants'],
+    r['per_field']['enhances']['declarants']) == (3, 468))
+ck('per-field supplements genuine 54/6565',
+   (r['per_field']['supplements']['genuine_declarants'],
+    r['per_field']['supplements']['declarants']) == (54, 6565))
+ck('per-field genuine entries',
+   [r['per_field'][f]['genuine_entries'] for f in
+    ('recommends', 'suggests', 'enhances', 'supplements')]
+   == [899, 536, 3, 60])
+ck('masked genuine 2/1498, 1 declarant',
+   (r['masked_genuine']['no_single_pivotal_entries'],
+    r['masked_genuine']['genuine_entries'],
+    r['masked_genuine']['declarants_only_no_single_pivotal'])
+   == (2, 1498, 1))
+ck('cluster shared atoms 126', r['cluster']['atoms_shared_by_2plus_declarants'] == 126)
+ck('cluster all-shared declarants 238',
+   r['cluster']['declarants_whose_atoms_all_shared'] == 238)
+ck('cluster top texlive 87',
+   r['cluster']['top_shared_atoms'][0]
+   == ['texlive-collection-genericrecommended', 87])
+ck('pilot genuine atoms distinct 5', r['pilot']['genuine_atoms_distinct'] == 5)
+ck('main genuine atoms distinct 6', r['main']['genuine_atoms_distinct'] == 6)
 ck('pilot/main disjoint',
    not ({(x['name'], x['arch']) for x in r['pilot_rows']}
         & {(x['name'], x['arch']) for x in r['main_rows']}))
@@ -92,6 +134,13 @@ ck('summary genuine atoms', s['genuine_dead_atoms'] == r['genuine_dead_atoms'])
 ck('summary pilot counts', s['pilot_counts'] == r['pilot'])
 ck('summary main counts', s['main_counts'] == r['main'])
 ck('summary hard plain', s['hard_plain'] == r['hard_plain'])
+ck('summary per_field', s['per_field'] == r['per_field'])
+ck('summary taxonomy_declarants',
+   s['taxonomy_declarants'] == r['taxonomy_declarants'])
+ck('summary masked_genuine', s['masked_genuine'] == r['masked_genuine'])
+ck('summary cluster', s['cluster'] == r['cluster'])
+ck('summary hard examples',
+   s['hard_plain_examples'] == r['hard_plain_examples'])
 
 with open(os.path.join(ROOT, 'EXTERNAL_AUDIT.json')) as fh:
     ea = json.load(fh)
@@ -112,7 +161,8 @@ ck('audit conditional in packman 0',
    ea['conditional_atoms_in_packman'] == [])
 
 REQUIRED = ('733', '15,746', '4/36', '7/240', '692', '1,173', '719')
-STALE = ('741', '1,180', '1,514', '8,345', 'analyze.py',
+STALE = ('741', '1,180', '1,514', '8,345', '8,341', 'namespace 8,341',
+         'analyze.py',
          'test_controls.py', 'Establishment next', 'controls.out',
          'analyze.out')
 for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
@@ -125,6 +175,18 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
         if doc in ('RESULTS.md', 'paper.tex') and stale == '741':
             continue
         ck(f'{doc} no stale {stale}', stale not in text)
+
+for doc, needles in {
+        'RESULTS.md': ('408/3,144', '291/6,204', '3/468', '54/6,565',
+                       '8,015', 'this-is-only-for-build-envs', 'kinit',
+                       'Wilson', 'cluster'),
+        'paper.tex': ('408/3,144', '54/6,565', '8,015',
+                      'this-is-only-for-build-envs', 'kinit', 'cluster'),
+        'TAXONOMY_AUDIT.md': ('8,015', '263', '80'),
+        }.items():
+    text = open(os.path.join(ROOT, doc)).read()
+    for needle in needles:
+        ck(f'{doc} contains {needle}', needle in text)
 
 failed = [n for n, ok in checks if not ok]
 print(f"verify {len(checks) - len(failed)}/{len(checks)}")

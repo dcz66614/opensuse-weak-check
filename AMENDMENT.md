@@ -23,3 +23,33 @@ r1 review corrections (2026-12-29, semantics bugs, estimand unchanged):
 Effect: pilot 4/36 and main 7/240 unchanged; census F 1,180 -> 1,173,
 genuine 741 -> 733, strict 692 unchanged, hard plain census 15 -> 2.
 External-repo (Packman) audit added as sensitivity only.
+
+r2 review corrections (2026-12-29, estimand/headline unchanged):
+1. Conditional rot counted dead plain atoms masked by a live OR
+   alternative in the triggered branch. Now the branch must itself
+   be unsatisfiable. Census conditional unchanged (4).
+2. `A unless B else C` was unimplemented (malformed fallback). Now
+   B -> C else A. Zero occurrences in frame (`unless` total 3).
+3. Unspaced version markers (`foo>=1.0`) became part of the atom.
+   Comparator+version now stripped spaced or unspaced. Zero
+   occurrences in frame; masked/version-marker sensitivity added:
+   2/1,498 genuine entries have no single pivotal dead plain atom,
+   1 declarant (suse-prime, modalias + nvidia_driver version
+   marker) genuine only that way (732 sensitivity).
+4. Taxonomy lumped modalias/packageand triggers into "namespace".
+   Split: modalias 8,015/121, packageand 263/240, namespace 80/49,
+   paren-capability 58/54 (atoms/declarants).
+5. Per-field genuine rates added (Recommends 408/3,144 vs
+   Supplements 54/6,565); pooled census diluted the forward-field
+   concentration.
+6. Hard plain-dead examples named: both are the intentional
+   `this-is-only-for-build-envs` sentinel; apparent hard rot 0.
+7. kinit pilot case audited (no package/Provide; blanket
+   weakremover only); pilot excluding it is 3/36, still at gate.
+8. Wilson cluster caveat: declarants share dead atoms (126/1,202
+   shared, top x87); intervals understate uncertainty.
+9. Rot framing: dead-name rate is an upper bound on unintentional
+   rot, with category taxonomy in TAXONOMY_AUDIT.md. Conditional
+   trigger reachability caveated (2/4 product/version-gated).
+10. tests/test_cli.py now includes a synthetic end-to-end CLI test
+    (48 tests total).
