@@ -251,3 +251,16 @@ flavor dedup now always quoted with denominator and ratio
 (603/15,073, 4.0%, vs 733/15,746, 4.7%) and atom labels
 corrected (380 distinct dead plain atoms carried by the 262
 flavor declarants, 492 census-wide occurrences). Tests 67.
+
+r13 (Gemini FAIL): conditional syntax invariance extended to DNF
+ite expansion ((foo and dead) or ((not foo) and bar)) in either
+OR order, OR commutativity of the negative condition side, and
+negated-without DeMorgan (not (foo without dead)); top-level dead
+atom alone remains headline, not conditional. Non-plain branch
+spec aligned: only solver-native modalias / all-live packageand
+free in branch, dead file/soname/namespace branch atoms false.
+Paper LaTeX escape for python3%{_pyalt} underscore fixed.
+RESULTS genuine-minus-strict wording corrected (rich-entry rot
+plus the one macro-literal declarant). is_strict_token accepts
+RPM ~ ^ version characters and !=, rejects rich keywords as
+atoms. Tests 68.

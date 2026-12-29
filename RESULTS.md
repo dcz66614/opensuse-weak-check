@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r12 review corrections
+NO-GO 2/36, which explicitly required this). r1-r13 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -15,8 +15,8 @@ plain-name rot and simultaneously a lower bound on all dead-name
 rot (plain names only; file/capability/soname rot and conditional
 rot are additional). Strict (691/15,746) is the subset whose dead
 plain atom is a direct non-rich entry (one plain atom, optionally
-version-constrained); genuine-minus-strict is rich-entry rot, not
-a different estimand. Strict excludes the one macro-literal
+version-constrained); genuine-minus-strict is rich-entry rot plus the one
+macro-literal declarant below, not a different estimand. Strict excludes the one macro-literal
 genuine declarant (qbittorrent, `python3%{_pyalt}`: an
 unexpanded RPM macro, not a plain package name; r11 fail-closed
 is_strict_token, census strict 692 -> 691), which stays in
@@ -129,7 +129,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 67/67 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 68/68 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

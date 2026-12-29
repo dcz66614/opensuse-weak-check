@@ -571,6 +571,43 @@ class EvalTest(unittest.TestCase):
             '((deadpkg if foo else bar) or (dead2 if baz))', U),
             ['deadpkg', 'dead2'])
 
+    def test_r13_syntax_invariance_and_strict(self):
+        U = {'foo', 'bar', 'baz'}
+        # ite DNF expansion == ite, either OR order
+        for expr in ('(deadpkg if foo else bar)',
+                     '((foo and deadpkg) or ((not foo) and bar))',
+                     '((not foo and bar) or (foo and deadpkg))',
+                     '((deadpkg and foo) or (bar and not foo))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        # OR commutativity of negative condition side; top atom
+        for expr in ('(not foo or deadpkg)', '(deadpkg or not foo)',
+                     'deadpkg if foo'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        self.assertEqual(conditional_dead_plain('deadpkg', U), [])
+        self.assertEqual(conditional_dead_plain('(foo or deadpkg)', U), [])
+        # negated without DeMorgan
+        self.assertEqual(conditional_dead_plain(
+            'not (foo without deadpkg)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            'not (deadpkg without foo)', U), [])
+        # non-plain branch: native free, other dead non-plain False
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or modalias(x)) if foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and modalias(x)) if foo)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or /usr/bin/x) if foo)', U), ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and /usr/bin/x) if foo)', U), [])
+        # is_strict ~ ^ != valid; keywords never strict
+        for tok in ('deadpkg >= 1~rc1', 'deadpkg >= 1^git1',
+                    'deadpkg != 1'):
+            self.assertTrue(is_strict_token(tok), tok)
+        for tok in ('and', 'or >= 1', 'if', 'without', 'not >= 1'):
+            self.assertFalse(is_strict_token(tok), tok)
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

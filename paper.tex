@@ -38,7 +38,7 @@ rot; 262/733 genuine declarants are python flavor copies
 (deduped 603/15,073, 4.0\%, vs headline 733/15,746, 4.7\%), so
 the declarant rate double-counts pairs. Strict excludes the one
 macro-literal genuine declarant (qbittorrent,
-\texttt{python3\%\{_pyalt\}}).
+\texttt{python3\%\{\_pyalt\}}).
 \end{abstract}
 
 \section{Introduction}
@@ -109,8 +109,10 @@ the entry is satisfiable (avoid the condition), yet the target
 silently never arrives when the condition holds. A dead atom masked
 by a live OR alternative in the same branch is not conditional rot;
 dead OR alternatives with no live cover count both, by a
-minimal-subset check (non-plain dead atoms free in the branch,
-since modalias/namespace/file atoms may resolve in the solver;
+minimal-subset check (only solver-native modalias and
+all-components-live packageand dead atoms are free in the branch;
+dead file/soname/namespace branch atoms are false, neither
+masking an OR alternative nor satisfying an AND branch;
 two-assignment shared-atom/tautology/negated-implication check,
 r9; same-trigger duplicates and DeMorgan writings such as
 \texttt{(not foo or dead)} count identically to
@@ -276,9 +278,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (67 tests, including a synthetic
+\texttt{tests/test\_cli.py} (68 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r12 regressions (exact wide-expression SAT, comparator
+r1--r13 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 context-aware minimal-subset masking including dead OR

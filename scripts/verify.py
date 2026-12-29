@@ -226,14 +226,14 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 67/67', '212/263', '262/733',
+                       'Tests 68/68', '212/263', '262/733',
                        '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'solver-native\nreachable for conditional rot',
-                      '67 tests', 'r1--r12', '212 have every component',
+                      '68 tests', 'r1--r13', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -271,7 +271,7 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
 import unittest
 _n_tests = unittest.TestLoader().discover(
     os.path.join(ROOT, 'tests')).countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 67)
+ck(f'live test count {_n_tests}', _n_tests == 68)
 for doc, needle in (('paper.tex', f'({_n_tests} tests'),
                     ('RESULTS.md', f'Tests {_n_tests}/{_n_tests}')):
     ck(f'{doc} test count current',

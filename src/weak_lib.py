@@ -116,6 +116,16 @@ count, without/not siblings no longer block via forced-available
 atoms, sibling search is root-wide, and OR/ite conditional
 siblings count jointly while live OR/ite alternatives mask.
 
+r13: syntax invariance also covers the DNF ite expansion
+((foo and dead) or ((not foo) and bar)) == (dead if foo else
+bar) in either OR order, negated-without DeMorgan writings
+(not (foo without dead) == (dead if foo)), and OR commutativity
+of the negative condition side. Non-plain branch atoms: only
+solver-native modalias / all-live packageand are free in a
+branch (they mask an OR alternative and do not block an AND
+branch); dead file/soname/namespace branch atoms are False
+(they neither mask nor satisfy), matching trigger reachability.
+
 r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
 after a parenthesised versioned atom) is residue and fails closed;
 only the first comparator+version is stripped. Conditional masked
@@ -634,6 +644,43 @@ def _positive_atoms(node, polarity=True, in_cond=False):
     return set()
 
 
+def _flatten(node, op):
+    if node[0] == op:
+        return _flatten(node[1], op) + _flatten(node[2], op)
+    return [node]
+
+
+def _is_negation(a, b):
+    return _nnf(a, True) == _nnf(b)
+
+
+def _as_ite_expansion(node):
+    """DNF conditional ((X and B) or ((not X) and C)) ==
+    (B if X else C), either OR order, X any subexpression (r13).
+    Returns (cond, then_branch, else_branch) or None."""
+    if node[0] != 'or':
+        return None
+    sides = _flatten(node, 'or')
+    if len(sides) != 2 or any(s[0] != 'and' for s in sides):
+        return None
+    for first, second in ((sides[0], sides[1]), (sides[1], sides[0])):
+        for cond in _flatten(first, 'and'):
+            for other in _flatten(second, 'and'):
+                if _is_negation(cond, other):
+                    then_b = [x for x in _flatten(first, 'and')
+                              if x != cond]
+                    else_b = [x for x in _flatten(second, 'and')
+                              if x != other]
+                    def join(xs):
+                        out = xs[0]
+                        for x in xs[1:]:
+                            out = ('and', out, x)
+                        return out
+                    if then_b and else_b:
+                        return cond, join(then_b), join(else_b)
+    return None
+
+
 def conditional_dead_plain(expr, universe):
     """Dead plain atoms in a triggered branch of if/unless/else
     (or its DeMorgan equivalent) whose trigger is reachable:
@@ -783,6 +830,16 @@ def conditional_dead_plain(expr, universe):
         # condition position is not a conditional target. Sibling
         # subexpressions are visited with the same triggers; the
         # root-pivotal witness in collect() judges siblings.
+        ite = _as_ite_expansion(node)
+        if ite:
+            cond, then_b, else_b = ite
+            ctx_t = triggers + ((cond, True),)
+            ctx_f = triggers + ((cond, False),)
+            collect(then_b, ctx_t)
+            collect(else_b, ctx_f)
+            visit(then_b, ctx_t)
+            visit(else_b, ctx_f)
+            return
         imp = _as_implies(node)
         if imp:
             cond, branch = imp
