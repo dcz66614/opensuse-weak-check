@@ -1,11 +1,12 @@
 # Taxonomy audit (census dead atoms, unsatisfiable entries)
 
 Atoms/declarants: plain-name 1,499/733 · modalias 8,015/121 ·
-packageand 263/240 · namespace 80/49 · paren-capability 58/54 ·
-file-path 43/22 · soname 1/1. Modalias (hardware-match Supplements
-triggers) and packageand (conjunction triggers) are solver-native
-and excluded from genuine; the remaining namespace atoms (80:
-perl(...), rubygem(...), autoyast(...)) are ordinary capability
+packageand 263/240 · namespace 139/102 · file-path 43/22 ·
+soname 1/1. Modalias (hardware-match Supplements triggers) and
+packageand (conjunction triggers) are solver-native and excluded
+from genuine; namespace is one kind for every capability namespace
+(perl(Foo::Bar), rubygem(foo), autoyast(add-on), filesystem(btrfs),
+product(openSUSE), user(nobody)-32bit), ordinary capability
 namespaces, not triggers. Genuine counts only dead plain names
 (733/15,746 census, 4/36 pilot, 7/240 main), a lower bound:
 file/capability/soname dead atoms are F but not genuine because
@@ -15,26 +16,35 @@ Recommends); the tokenizer keeps `(64bit)` attached so it no longer
 leaks a plain `64bit` atom.
 Per-field genuine declarants: Recommends 408/3,144 (13.0%),
 Suggests 291/6,204 (4.7%), Enhances 3/468 (0.6%),
-Supplements 54/6,565 (0.8%). Entry unsat: Recommends 1,023/8,983;
+Supplements 54/6,565 (0.8%). Entry unsat: Recommends 1,024/8,983;
 Suggests 543/8,563; Enhances 253/733; Supplements 8,136/14,387
 (modalias/packageand-inflated).
 Rot framing: a dead plain name is not automatically unintentional
 rot. Categories seen: renamed/removed (python313-cupy,
 texlive-collection-genericrecommended x87 declarants),
-versioned-name (FlightGear-docs-2024.1.7), legacy/binary name
-(kinit; pilot still 3/36 without it), external-repo (Packman
+versioned-name (FlightGear-docs-2024.1.7), intentionally dropped
+(kinit is on the release weakremover droplist of 67,043 names;
+pilot still 3/36 without it; census 248 genuine atoms/144
+declarants on droplist, 99 only-droplist, sensitivity 634/15,746),
+external-repo (Packman
 fully explains 14/733), other-product (openSUSE-repos-Aeon/Kalpa),
 conditional/version-gated (below), hardware-triggered masked
 (suse-prime modalias + nvidia_driver version marker; 1 of 733
 genuine declarants has no single pivotal dead plain atom).
+Named categories (distinct/occurrences/declarants any/only):
+cupy 2/8/8/6; sphinx 24/78/46/24 (python313/314-sphinx x22 each,
+python3-Sphinx exists); -32bit 246/259/26/24 (patterns-*-32bit
+bundles inflate atoms). Patterns: 70/149 eligible genuine, 507
+atoms; non-pattern genuine 663/15,597.
 Conditional rot (satisfiable if/unless/else entries with dead plain
 triggered target, masked OR alternatives excluded): 4 census
 declarants, 5 atoms (appmenu-gtk2-module, appmenu-gtk3-module,
 libcontainers-policy-openSUSE, python314-backports.zstd,
-system-group-trusted), 0 in pilot/main; none in Packman. Two are
-product/version-gated and may not fire on this snapshot
-(patterns-base-base Leap/product, python314-urllib3
-python314-base < 3.14 vs frame 3.14.11): 4 is an upper bound.
+system-group-trusted), 0 in pilot/main; none in Packman.
+patterns-base-base trigger reachable (product(openSUSE) provided
+in frame); only python314-urllib3 version-gated
+(python314-base < 3.14 vs frame 3.14.11): 4 is an upper bound,
+at least 3 name-reachable.
 Hard plain-name dead: 2/15,746, both the intentional sentinel
 `this-is-only-for-build-envs` (gettext-tools-mini, systemd-mini);
 apparent hard rot 0.

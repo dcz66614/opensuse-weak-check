@@ -3669,8 +3669,8 @@
  "entries": {
   "enhances:sat": 480,
   "enhances:unsat": 253,
-  "recommends:sat": 7960,
-  "recommends:unsat": 1023,
+  "recommends:sat": 7959,
+  "recommends:unsat": 1024,
   "suggests:sat": 8020,
   "suggests:unsat": 543,
   "supplements:sat": 6251,
@@ -3681,8 +3681,7 @@
   "packageand": 263,
   "file-path": 43,
   "modalias": 8015,
-  "namespace": 80,
-  "paren-capability": 58,
+  "namespace": 139,
   "soname": 1
  },
  "examples": {
@@ -3990,74 +3989,6 @@
     "autoyast(files:general:report:scripts:partitioning:software)"
    ],
    [
-    "gcstar",
-    "recommends",
-    "perl(GD::Graph::area)",
-    "perl(GD::Graph::area)"
-   ],
-   [
-    "gcstar",
-    "recommends",
-    "perl(GD::Graph::bars)",
-    "perl(GD::Graph::bars)"
-   ],
-   [
-    "gcstar",
-    "recommends",
-    "perl(GD::Graph::pie)",
-    "perl(GD::Graph::pie)"
-   ],
-   [
-    "gcstar",
-    "recommends",
-    "perl(MP3::Info)",
-    "perl(MP3::Info)"
-   ],
-   [
-    "gcstar",
-    "recommends",
-    "perl(MP3::Tag)",
-    "perl(MP3::Tag)"
-   ],
-   [
-    "gcstar",
-    "recommends",
-    "perl(Net::FreeDB)",
-    "perl(Net::FreeDB)"
-   ],
-   [
-    "gcstar",
-    "recommends",
-    "perl(Ogg::Vorbis::Header::PurePerl)",
-    "perl(Ogg::Vorbis::Header::PurePerl)"
-   ],
-   [
-    "perl-AnyEvent",
-    "recommends",
-    "perl(Async::Interrupt)",
-    "perl(Async::Interrupt)"
-   ],
-   [
-    "perl-AnyEvent-WebSocket-Client",
-    "recommends",
-    "perl(Math::Random::Secure)",
-    "perl(Math::Random::Secure)"
-   ],
-   [
-    "perl-AnyEvent-WebSocket-Client",
-    "recommends",
-    "perl(PerlX::Maybe::XS)",
-    "perl(PerlX::Maybe::XS)"
-   ],
-   [
-    "perl-Apache-AuthCookie",
-    "recommends",
-    "perl(WWW::Form::UrlEncoded::XS)",
-    "perl(WWW::Form::UrlEncoded::XS)"
-   ]
-  ],
-  "paren-capability": [
-   [
     "btrfsprogs",
     "supplements",
     "filesystem(btrfs)",
@@ -4122,12 +4053,6 @@
     "supplements",
     "filesystem(fuse)",
     "filesystem(fuse)"
-   ],
-   [
-    "gnome-photos",
-    "recommends",
-    "dbus(dleyna-renderer-service)",
-    "dbus(dleyna-renderer-service)"
    ]
   ],
   "soname": [
@@ -4163,7 +4088,7 @@
    "F_declarants": 477,
    "genuine_declarants": 408,
    "strict_declarants": 408,
-   "F_entries": 1023,
+   "F_entries": 1024,
    "genuine_entries": 899,
    "strict_entries": 899
   },
@@ -4203,8 +4128,7 @@
   "packageand": 240,
   "file-path": 22,
   "modalias": 121,
-  "namespace": 49,
-  "paren-capability": 54,
+  "namespace": 102,
   "soname": 1
  },
  "masked_genuine": {
@@ -4257,6 +4181,42 @@
     5
    ]
   ]
+ },
+ "audits": {
+  "weakremover_droplist": {
+   "droplist_names": 67043,
+   "kinit_on_droplist": true,
+   "distinct_atoms": 248,
+   "occurrences": 285,
+   "declarants_any": 144,
+   "declarants_only": 99,
+   "genuine_excluding_only_droplist": 634
+  },
+  "patterns": {
+   "eligible": 149,
+   "genuine_declarants": 70,
+   "genuine_atoms": 507,
+   "non_patterns_genuine": 663,
+   "non_patterns_eligible": 15597
+  },
+  "cupy": {
+   "distinct_atoms": 2,
+   "occurrences": 8,
+   "declarants_any": 8,
+   "declarants_only": 6
+  },
+  "sphinx": {
+   "distinct_atoms": 24,
+   "occurrences": 78,
+   "declarants_any": 46,
+   "declarants_only": 24
+  },
+  "bit32": {
+   "distinct_atoms": 246,
+   "occurrences": 259,
+   "declarants_any": 26,
+   "declarants_only": 24
+  }
  },
  "genuine_dead_atoms": {
   "texlive-collection-genericrecommended": 87,

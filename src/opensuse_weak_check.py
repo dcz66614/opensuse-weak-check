@@ -217,6 +217,63 @@ def analyze(raw_dir):
             if atoms and all(atom_decl[a] >= 2 for a in atoms)),
         top_shared_atoms=[list(x) for x in atom_decl.most_common(5)])
 
+    # r3 audits: category sensitivities behind the headline.
+    # weakremover(X) provides on the *-release packages are the
+    # product droplist (packages dropped from the product); a dead
+    # name on it is intentional removal, not silent rot. kinit is on
+    # it. patterns-* declarants are meta-pattern bundles whose dead
+    # atoms (esp. -32bit pattern variants) inflate atom counts far
+    # beyond their declarant count. cupy/sphinx/-32bit are the
+    # largest named genuine categories.
+    droplist = {x[len('weakremover('):-1]
+                for p in pkgs for x in p['provides']
+                if x.startswith('weakremover(') and x.endswith(')')}
+    genuine_decl_atoms = [
+        (p['name'], {a for e in g for a in e['dead_atoms']
+                     if is_plain(a)})
+        for p, (de, g, s, cond) in zip(elig, census_rows) if g]
+
+    def category(pred):
+        ds = [(n, atoms) for n, atoms in genuine_decl_atoms
+              if any(pred(a) for a in atoms)]
+        atoms = {a for n, ats in genuine_decl_atoms for a in ats
+                 if pred(a)}
+        return dict(
+            distinct_atoms=len(atoms),
+            occurrences=sum(genuine_atoms[a] for a in atoms),
+            declarants_any=len(ds),
+            declarants_only=sum(
+                1 for n, ats in ds if all(pred(a) for a in ats)))
+
+    audits = dict(
+        weakremover_droplist=dict(
+            droplist_names=len(droplist),
+            kinit_on_droplist='kinit' in droplist,
+            **category(lambda a: a in droplist)),
+        patterns=dict(
+            eligible=sum(1 for p in elig
+                         if p['name'].startswith('patterns-')),
+            genuine_declarants=sum(
+                1 for n, ats in genuine_decl_atoms
+                if n.startswith('patterns-')),
+            genuine_atoms=sum(
+                len(ats) for n, ats in genuine_decl_atoms
+                if n.startswith('patterns-')),
+            non_patterns_genuine=sum(
+                1 for n, ats in genuine_decl_atoms
+                if not n.startswith('patterns-')),
+            non_patterns_eligible=sum(
+                1 for p in elig
+                if not p['name'].startswith('patterns-'))),
+        cupy=category(lambda a: 'cupy' in a),
+        sphinx=category(lambda a: 'sphinx' in a),
+        bit32=category(lambda a: a.endswith('-32bit')),
+    )
+    audits['weakremover_droplist'][
+        'genuine_excluding_only_droplist'] = (
+            census['genuine']
+            - audits['weakremover_droplist']['declarants_only'])
+
     def hard_dead(p):
         return [t for t in p['requires'] if not t.startswith('rpmlib(')
                 and not eval_expr(t, universe)[0]]
@@ -255,6 +312,7 @@ def analyze(raw_dir):
             declarants_only_no_single_pivotal=masked_only_decl,
             examples=masked_examples),
         cluster=cluster,
+        audits=audits,
         hard_plain=dict(
             pilot=sum(1 for p in ordered[:36] if hard_plain(p)),
             main=sum(1 for p in ordered[36:276] if hard_plain(p)),
@@ -272,7 +330,7 @@ def main(argv):
                 ('binary_pkgs', 'universe', 'eligible', 'gate_go',
                  'pilot', 'main', 'census', 'taxonomy',
                  'taxonomy_declarants', 'per_field', 'masked_genuine',
-                 'cluster', 'hard_plain', 'hard_plain_examples')}
+                 'cluster', 'audits', 'hard_plain', 'hard_plain_examples')}
     print(json.dumps(headline, indent=1, sort_keys=True))
     return 0
 

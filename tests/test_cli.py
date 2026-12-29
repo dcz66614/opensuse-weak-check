@@ -186,8 +186,42 @@ class EvalTest(unittest.TestCase):
         sat, dead, live = eval_expr('deadpkg=7.1', U)
         self.assertEqual(dead, ['deadpkg'])
 
-    def test_malformed_fails_toward_live(self):
-        self.assertTrue(self.sat('(foo and'))
+    def test_malformed_fails_closed(self):
+        # r3: malformed must not mask dead atoms behind a live atom.
+        self.assertFalse(self.sat('(foo and'))
+
+    def test_wide_expression_exact_no_sat_guard(self):
+        # r3: no >16-atom guard returning bool(live).
+        wide_and = '(' + ' and '.join(
+            ['foo'] + [f'dead{i}' for i in range(20)]) + ')'
+        wide_or = '(' + ' or '.join(
+            ['foo'] + [f'dead{i}' for i in range(20)]) + ')'
+        self.assertFalse(self.sat(wide_and))
+        self.assertTrue(self.sat(wide_or))
+        self.assertEqual(
+            conditional_dead_plain(
+                '((' + ' and '.join(f'dead{i}' for i in range(20))
+                + ') if foo)', U),
+            [f'dead{i}' for i in range(20)])
+
+    def test_capability_suffix_not_split(self):
+        # user(nobody)-32bit is one namespace atom; -32bit must not
+        # leak as a dead plain (genuine) atom.
+        self.assertEqual(parts_of('user(nobody)-32bit'),
+                         ['user(nobody)-32bit'])
+        sat, dead, live = eval_expr('user(nobody)-32bit', U)
+        self.assertFalse(sat)
+        self.assertEqual(dead, ['user(nobody)-32bit'])
+        self.assertFalse(is_plain(dead[0]))
+
+    def test_comparator_inside_capability_not_truncated(self):
+        # r3: comparator regex must not truncate foo(bar>=1) to foo(bar.
+        self.assertEqual(parts_of('(foo(bar>=1) and deadpkg)'),
+                         ['(', 'foo(bar>=1)', 'and', 'deadpkg', ')'])
+        sat, dead, live = eval_expr('(foo(bar>=1) and deadpkg)', U)
+        self.assertFalse(sat)
+        self.assertIn('foo(bar>=1)', dead)
+        self.assertEqual(atom_kind('foo(bar>=1)'), 'namespace')
 
 
 class KindTest(unittest.TestCase):
@@ -203,7 +237,13 @@ class KindTest(unittest.TestCase):
         self.assertFalse(is_plain('pattern:x'))
 
     def test_paren(self):
-        self.assertEqual(atom_kind('foo(x86-64)'), 'paren-capability')
+        # r3: capability namespaces are one kind, colon or not.
+        self.assertEqual(atom_kind('foo(x86-64)'), 'namespace')
+        self.assertEqual(atom_kind('autoyast(add-on)'), 'namespace')
+        self.assertEqual(
+            atom_kind('autoyast(files:general:software)'), 'namespace')
+        self.assertEqual(atom_kind('product(openSUSE)'), 'namespace')
+        self.assertEqual(atom_kind('filesystem(btrfs)'), 'namespace')
 
     def test_soname(self):
         self.assertEqual(atom_kind('libfoo.so.1'), 'soname')
@@ -220,7 +260,7 @@ class KindTest(unittest.TestCase):
 
     def test_capability_namespace_not_trigger(self):
         self.assertEqual(atom_kind('perl(Foo::Bar)'), 'namespace')
-        self.assertEqual(atom_kind('rubygem(foo)'), 'paren-capability')
+        self.assertEqual(atom_kind('rubygem(foo)'), 'namespace')
 
     def test_versioned_name_plain(self):
         self.assertTrue(is_plain('FlightGear-docs-2024.1.7'))

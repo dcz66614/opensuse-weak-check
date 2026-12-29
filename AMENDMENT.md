@@ -53,3 +53,29 @@ r2 review corrections (2026-12-29, estimand/headline unchanged):
    trigger reachability caveated (2/4 product/version-gated).
 10. tests/test_cli.py now includes a synthetic end-to-end CLI test
     (48 tests total).
+
+r3 review corrections (2026-12-29, estimand/headline unchanged):
+1. kinit/weakremover: weakremover(X) on *-release is the product
+   droplist (67,043 names), not blanket cover. kinit intentionally
+   dropped; census droplist sensitivity 634/15,746 (99 only-droplist
+   declarants, 248 atoms/144 declarants any).
+2. patterns/product: product(openSUSE) is provided in frame, so
+   patterns-base-base conditional trigger is reachable; conditional
+   4 is an upper bound with >=3 name-reachable. Patterns audit:
+   70/149 eligible patterns genuine, 507 atoms; non-pattern
+   663/15,597.
+3. Namespace docs/code consistency: one namespace kind for all
+   capability namespaces (colon or not); taxonomy namespace
+   139/102, paren-capability kind removed.
+4. Wilson in paper abstract for pilot and main; census exact, no
+   interval; cluster caveat in abstract.
+5. Taxonomy categories quantified in CLI/summary/verify: cupy
+   2/8/8/6, sphinx 24/78/46/24 (x22 each, not x19), -32bit
+   246/259/26/24 (distinct/occurrences/declarants any/only).
+6. SAT guard/comparator truncation: exact backtracking SAT (no
+   >16-atom bool(live) guard, malformed fails closed); comparator
+   stripping only at paren depth 0 with version-like RHS
+   (foo(bar>=1) not truncated); capability suffix attached
+   (user(nobody)-32bit single namespace atom, no plain -32bit leak).
+   Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
+   Tests 51.

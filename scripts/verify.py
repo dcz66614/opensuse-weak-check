@@ -62,18 +62,20 @@ ck('no comparator atoms',
 ck('taxonomy plain 1499', r['taxonomy'].get('plain-name') == 1499)
 ck('taxonomy modalias 8015', r['taxonomy'].get('modalias') == 8015)
 ck('taxonomy packageand 263', r['taxonomy'].get('packageand') == 263)
-ck('taxonomy namespace 80', r['taxonomy'].get('namespace') == 80)
+ck('taxonomy namespace 139', r['taxonomy'].get('namespace') == 139)
 ck('taxonomy file 43', r['taxonomy'].get('file-path') == 43)
-ck('taxonomy paren 58', r['taxonomy'].get('paren-capability') == 58)
+ck('taxonomy no paren-capability kind',
+   'paren-capability' not in r['taxonomy'])
+ck('no -32bit plain atom', '-32bit' not in r['genuine_dead_atoms'])
 ck('taxonomy declarants modalias 121',
    r['taxonomy_declarants'].get('modalias') == 121)
 ck('taxonomy declarants packageand 240',
    r['taxonomy_declarants'].get('packageand') == 240)
-ck('taxonomy declarants namespace 49',
-   r['taxonomy_declarants'].get('namespace') == 49)
+ck('taxonomy declarants namespace 102',
+   r['taxonomy_declarants'].get('namespace') == 102)
 ck('taxonomy soname 1', r['taxonomy'].get('soname') == 1)
-ck('entries recommends unsat 1023',
-   r['entries'].get('recommends:unsat') == 1023)
+ck('entries recommends unsat 1024',
+   r['entries'].get('recommends:unsat') == 1024)
 ck('entries suggests unsat 543', r['entries'].get('suggests:unsat') == 543)
 ck('entries enhances unsat 253', r['entries'].get('enhances:unsat') == 253)
 ck('entries supplements unsat 8136',
@@ -139,6 +141,23 @@ ck('summary taxonomy_declarants',
    s['taxonomy_declarants'] == r['taxonomy_declarants'])
 ck('summary masked_genuine', s['masked_genuine'] == r['masked_genuine'])
 ck('summary cluster', s['cluster'] == r['cluster'])
+ck('summary audits', s['audits'] == r['audits'])
+ck('audit weakremover droplist', r['audits']['weakremover_droplist'] == dict(
+    droplist_names=67043, kinit_on_droplist=True, distinct_atoms=248,
+    occurrences=285, declarants_any=144, declarants_only=99,
+    genuine_excluding_only_droplist=634))
+ck('audit patterns', r['audits']['patterns'] == dict(
+    eligible=149, genuine_declarants=70, genuine_atoms=507,
+    non_patterns_genuine=663, non_patterns_eligible=15597))
+ck('audit cupy', r['audits']['cupy'] == dict(
+    distinct_atoms=2, occurrences=8, declarants_any=8,
+    declarants_only=6))
+ck('audit sphinx', r['audits']['sphinx'] == dict(
+    distinct_atoms=24, occurrences=78, declarants_any=46,
+    declarants_only=24))
+ck('audit 32bit', r['audits']['bit32'] == dict(
+    distinct_atoms=246, occurrences=259, declarants_any=26,
+    declarants_only=24))
 ck('summary hard examples',
    s['hard_plain_examples'] == r['hard_plain_examples'])
 
@@ -182,7 +201,8 @@ for doc, needles in {
                        'Wilson', 'cluster'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster'),
-        'TAXONOMY_AUDIT.md': ('8,015', '263', '80'),
+        'TAXONOMY_AUDIT.md': ('8,015', '263', '139', 'weakremover',
+                              'patterns', 'cupy', 'sphinx', '32bit'),
         }.items():
     text = open(os.path.join(ROOT, doc)).read()
     for needle in needles:

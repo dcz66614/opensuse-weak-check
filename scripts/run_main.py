@@ -20,6 +20,7 @@ summary = dict(
     per_field=r['per_field'],
     taxonomy_declarants=r['taxonomy_declarants'],
     masked_genuine=r['masked_genuine'], cluster=r['cluster'],
+    audits=r['audits'],
     genuine_dead_atoms=r['genuine_dead_atoms'],
     conditional_examples=r['conditional_examples'])
 with open(os.path.join(ROOT, 'summary.json'), 'w') as fh:

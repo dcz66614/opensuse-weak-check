@@ -11,9 +11,12 @@ fail installation when their target name no longer exists, so renamed
 or removed targets silently stop firing. On frozen openSUSE Tumbleweed
 20261227 oss+non-oss primary metadata (universe 599,458 names and
 Provides; 15,746 eligible declarants), a preregistered pilot found
-genuine dead plain names in 4/36 declarants, a disjoint main sample in
-7/240 (2.9\%, Wilson 1.4--5.9\%), and the full census in 733/15,746
-(4.7\%; strict 692/15,746; raw F 1,173/15,746). Genuine dead names
+genuine dead plain names in 4/36 declarants (11.1\%, Wilson
+4.4--25.3\%), a disjoint main sample in 7/240 (2.9\%, Wilson
+1.4--5.9\%), and the full census in 733/15,746 (4.7\%; strict
+692/15,746; raw F 1,173/15,746; census is the full frame, exact
+for this snapshot, no interval). Wilson intervals ignore clustering
+on shared dead atoms and understate generalisation uncertainty. Genuine dead names
 concentrate in the forward fields: Recommends 408/3,144 declarants
 (13.0\%) and Suggests 291/6,204 (4.7\%), against Enhances 3/468 and
 Supplements 54/6,565 (0.8\%). Conditional rot (dead plain target in a
@@ -124,23 +127,32 @@ Census & 15,746 & 1,173 (7.4\%) & 733 (4.7\%) & 692 (4.4\%) \\
 \end{center}
 Pilot genuine cases are recognisable rot: python313-dask-image
 Suggests the absent python313-cupy; python314-uproot Suggests absent
-python314-cupy and python314-hist; kio Recommends kinit, a binary
-name with no such package or Provide; FlightGear-data Recommends
+python314-cupy and python314-hist; kio Recommends kinit, a name
+with no such package or Provide; FlightGear-data Recommends
 FlightGear-docs-2024.1.7 where only unversioned FlightGear-docs
 exists (versioned-name rot). The kinit case has no package or
-Provide in the frame (only blanket \texttt{weakremover(kinit)}
-provides from the release packages) and reads as a legacy binary
-name; excluding it, pilot genuine is 3/36, still meeting the gate.
+Provide in the frame, and \texttt{weakremover(kinit)} on the
+release packages is the product droplist (67,043 dropped names):
+kinit is intentionally dropped, not silently rotted. Excluding it,
+pilot genuine is 3/36, still meeting the gate. Census-wide 248
+genuine atoms (144 declarants) are on the droplist, 99 declarants
+only so; genuine excluding only-droplist declarants is
+634/15,746 (4.0\%). Patterns meta-bundles are 70/149 eligible
+patterns genuine with 507 dead atoms; non-pattern genuine is
+663/15,597 (4.3\%). Named categories: cupy 8 declarants (6 only),
+sphinx 46 (24 only; \texttt{python3-Sphinx} exists, per-flavor
+names do not), -32bit 246 atoms but 26 declarants (24 only).
 Main-sample cases include
 texlive-collection-genericrecommended (two declarants),
 python313-dataclasses, xfce4-session-doc, python314-rasterio, and
 agfa-fonts. Conditional rot is 0/36 pilot, 0/240 main, and 4/15,746
 census declarants (libcontainers-common, patterns-base-base,
 plasma6-workspace, python314-urllib3; five dead plain conditional
-atoms), giving genuine-or-conditional 737/15,746. Two of the four
-conditional declarants are product/version-gated (Leap/product
-atoms; \texttt{python314-base < 3.14} against frame 3.14.11) and may
-not fire on this snapshot, so 4 is an upper bound.
+atoms), giving genuine-or-conditional 737/15,746. The patterns-base-base
+trigger is reachable (\texttt{product(openSUSE)} is provided in
+the frame); only \texttt{python314-base < 3.14} against frame
+3.14.11 may not fire, so 4 is an upper bound with at least 3
+name-reachable declarants.
 Per-field genuine declarants: Recommends 408/3,144 (13.0\%),
 Suggests 291/6,204 (4.7\%), Enhances 3/468 (0.6\%), Supplements
 54/6,565 (0.8\%); genuine entries 899/8,983, 536/8,563, 3/733,
@@ -150,14 +162,14 @@ dead plain atom; one declarant (suse-prime, a modalias trigger AND
 version-marked \texttt{nvidia\_driver < 550.54.14}) is genuine only
 that way, a 732/15,746 sensitivity.
 Dead-atom taxonomy over unsatisfiable census entries (atoms):
-plain-name 1,499; modalias 8,015; packageand 263; namespace 80;
-paren-capability 58; file-path 43; soname 1. Modalias hardware
+plain-name 1,499; modalias 8,015; packageand 263; namespace 139;
+file-path 43; soname 1. Modalias hardware
 matches and packageand conjunctions are libzypp solver-native
-Supplements triggers, excluded from genuine by design; the
-remaining 80 namespace atoms are ordinary capability namespaces
-(perl, rubygem, autoyast), not triggers. Raw F must never be quoted
+Supplements triggers, excluded from genuine by design; namespace
+is one kind for every capability namespace (perl, rubygem,
+autoyast, filesystem, product), not triggers. Raw F must never be quoted
 without the modalias/packageand exclusion. Entry-level
-unsatisfiable rates: Recommends 1,023/8,983, Suggests 543/8,563,
+unsatisfiable rates: Recommends 1,024/8,983, Suggests 543/8,563,
 Enhances 253/733, Supplements 8,136/14,387 (trigger-inflated).
 For contrast, plain-name hard-Requires dead declarants are 0/36
 pilot, 0/240 main, and 2/15,746 census (0.01\%). Both census cases
@@ -186,7 +198,7 @@ deadness against the default repository set a fresh install sees.
 
 \section{Limitations}
 A dead plain name is not automatically unintentional rot: categories
-include renamed/removed, versioned-name, legacy/binary name (kinit),
+include renamed/removed, versioned-name, intentionally dropped names (kinit, droplist),
 external-repo, other-product, and conditional/version-gated targets,
 so the genuine rate bounds unintentional rot from above. Static
 name resolvability, not measured install impact: a dead
@@ -211,8 +223,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (48 tests, including a synthetic
-end-to-end CLI test) covers operator semantics including the r1/r2
-regressions. \texttt{scripts/external\_audit.py}
+\texttt{tests/test\_cli.py} (51 tests, including a synthetic
+end-to-end CLI test) covers operator semantics including the
+r1/r2/r3 regressions (exact wide-expression SAT, comparator
+truncation, capability suffixes). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}

@@ -7,8 +7,8 @@ oss+non-oss universe, so the recommended/supplemental package
 silently never arrives. Dead-name rate is an upper bound on
 unintentional rot; see RESULTS.md for category sensitivities.
 
-Pilot genuine-F **4/36** (3/36 excluding the kinit legacy-name
-case, still at gate), main genuine-F **7/240**,
+Pilot genuine-F **4/36** (3/36 excluding kinit, on the release
+weakremover droplist, still at gate), main genuine-F **7/240**,
 census genuine **733/15,746 (4.7%)**, strict 692/15,746,
 raw F 1,173/15,746. Per-field genuine declarants: Recommends
 408/3,144 (13.0%), Suggests 291/6,204, Enhances 3/468,

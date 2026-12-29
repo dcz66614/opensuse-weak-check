@@ -39,14 +39,41 @@ written unspaced (`foo>=1.0`); comparator+version is stripped either
 way (versions ignored for existence), so a version marker never
 becomes part of a dead plain atom.
 
-No eval(): recursive-descent parser, AST evaluated per assignment.
+No eval(): recursive-descent parser, AST evaluated exactly by
+backtracking search (r3: the old >16-atom guard and malformed-parse
+fallback both returned bool(live), which can mask an unsatisfiable
+entry; neither shortcut remains). Comparator stripping only removes a
+comparator at parenthesis depth 0 with a version-like right-hand side,
+so a capability atom such as foo(bar>=1) is never truncated to foo(bar,
+and a suffix after a capability (user(nobody)-32bit) stays attached
+instead of leaking a plain -32bit atom (r3).
 """
 import re
-import itertools
 
 OPS = {'and', 'or', 'not', 'with', 'without', 'if', 'else', 'unless'}
 COMPARATORS = {'>=', '<=', '!=', '>', '<', '='}
-_TOKEN_RE = re.compile(r'\(|\)|[^\s()]+(?:\([^()]*\))*')
+_TOKEN_RE = re.compile(r'\(|\)|[^\s()]+(?:\([^()]*\)[^\s()]*)*')
+
+
+def _strip_unspaced_version(tok):
+    """Strip an unspaced version constraint (foo>=1.0) only when the
+    comparator sits at parenthesis depth 0 and the RHS is version-like.
+    Capability atoms containing a comparator inside parentheses
+    (foo(bar>=1), modalias(...)) are single atoms, never truncated."""
+    depth = 0
+    for i, ch in enumerate(tok):
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif depth == 0:
+            for comp in ('>=', '<=', '!=', '=', '>', '<'):
+                if tok.startswith(comp, i):
+                    rhs = tok[i + len(comp):]
+                    if rhs and rhs[0].isdigit():
+                        return tok[:i]
+                    return tok
+    return tok
 
 
 def parts_of(expr):
@@ -60,10 +87,7 @@ def parts_of(expr):
         if toks[i] in COMPARATORS:
             i += 2
             continue
-        m = re.match(r'^(.+?)(>=|<=|!=|=|>|<)(.+)$', toks[i])
-        # Unspaced version constraint (foo>=1.0, foo(x86-64)=1.0):
-        # keep only the atom. Plain names never contain comparators.
-        out.append(m.group(1) if m else toks[i])
+        out.append(_strip_unspaced_version(toks[i]))
         i += 1
     return out
 
@@ -169,14 +193,65 @@ def _atoms(node, acc=None):
     return acc
 
 
-def _assignments(atoms, universe, extra_live=frozenset()):
-    uniq = list(dict.fromkeys(atoms))
-    dead = [a for a in uniq if a not in universe and a not in extra_live]
-    for bits in itertools.product([False, True], repeat=len(uniq)):
-        env = dict(zip(uniq, bits))
-        for d in dead:
-            env[d] = False
-        yield env
+def _eval3(node, env):
+    """Three-valued evaluation: True/False if decided under the
+    partial assignment env, else None."""
+    kind = node[0]
+    if kind == 'atom':
+        return env.get(node[1])
+    if kind == 'not':
+        v = _eval3(node[1], env)
+        return None if v is None else not v
+    if kind == 'and':
+        a, b = _eval3(node[1], env), _eval3(node[2], env)
+        if a is False or b is False:
+            return False
+        return True if a and b else None
+    if kind == 'or':
+        a, b = _eval3(node[1], env), _eval3(node[2], env)
+        if a or b:
+            return True
+        return False if a is False and b is False else None
+    if kind == 'implies':
+        return _eval3(('or', ('not', node[1]), node[2]), env)
+    if kind == 'unless':
+        return _eval3(('or', node[2], node[1]), env)
+    if kind == 'ite':
+        c = _eval3(node[1], env)
+        if c is True:
+            return _eval3(node[2], env)
+        if c is False:
+            return _eval3(node[3], env)
+        a, b = _eval3(node[2], env), _eval3(node[3], env)
+        return a if a is not None and a == b else None
+    raise ValueError(kind)
+
+
+def _can_be(node, universe, value, extra_live=frozenset()):
+    """Exact satisfiability by backtracking with three-valued
+    pruning; dead atoms are forced False. No atom-count guard:
+    expressions of any width are decided exactly."""
+    atoms = list(dict.fromkeys(_atoms(node)))
+    env = {a: False for a in atoms
+           if a not in universe and a not in extra_live}
+    free = [a for a in atoms if a not in env]
+
+    def search(i):
+        v = _eval3(node, env)
+        if v is not None:
+            return v == value
+        if i == len(free):
+            return False
+        a = free[i]
+        for bit in (True, False):
+            env[a] = bit
+            if search(i + 1):
+                del env[a]
+                return True
+            del env[a]
+        return False
+
+    return search(0)
 
 
 def eval_expr(expr, universe, extra_live=frozenset()):
@@ -190,25 +265,13 @@ def eval_expr(expr, universe, extra_live=frozenset()):
         return False, atoms, []
     live = [a for a in atoms if a in universe or a in extra_live]
     dead = [a for a in atoms if a not in universe and a not in extra_live]
-    uniq = list(dict.fromkeys(atoms))
-    if len(uniq) > 16:
-        return bool(live), dead, live
     try:
         ast = _Parser(parts).parse()
     except ValueError:
-        return bool(live), dead, live
-    for env in _assignments(uniq, universe, extra_live):
-        if _eval(ast, env):
-            return True, dead, live
-    return False, dead, live
-
-
-def _can_be(node, universe, value):
-    atoms = _atoms(node)
-    if len(set(atoms)) > 16:
-        return True
-    return any(_eval(node, env) == value
-               for env in _assignments(atoms, universe))
+        # Fail closed (r3): a malformed expression must not mask dead
+        # atoms behind a live alternative. Zero occurrences in frame.
+        return False, dead, live
+    return _can_be(ast, universe, True, extra_live), dead, live
 
 
 def conditional_dead_plain(expr, universe):
@@ -267,19 +330,22 @@ def atom_kind(a):
         return 'file-path'
     # Solver-native Supplements triggers are their own kinds (r2):
     # modalias(...) hardware matches and packageand(a:b) conjunctions
-    # must not be lumped into generic namespace/paren counts, and the
-    # remaining namespace atoms (perl(...), rubygem(...), autoyast(...))
-    # are ordinary capability namespaces, not triggers.
+    # must not be lumped into generic namespace counts.
     if a.startswith('modalias('):
         return 'modalias'
     if a.startswith('packageand('):
         return 'packageand'
     if '.so' in a:
         return 'soname'
-    if ':' in a:
+    # r3: one namespace kind for every capability namespace, whether
+    # written prefix(...) (perl(Foo), rubygem(foo), autoyast(add-on),
+    # filesystem(btrfs), product(openSUSE), foo(x86-64)) or with a
+    # colon (pattern:base, perl(Foo::Bar)). The old colon-based split
+    # into namespace/paren-capability classified the same namespace
+    # differently depending on its argument (autoyast(add-on) vs
+    # autoyast(files:...)), which docs and code disagreed on.
+    if '(' in a or ':' in a:
         return 'namespace'
-    if '(' in a:
-        return 'paren-capability'
     return 'plain-name'
 
 

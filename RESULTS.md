@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1/r2 review corrections
+NO-GO 2/36, which explicitly required this). r1/r2/r3 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -56,12 +56,15 @@ same branch (`(dead or foo) if bar`) is not conditional rot.
   kio Recommends kinit; FlightGear-data Recommends
   FlightGear-docs-2024.1.7 (only unversioned FlightGear-docs exists
   — versioned-name rot).
-  kinit audit: no package or Provide named kinit exists in the frame
-  (only blanket weakremover(kinit) provides from the *-release
-  packages, which cover ~67k names and are not specific evidence).
-  It reads as a legacy KDE binary name, counted under the frozen
-  estimand; excluding that single case pilot genuine is 3/36, which
-  still meets the >=3/36 gate exactly.
+  kinit audit: no package or Provide named kinit exists in the frame.
+  weakremover(kinit) on the *-release packages is the product
+  droplist (67,043 dropped names; libzypp Product::droplist), so
+  kinit is intentionally dropped, not silently rotted. Counted under
+  the frozen estimand; excluding that single case pilot genuine is
+  3/36, still meeting the >=3/36 gate exactly. Census-wide, 248
+  distinct genuine atoms (285 occurrences, 144 declarants) are on
+  the droplist and 99 declarants have only droplist atoms:
+  genuine excluding only-droplist declarants is 634/15,746 (4.0%).
 - **Main240 genuine-F 7/240 (2.9%, Wilson 1.4-5.9%)**, F 11/240,
   strict 7/240, conditional 0/240, 6 distinct dead atoms
   (texlive-collection-genericrecommended appears for 2 declarants).
@@ -79,7 +82,7 @@ same branch (`(dead or foo) if bar`) is not conditional rot.
   families (main: one atom x2; census: 126/1,202 genuine atoms are
   shared by >=2 declarants, 238/733 genuine declarants have only
   shared atoms, top atom texlive-collection-genericrecommended x87,
-  python313/314-sphinx x19 each). Effective sample size is smaller
+  python313/314-sphinx x22 occurrences each). Effective sample size is smaller
   than n, so Wilson intervals understate generalisation uncertainty.
   The census proportion itself is exact for this snapshot.
 
@@ -90,7 +93,7 @@ overlap (a declarant can appear in several fields).
 
 | Field | Genuine declarants | Genuine entries | F declarants | F entries |
 |---|---|---|---|---|
-| Recommends | 408/3,144 (13.0%) | 899/8,983 (10.0%) | 477/3,144 | 1,023/8,983 |
+| Recommends | 408/3,144 (13.0%) | 899/8,983 (10.0%) | 477/3,144 | 1,024/8,983 |
 | Suggests | 291/6,204 (4.7%) | 536/8,563 (6.3%) | 297/6,204 | 543/8,563 |
 | Enhances | 3/468 (0.6%) | 3/733 (0.4%) | 6/468 | 253/733 |
 | Supplements | 54/6,565 (0.8%) | 60/14,387 (0.4%) | 439/6,565 | 8,136/14,387 |
@@ -100,21 +103,30 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 48/48 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 51/51 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
 Dead-atom taxonomy (census, unsatisfiable entries; atoms/declarants):
 plain-name 1,499/733; modalias 8,015/121; packageand 263/240;
-namespace 80/49; paren-capability 58/54; file-path 43/22; soname
-1/1. Modalias (hardware-match Supplements triggers) and packageand
-(conjunction triggers) are solver-native and excluded from genuine
-by design; they inflate raw F/entry-unsat (Supplements unsat
-8,136/14,387). The remaining namespace atoms (80: perl(...),
-rubygem(...), autoyast(...)) are ordinary capability namespaces,
-not triggers — the earlier lumped "namespace" label overstated the
-solver-native share and is split here. Raw F must never be quoted
-without the modalias/packageand exclusion.
+namespace 139/102; file-path 43/22; soname 1/1. Modalias
+(hardware-match Supplements triggers) and packageand (conjunction
+triggers) are solver-native and excluded from genuine by design;
+they inflate raw F/entry-unsat (Supplements unsat 8,136/14,387).
+Namespace is one kind for every capability namespace, colon or not
+(perl(Foo::Bar), rubygem(foo), autoyast(add-on), filesystem(btrfs),
+product(openSUSE), user(nobody)-32bit): ordinary capability
+namespaces, not triggers. Raw F must never be quoted without the
+modalias/packageand exclusion.
+Named genuine categories (distinct atoms/occurrences/declarants
+any/only): cupy 2/8/8/6 (python313/314-cupy, GPU-optional Suggests,
+no cupy anywhere in universe); sphinx 24/78/46/24
+(python313/314-sphinx x22 occurrences each — python3-Sphinx exists,
+the per-flavor names do not); -32bit 246/259/26/24, atom-inflated
+by patterns-*-32bit meta-bundles. Patterns declarants overall:
+70/149 eligible patterns are genuine with 507 dead plain atoms;
+excluding patterns, genuine is 663/15,597 non-pattern declarants
+(4.3%), so patterns inflate atom counts, not the declarant rate.
 Masked/version-marker sensitivity: of 1,498 genuine entries, 2 have
 no single pivotal dead plain atom. One is joint (pantheon-sideload:
 both pantheon-appcenter and pantheon-session dead). The other is
@@ -128,11 +140,13 @@ patterns-base-base, plasma6-workspace x2 entries,
 python314-urllib3), 5 dead plain conditional atoms; none in
 pilot/main. Trigger reachability is name-level only: 2 declarants
 have a plain live trigger (openSUSE-release, libgtk-2_0-0/libgtk-3-0);
-patterns-base-base is product/Leap-gated (Leap-release absent from
-the frame, product(...) atoms dead) and python314-urllib3 is
-version-gated (`python314-base < 3.14`, but frame python314-base is
-3.14.11, so that trigger does not fire in this snapshot). Conditional
-4/15,746 is therefore an upper bound, not 4 reachable cases.
+patterns-base-base's trigger is reachable on Tumbleweed:
+product(openSUSE) is provided in the frame (Leap-release and the
+SLES product atoms are absent, but the OR needs only one). Only
+python314-urllib3 is version-gated (`python314-base < 3.14`, but
+frame python314-base is 3.14.11, so that trigger does not fire in
+this snapshot). Conditional 4/15,746 is an upper bound with at
+least 3 name-reachable declarants.
 Hard-Requires context: raw unsat is dominated by file-path requires
 that primary Provides does not enumerate — not comparable. Plain-name
 hard-dead: pilot 0/36, main 0/240, census 2/15,746 (0.01%), vs
