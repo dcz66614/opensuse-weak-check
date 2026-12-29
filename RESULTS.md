@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r5 review corrections
+NO-GO 2/36, which explicitly required this). r1-r6 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -46,7 +46,9 @@ part of a dead atom. A dead plain target in a triggered
 if/unless/else branch is conditional rot (entry satisfiable, target
 silently absent when the condition holds), reported separately, not
 in the headline; a dead atom masked by a live OR alternative in the
-same branch (`(dead or foo) if bar`) is not conditional rot.
+same branch (`(dead or foo) if bar`) is not conditional rot, while
+dead OR alternatives with no live cover (`(dead or dead2) if bar`)
+count both (minimal-subset check, r6).
 
 ## Result
 - **Pilot genuine-F 4/36 (11.1%, Wilson 95% 4.4-25.3%) — gate >=3/36 GO.**
@@ -106,7 +108,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 57/57 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 59/59 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -139,14 +141,18 @@ by patterns-*-32bit meta-bundles. Patterns declarants overall:
 70/149 eligible patterns are genuine with 507 dead plain atoms;
 excluding patterns, genuine is 663/15,597 non-pattern declarants
 (4.3%), so patterns inflate atom counts, not the declarant rate.
-Masked/version-marker sensitivity: of 1,498 genuine entries, 2 have
-no single pivotal dead plain atom. One is joint (pantheon-sideload:
-both pantheon-appcenter and pantheon-session dead). The other is
-suse-prime Supplements `(modalias(pci:...) and (nvidia_driver <
-550.54.14))` — a hardware-triggered, version-marked entry where the
-dead plain name is conditional by design; excluding that declarant
-census genuine would be 732/15,746. Headline keeps the frozen
-definition.
+Masked/version-marker sensitivity (corrected r6): of 1,498 genuine
+entries, 2 have no single pivotal dead plain atom, for different
+reasons. One is joint-plain (pantheon-sideload Supplements
+`(pantheon-appcenter and pantheon-session)`: both dead, jointly
+pivotal, still genuine; it is the 1 declarant whose only genuine
+entry has no single pivotal atom). The other is non-plain-masked
+(suse-prime Supplements `(modalias(pci:...) and (nvidia_driver <
+550.54.14))`, a hardware-triggered version-marked entry), but
+suse-prime also directly Recommends nvidia_driver, so it is
+genuine regardless. No declarant is genuine only via a
+non-plain-masked entry; the earlier 732/15,746 sensitivity is
+withdrawn. Headline keeps the frozen definition.
 Conditional rot census: 4 declarants (libcontainers-common,
 patterns-base-base, plasma6-workspace x2 entries,
 python314-urllib3), 5 dead plain conditional atoms; none in

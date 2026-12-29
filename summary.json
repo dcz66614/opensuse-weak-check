@@ -4137,6 +4137,9 @@
   "genuine_entries": 1498,
   "no_single_pivotal_entries": 2,
   "declarants_only_no_single_pivotal": 1,
+  "joint_plain_entries": 1,
+  "nonplain_masked_entries": 1,
+  "declarants_only_nonplain_masked": 0,
   "examples": [
    [
     "pantheon-sideload",

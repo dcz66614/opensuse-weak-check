@@ -20,8 +20,9 @@ on shared dead atoms and understate generalisation uncertainty. Genuine dead nam
 concentrate in the forward fields: Recommends 408/3,144 declarants
 (13.0\%) and Suggests 291/6,204 (4.7\%), against Enhances 3/468 and
 Supplements 54/6,565 (0.8\%). Conditional rot (dead plain target in a
-triggered \texttt{if}/\texttt{unless}/\texttt{else} branch, masked
-alternatives excluded per atom) adds 4/15,746 census declarants
+triggered \texttt{if}/\texttt{unless}/\texttt{else} branch,
+live-masked alternatives excluded by minimal-subset check) adds
+4/15,746 census declarants
 disjoint from the headline genuine set (union 737/15,746);
 exactly 3 are name-reachable in this snapshot. A Packman external-repo audit fully explains
 14/733 genuine declarants (sensitivity 719/15,746, 4.6\%).
@@ -96,7 +97,10 @@ A dead plain target in the triggered branch of an
 the entry is satisfiable (avoid the condition), yet the target
 silently never arrives when the condition holds. A dead atom masked
 by a live OR alternative in the same branch is not conditional rot;
-the branch must itself be unsatisfiable. Conditional rot is counted
+dead OR alternatives with no live cover count both, by a
+minimal-subset check (non-plain dead atoms free, since modalias/
+namespace/file atoms may resolve in the solver). Conditional rot
+is counted
 separately and never folded into the preregistered headline.
 
 \subsection{Sampling}
@@ -164,9 +168,14 @@ Suggests 291/6,204 (4.7\%), Enhances 3/468 (0.6\%), Supplements
 54/6,565 (0.8\%); genuine entries 899/8,983, 536/8,563, 3/733,
 60/14,387. Rot is a forward-field phenomenon; the pooled census
 rate dilutes it. Of 1,498 genuine entries, 2 have no single pivotal
-dead plain atom; one declarant (suse-prime, a modalias trigger AND
-version-marked \texttt{nvidia\_driver < 550.54.14}) is genuine only
-that way, a 732/15,746 sensitivity.
+dead plain atom: pantheon-sideload is joint-plain (both
+\texttt{pantheon-appcenter} and \texttt{pantheon-session} dead,
+jointly pivotal), and suse-prime's Supplements entry is
+non-plain-masked (modalias trigger AND version-marked
+\texttt{nvidia\_driver < 550.54.14}) but suse-prime also directly
+Recommends \texttt{nvidia\_driver}; no declarant is genuine only
+via a non-plain-masked entry (an earlier 732/15,746 sensitivity
+is withdrawn).
 Dead-atom taxonomy over unsatisfiable census entries (atoms):
 plain-name 1,499; modalias 8,015; packageand 263; namespace 139;
 file-path 43; soname 1. Modalias hardware
@@ -229,11 +238,12 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (57 tests, including a synthetic
+\texttt{tests/test\_cli.py} (59 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r5 regressions (exact wide-expression SAT, comparator
-truncation/empty-RHS/residue, capability suffixes, single live
-atom, conditional sat guard and per-atom masking, dead-list
+r1--r6 regressions (exact wide-expression SAT, comparator
+truncation/empty-RHS/residue leaks, capability suffixes, single
+live atom, conditional sat guard and minimal-subset masking
+including dead OR alternatives, dead-list
 truncation, parser fail-closed). \texttt{scripts/external\_audit.py}
 reproduces the Packman audit from downloaded primary metadata.
 \end{document}

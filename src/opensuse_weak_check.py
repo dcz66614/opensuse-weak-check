@@ -188,29 +188,51 @@ def analyze(raw_dir):
                 conditional_examples.append(
                     (p['name'], e['field'], e['token'], e['dead_atoms']))
 
-    # Masked-genuine sensitivity (r2): a genuine entry where no single
-    # dead plain atom is pivotal (making it live still leaves the entry
-    # unsatisfiable) -- e.g. a modalias trigger AND a version-marked
-    # dead name. Headline keeps the frozen definition; this bounds it.
+    # Masked-genuine sensitivity (r2, corrected r6): a genuine entry
+    # where no single dead plain atom is pivotal (making it live
+    # still leaves the entry unsatisfiable). Two different cases
+    # must not be conflated: joint-plain (pantheon-sideload: both
+    # pantheon-appcenter and pantheon-session dead, jointly
+    # pivotal, still genuine) and non-plain-masked (suse-prime
+    # Supplements modalias trigger AND version-marked nvidia_driver;
+    # but suse-prime also directly Recommends nvidia_driver, so it
+    # is genuine regardless -- the old 732 sensitivity was wrong).
+    # No declarant is genuine only via a non-plain-masked entry.
     masked_entries = 0
     masked_examples = []
     masked_only_decl = 0
+    joint_plain_entries = 0
+    nonplain_masked_entries = 0
+    nonplain_masked_only_decl = 0
     genuine_entry_n = 0
     for p, (de, g, s, cond) in zip(elig, census_rows):
         pivotal_any = False
+        nonplain_masked_only = bool(g)
         for e in g:
             genuine_entry_n += 1
             atoms = [a for a in e['dead_atoms'] if is_plain(a)]
             if any(eval_expr(e['token'], universe,
                              extra_live={a})[0] for a in atoms):
                 pivotal_any = True
+                nonplain_masked_only = False
             else:
                 masked_entries += 1
+                if eval_expr(e['token'], universe,
+                             extra_live=set(atoms))[0]:
+                    joint_plain_entries += 1
+                    nonplain_masked_only = False
+                elif eval_expr(e['token'], universe,
+                               extra_live=set(e['dead_atoms']))[0]:
+                    nonplain_masked_entries += 1
+                else:
+                    nonplain_masked_only = False
                 if len(masked_examples) < 10:
                     masked_examples.append(
                         [p['name'], e['field'], e['token'], atoms])
         if g and not pivotal_any:
             masked_only_decl += 1
+        if nonplain_masked_only:
+            nonplain_masked_only_decl += 1
     # Cluster stats are declarant-based (an atom in two entries of one
     # declarant is still one cluster member).
     decl_atoms = [{a for e in g for a in e['dead_atoms'] if is_plain(a)}
@@ -326,6 +348,9 @@ def analyze(raw_dir):
             genuine_entries=genuine_entry_n,
             no_single_pivotal_entries=masked_entries,
             declarants_only_no_single_pivotal=masked_only_decl,
+            joint_plain_entries=joint_plain_entries,
+            nonplain_masked_entries=nonplain_masked_entries,
+            declarants_only_nonplain_masked=nonplain_masked_only_decl,
             examples=masked_examples),
         cluster=cluster,
         audits=audits,

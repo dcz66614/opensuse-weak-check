@@ -40,7 +40,8 @@ atoms but only 26 declarants.
 Hard plain-name dead census 2/15,746, both the intentional
 `this-is-only-for-build-envs` sentinel (apparent hard rot 0).
 Conditional rot (dead plain target in triggered if/unless/else
-branch, masked alternatives excluded per atom): 4/15,746 census
+branch, live-masked alternatives excluded by minimal-subset
+check; dead OR alternatives count): 4/15,746 census
 upper bound, disjoint from genuine 733 (union 737); exactly 3
 name-reachable in snapshot, python314 version gate does not fire
 (frame 3.14.11), 0 pilot/main, separate.

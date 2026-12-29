@@ -33,9 +33,10 @@ r2 review corrections (2026-12-29, estimand/headline unchanged):
 3. Unspaced version markers (`foo>=1.0`) became part of the atom.
    Comparator+version now stripped spaced or unspaced. Zero
    occurrences in frame; masked/version-marker sensitivity added:
-   2/1,498 genuine entries have no single pivotal dead plain atom,
-   1 declarant (suse-prime, modalias + nvidia_driver version
-   marker) genuine only that way (732 sensitivity).
+   2/1,498 genuine entries have no single pivotal dead plain atom
+   (the 732 sensitivity claimed here was wrong; corrected r6:
+   pantheon-sideload is joint-plain, suse-prime also directly
+   Recommends nvidia_driver).
 4. Taxonomy lumped modalias/packageand triggers into "namespace".
    Split: modalias 8,015/121, packageand 263/240, namespace 80/49,
    paren-capability 58/54 (atoms/declarants).
@@ -86,7 +87,8 @@ r4 review corrections (2026-12-29, estimand/headline unchanged):
    cleaned), not a sensitivity subtraction. The 634/15,746 figure
    is withdrawn; 99 only-droplist declarants are a confirmed-rot
    subset of the 733 upper bound, kinit included in pilot 4/36.
-2. cupy category: GPU-optional Suggests, unresolved external-CUDA
+2. cupy category: GPU-optional weak deps (field split corrected
+   r5: 4 Suggests + 4 Recommends), unresolved external-CUDA
    category; excluding cupy-only declarants census 727/15,746,
    pilot 3/36 (uproot retains dead hist).
 3. Wilson intervals labelled 95% everywhere (genuine_wilson_95).
@@ -124,3 +126,32 @@ estimand/headline unchanged):
    gate does not fire here (frame 3.14.11), not "may not fire".
    Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
    Tests 57.
+
+r6 review corrections (2026-12-29, estimand/headline unchanged):
+1. Comparator leaks: comparator-like residue (==, <>, !, ~>, split
+   > =, attached ==1/>=1 after an operator, foo>=1<2, foo<>bar)
+   fails closed and neither the residue nor the stranded
+   atom/version token after it (or a juxtaposed atom after a
+   stripped version constraint) leaks as a dead plain atom. A real
+   dead atom before the residue is kept; foo >=1.0 / (foo)>=1.0
+   are valid version constraints. Zero occurrences in frame.
+2. cupy docs grep: historical r4 wording "GPU-optional Suggests"
+   annotated with the r5 field split (4 Suggests + 4 Recommends:
+   awkward/pyqtgraph Recommend, dask-image/uproot Suggest);
+   verify.py now greps docs for the split and stale phrases.
+3. Masked suse-prime/pantheon: the 732/15,746 sensitivity is
+   withdrawn. pantheon-sideload is joint-plain (both atoms dead,
+   jointly pivotal); suse-prime's Supplements entry is
+   non-plain-masked but it also directly Recommends
+   nvidia_driver, so no declarant is genuine only via a
+   non-plain-masked entry (masked_genuine now splits
+   joint_plain_entries=1, nonplain_masked_entries=1,
+   declarants_only_nonplain_masked=0).
+4. Conditional OR-branch regression: minimal-subset masking
+   replaces the r5 per-atom test, which masked every dead OR
+   alternative by assuming all other dead atoms live.
+   (dead or dead2) if/unless/else counts both; (dead or foo)
+   still masked; (dead or modalias(x)) masked, (dead and
+   modalias(x)) counts dead. Census conditional unchanged (4).
+   Headline unchanged: pilot 4/36, main 7/240, census 733/15,746.
+   Tests 59.

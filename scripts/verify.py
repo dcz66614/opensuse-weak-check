@@ -109,6 +109,15 @@ ck('masked genuine 2/1498, 1 declarant',
     r['masked_genuine']['genuine_entries'],
     r['masked_genuine']['declarants_only_no_single_pivotal'])
    == (2, 1498, 1))
+# r6: pantheon joint-plain vs suse-prime non-plain-masked; suse-prime
+# also directly Recommends nvidia_driver, so no 732 sensitivity.
+ck('masked split joint/nonplain 1/1, only-nonplain 0',
+   (r['masked_genuine']['joint_plain_entries'],
+    r['masked_genuine']['nonplain_masked_entries'],
+    r['masked_genuine']['declarants_only_nonplain_masked'])
+   == (1, 1, 0)
+   and [e[0] for e in r['masked_genuine']['examples']]
+   == ['pantheon-sideload', 'suse-prime'])
 ck('cluster shared atoms 126', r['cluster']['atoms_shared_by_2plus_declarants'] == 126)
 ck('cluster all-shared declarants 238',
    r['cluster']['declarants_whose_atoms_all_shared'] == 238)
@@ -204,15 +213,31 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
 for doc, needles in {
         'RESULTS.md': ('408/3,144', '291/6,204', '3/468', '54/6,565',
                        '8,015', 'this-is-only-for-build-envs', 'kinit',
-                       'Wilson', 'cluster'),
+                       'Wilson', 'cluster', '4 Suggests', '4 Recommends',
+                       'pantheon-sideload', 'suse-prime',
+                       'directly Recommends nvidia_driver'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
-                      'this-is-only-for-build-envs', 'kinit', 'cluster'),
+                      'this-is-only-for-build-envs', 'kinit', 'cluster',
+                      '4 Suggests and 4 Recommends', 'pantheon-sideload'),
+        'BRIEF.md': ('4 Suggests', '4 Recommends'),
         'TAXONOMY_AUDIT.md': ('8,015', '263', '139', 'weakremover',
-                              'patterns', 'cupy', 'sphinx', '32bit'),
+                              'patterns', 'cupy', 'sphinx', '32bit',
+                              '4 Suggests + 4 Recommends',
+                              'pantheon-sideload', 'suse-prime'),
         }.items():
     text = open(os.path.join(ROOT, doc)).read()
     for needle in needles:
         ck(f'{doc} contains {needle}', needle in text)
+
+
+for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
+            'TAXONOMY_AUDIT.md'):
+    text = open(os.path.join(ROOT, doc)).read()
+    for stale in ('GPU-optional Suggests', 'GPU-optional, Suggests',
+                  'masked alternatives excluded per atom',
+                  'per-atom masking', 'genuine only\nthat way',
+                  'a 732/15,746 sensitivity.'):
+        ck(f'{doc} no stale wording {stale!r}', stale not in text)
 
 failed = [n for n, ok in checks if not ok]
 print(f"verify {len(checks) - len(failed)}/{len(checks)}")

@@ -30,9 +30,12 @@ confirmed-rot declarants inside the 733 upper bound, not a
 subtraction),
 external-repo (Packman
 fully explains 14/733), other-product (openSUSE-repos-Aeon/Kalpa),
-conditional/version-gated (below), hardware-triggered masked
-(suse-prime modalias + nvidia_driver version marker; 1 of 733
-genuine declarants has no single pivotal dead plain atom).
+conditional/version-gated (below), joint-plain masked
+(pantheon-sideload: pantheon-appcenter + pantheon-session both
+dead, jointly pivotal) and hardware-triggered non-plain-masked
+(suse-prime modalias + nvidia_driver version marker, but suse-prime
+also directly Recommends nvidia_driver; no declarant is genuine
+only via a non-plain-masked entry, 732 sensitivity withdrawn).
 Named categories (distinct/occurrences/declarants any/only):
 cupy 2/8/8/6 (GPU-optional, 4 Suggests + 4 Recommends,
 unresolved external-CUDA
@@ -43,7 +46,8 @@ python3-Sphinx exists); -32bit 246/259/26/24 (patterns-*-32bit
 bundles inflate atoms). Patterns: 70/149 eligible genuine, 507
 atoms; non-pattern genuine 663/15,597.
 Conditional rot (satisfiable if/unless/else entries with dead plain
-triggered target, masked alternatives excluded per atom): 4 census
+triggered target, live-masked alternatives excluded by
+minimal-subset check; dead OR alternatives count): 4 census
 declarants, 5 atoms (appmenu-gtk2-module, appmenu-gtk3-module,
 libcontainers-policy-openSUSE, python314-backports.zstd,
 system-group-trusted), 0 in pilot/main; none in Packman.

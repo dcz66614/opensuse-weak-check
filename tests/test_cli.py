@@ -277,7 +277,8 @@ class EvalTest(unittest.TestCase):
             self.assertFalse(any(is_plain(a) and a[0].isdigit()
                                  for a in dead), expr)
         self.assertEqual(eval_expr('deadpkg >=', U)[1], ['deadpkg'])
-        self.assertEqual(eval_expr('>= foo', U)[2], ['foo'])
+        # r6: stranded atom after residue is excluded entirely.
+        self.assertEqual(eval_expr('>= foo', U)[2], [])
 
     def test_r5_conditional_masked_per_atom(self):
         # Masked dead inside unsat branch excluded; joint dead count.
@@ -287,6 +288,48 @@ class EvalTest(unittest.TestCase):
             '((deadpkg and dead2) if bar)', U), ['deadpkg', 'dead2'])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg or foo) and modalias(x)) if bar', U), [])
+
+    def test_r6_comparator_residue_no_leaks(self):
+        # Comparator-like residue (==, <>, !, ~>, split > =, attached
+        # residue) fails closed; the stranded atom/version after it
+        # and juxtaposed atoms never leak as dead plain atoms. A real
+        # dead atom before the residue is kept.
+        for expr in ('>= deadpkg', 'foo > = deadpkg', 'foo >= >= deadpkg',
+                     'foo == 1', 'foo == deadpkg', 'foo <> 1',
+                     'foo ! = 1', 'foo ~> 1', 'foo ===1', 'foo >>=1',
+                     'foo<>deadpkg', 'foo >= (1)',
+                     'foo >= (deadpkg and bar)', 'foo >=1 deadpkg',
+                     'foo >= 1 deadpkg', 'foo deadpkg'):
+            sat, dead, live = eval_expr(expr, U)
+            self.assertFalse(sat, expr)
+            self.assertEqual(dead, [], expr)
+        self.assertEqual(eval_expr('deadpkg>=1<2', U)[1], ['deadpkg'])
+        self.assertEqual(eval_expr('foo>=1<2', U)[2], ['foo'])
+        # Attached comparator+version after an atom is valid.
+        for expr in ('foo >=1.0', '(foo)>=1.0', 'foo >=1.0 and bar'):
+            self.assertTrue(self.sat(expr), expr)
+
+    def test_r6_conditional_or_branch_counts_both(self):
+        # Regression: r5 per-atom masking assumed all other dead
+        # atoms live, so (dead or dead2) counted neither. Minimal
+        # subsets count both OR alternatives and both AND atoms,
+        # while a live alternative still masks.
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or dead2) if foo)', U), ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or dead2) and bar) if baz', U),
+            ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or dead2) unless foo)', U), ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or dead2) if foo else bar)', U),
+            ['deadpkg', 'dead2'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or foo) if bar)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or modalias(x)) if foo)', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg and modalias(x)) if foo)', U), ['deadpkg'])
 
 
 class KindTest(unittest.TestCase):

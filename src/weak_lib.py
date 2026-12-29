@@ -33,9 +33,9 @@ target silently never arrives when the condition holds. Reported
 separately via conditional_dead_plain(), not folded into the
 preregistered unsatisfiable-entry headline. r2: a dead plain atom
 masked by a live alternative in the same branch (`(dead or foo) if
-bar`) is not conditional rot -- the branch must itself be
-unsatisfiable with dead atoms false. Version constraints may also be
-written unspaced (`foo>=1.0`); comparator+version is stripped either
+bar`) is not conditional rot; dead OR alternatives with no live
+cover count both (minimal-subset check, r6). Version
+constraints may also be written unspaced (`foo>=1.0`); comparator+version is stripped either
 way (versions ignored for existence), so a version marker never
 becomes part of a dead plain atom.
 
@@ -53,9 +53,21 @@ r5 fail-closed hardening: every expression goes through the parser
 fail closed); a leading/operator-adjacent spaced comparator never
 eats the following atom; comparator residue (bare spaced comparator,
 double unspaced comparator) is malformed, fails closed, and is never
-reported as a dead plain atom. Conditional masked check is per-atom:
-a dead plain atom masked by a live alternative inside an otherwise
-unsatisfiable branch does not count, while jointly dead atoms do.
+reported as a dead plain atom.
+
+r6: comparator-like residue also covers ==, <>, !, ~>, split
+comparators (> =), attached residue (>=1 after an operator, ==1,
+foo>=1<2, foo<>bar) and the stranded atom/version token after any
+residue; none of those leak as dead plain atoms, and a juxtaposed
+atom after a stripped version constraint is likewise stranded.
+Conditional masked check uses minimal plain subsets: a dead plain
+atom counts iff it belongs to some minimal set of dead plain atoms
+whose revival (with non-plain dead atoms free, since modalias/
+namespace/file atoms may resolve in the solver) makes the triggered
+branch satisfiable. That keeps (dead or foo) masked, while
+(dead or dead2) and (dead and dead2) both count both atoms; the
+r5 per-atom test wrongly masked every OR alternative by assuming
+all other dead atoms live at once.
 """
 import re
 
@@ -64,30 +76,44 @@ COMPARATORS = {'>=', '<=', '!=', '>', '<', '='}
 _TOKEN_RE = re.compile(r'\(|\)|[^\s()]+(?:\([^()]*\)[^\s()]*)*')
 
 
-def _strip_unspaced_version(tok):
-    """Strip an unspaced version constraint (foo>=1.0) only when the
+_VALID_ATTACHED = re.compile(r'^(?:>=|<=|!=|>|<|=)[^<>=]*$')
+_COMPARATOR_LIKE = re.compile(r'^[<>=!~]+(?:[^<>=!~].*)?$')
+
+
+def _is_comparator_like(tok):
+    """Standalone comparator/residue token: >=, ==, <>, !, ~>, >=1,
+    ==1. A comparator inside capability parentheses is not depth 0
+    and never reaches here as a standalone token."""
+    return bool(_COMPARATOR_LIKE.match(tok)) and (
+        any(c in tok for c in '<>=') or tok in ('!', '~'))
+
+
+def _split_unspaced_version(tok):
+    """Split an unspaced version constraint (foo>=1.0) only when the
     comparator sits at parenthesis depth 0 after a non-empty atom.
     Capability atoms containing a comparator inside parentheses
-    (foo(bar>=1), modalias(...)) are single atoms, never truncated."""
+    (foo(bar>=1), modalias(...)) are single atoms, never truncated.
+    A valid single comparator (empty or non-numeric RHS included,
+    foo>= / foo=de) is stripped; invalid residue (foo>=1<2,
+    foo==1, foo<>bar) stays as a separate residue token after the
+    atom, so the atom is kept and the residue fails closed without
+    leaking a dead plain atom."""
     depth = 0
     for i, ch in enumerate(tok):
         if ch == '(':
             depth += 1
         elif ch == ')':
             depth -= 1
-        elif depth == 0:
-            for comp in ('>=', '<=', '!=', '=', '>', '<'):
-                if tok.startswith(comp, i):
-                    if i == 0:
-                        return tok  # residue, no atom: malformed
-                    rhs = tok[i + len(comp):]
-                    if any(c in rhs for c in '<>='):
-                        return tok  # double comparator residue
-                    # Depth-0 comparator is never part of a package
-                    # name: strip it with any RHS, including empty
-                    # (foo>=) or non-numeric (foo=de) version text.
-                    return tok[:i]
-    return tok
+        elif depth == 0 and (ch in '<>='
+                             or (ch == '!' and tok[i + 1:i + 2] == '=')
+                             or (ch == '~' and tok[i + 1:i + 2] == '>')):
+            if i == 0:
+                return [tok]  # standalone residue, handled by caller
+            rest = tok[i:]
+            if _VALID_ATTACHED.match(rest):
+                return [tok[:i]]
+            return [tok[:i], rest]
+    return [tok]
 
 
 def parts_of(expr):
@@ -98,24 +124,36 @@ def parts_of(expr):
     out = []
     i = 0
     while i < len(toks):
-        if toks[i] in COMPARATORS:
+        tok = toks[i]
+        prev_atom = bool(out) and out[-1] not in OPS \
+            and out[-1] != '(' and not _is_comparator_like(out[-1])
+        if tok in COMPARATORS:
             # Strip comparator+version only after an atom/')' and
             # only if a version token (numeric or named, e.g.
             # pattern() = x11) follows. A leading, operator-adjacent,
             # bare or trailing comparator (>= foo, foo >=, foo >= and
             # bar) stays as residue, so the parser fails closed
             # instead of the comparator eating the next operator/atom.
-            if (out and out[-1] not in OPS and out[-1] != '('
-                    and out[-1] not in COMPARATORS
+            if (prev_atom
                     and i + 1 < len(toks) and toks[i + 1] not in OPS
                     and toks[i + 1] not in ('(', ')')
-                    and toks[i + 1] not in COMPARATORS):
+                    and not _is_comparator_like(toks[i + 1])):
                 i += 2
                 continue
-            out.append(toks[i])
+            out.append(tok)
             i += 1
             continue
-        out.append(_strip_unspaced_version(toks[i]))
+        if _is_comparator_like(tok):
+            # Attached comparator+version after an atom (foo >=1.0)
+            # is a valid version constraint; anything else (==, <>,
+            # !, ~>, leading >=1) is residue.
+            if prev_atom and _VALID_ATTACHED.match(tok) and len(tok) > 1:
+                i += 1
+                continue
+            out.append(tok)
+            i += 1
+            continue
+        out.extend(_split_unspaced_version(tok))
         i += 1
     return out
 
@@ -283,18 +321,58 @@ def _can_be(node, universe, value, extra_live=frozenset()):
 
 
 def _has_comparator_residue(parts):
+    return any(_is_comparator_like(tok) for tok in parts)
+
+
+def _atoms_of_parts(parts):
+    """Atoms in target position only. Comparator residue and the
+    stranded token/group after it (a version token, or an atom the
+    residue would otherwise leak as dead plain, e.g. >= deadpkg,
+    foo == deadpkg, foo > = deadpkg, foo >= (1)) are excluded, as
+    is a juxtaposed atom after an atom/')' with no operator
+    (foo >=1 deadpkg, foo deadpkg): malformed expressions fail
+    closed for satisfiability without manufacturing genuine atoms.
+    A real dead atom before the residue (deadpkg >=, deadpkg>=1<2)
+    is kept."""
+    atoms = []
+    prev = None
+    stranded = False
+    skip_depth = 0
     for tok in parts:
-        if tok in COMPARATORS:
-            return True
-        depth = 0
-        for ch in tok:
-            if ch == '(':
-                depth += 1
-            elif ch == ')':
-                depth -= 1
-            elif depth == 0 and ch in '<>=':
-                return True
-    return False
+        if skip_depth:
+            if tok == '(':
+                skip_depth += 1
+            elif tok == ')':
+                skip_depth -= 1
+                if not skip_depth:
+                    prev = ')'
+            continue
+        if _is_comparator_like(tok):
+            stranded = True
+            prev = 'residue'
+            continue
+        if tok in OPS:
+            stranded = False
+            prev = 'op'
+            continue
+        if tok == '(':
+            if stranded:
+                skip_depth = 1
+                stranded = False
+            else:
+                prev = '('
+            continue
+        if tok == ')':
+            stranded = False
+            prev = ')'
+            continue
+        if stranded or prev in ('atom', ')'):
+            stranded = False
+            prev = 'stranded'
+            continue
+        atoms.append(tok)
+        prev = 'atom'
+    return atoms
 
 
 def eval_expr(expr, universe, extra_live=frozenset()):
@@ -303,14 +381,7 @@ def eval_expr(expr, universe, extra_live=frozenset()):
     if expr in universe or expr in extra_live:
         return True, [], [expr]
     parts = parts_of(expr)
-    atoms = [p for i, p in enumerate(parts)
-             if p not in OPS and p not in ('(', ')')
-             and p not in COMPARATORS
-             and not _has_comparator_residue([p])
-             # Version token stranded after comparator residue
-             # (foo >= >= 1) is residue, not a dead plain atom.
-             and not (i and parts[i - 1] in COMPARATORS
-                      and p[0].isdigit())]
+    atoms = _atoms_of_parts(parts)
     live = [a for a in atoms if a in universe or a in extra_live]
     dead = [a for a in atoms if a not in universe and a not in extra_live]
     if _has_comparator_residue(parts):
@@ -347,20 +418,52 @@ def conditional_dead_plain(expr, universe):
     out = []
 
     def collect(branch):
-        # Masked dead atoms do not count, per atom: a is masked if
-        # the branch is satisfiable with a dead and every other dead
-        # atom live (a live alternative covers it, e.g. the dead in
-        # ((dead or foo) and dead2) if bar). Jointly dead atoms
-        # ((dead and dead2) if bar) are not masked and both count.
-        if _can_be(branch, universe, True):
+        # Minimal-subset masked check (r6): a dead plain atom counts
+        # iff it belongs to some minimal set of dead plain atoms
+        # whose revival makes the branch satisfiable, with non-plain
+        # dead atoms free (modalias/namespace/file/soname may resolve
+        # in the solver, so (dead or modalias(x)) is not rot but
+        # (dead and modalias(x)) is). (dead or foo) is masked by the
+        # live alternative; (dead or dead2) counts both, as does
+        # (dead and dead2); ((dead or foo) and dead2) counts dead2
+        # only. The r5 per-atom test assumed every other dead atom
+        # live at once and masked all OR alternatives.
+        plain = [a for a in dict.fromkeys(_atoms(branch))
+                 if a not in universe and is_plain(a)]
+        if not plain:
             return
-        dead_atoms = {a for a in _atoms(branch) if a not in universe}
-        for a in dict.fromkeys(_atoms(branch)):
-            if a in universe or not is_plain(a):
-                continue
-            if not _can_be(branch, universe, True,
-                           extra_live=dead_atoms - {a}):
-                out.append(a)
+        nonplain_dead = {a for a in _atoms(branch)
+                         if a not in universe and not is_plain(a)}
+        if _can_be(branch, universe, True, extra_live=nonplain_dead):
+            return
+        plain_set = set(plain)
+        variables = plain + [a for a in dict.fromkeys(_atoms(branch))
+                             if a not in plain_set]
+        minimal = []
+        env = {}
+
+        def search(i):
+            true_plain = {a for a in plain if env.get(a) is True}
+            if any(m <= true_plain for m in minimal):
+                return
+            v = _eval3(branch, env)
+            if v is True:
+                if true_plain:
+                    minimal[:] = [m for m in minimal
+                                  if not true_plain < m]
+                    minimal.append(true_plain)
+                return
+            if v is False or i == len(variables):
+                return
+            a = variables[i]
+            for bit in (True, False):
+                env[a] = bit
+                search(i + 1)
+                del env[a]
+
+        search(0)
+        out.extend(a for a in plain
+                   if any(a in m for m in minimal))
 
     def visit(node):
         kind = node[0]
