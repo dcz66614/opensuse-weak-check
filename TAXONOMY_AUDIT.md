@@ -13,9 +13,9 @@ product(openSUSE), user(nobody)-32bit), ordinary capability
 namespaces, not triggers. Genuine counts only dead plain names
 (733/15,746 census, 4/36 pilot, 7/240 main): an upper bound on
 unintentional plain-name rot, a lower bound on all dead-name rot;
-strict 692 is the direct non-rich subset. Python flavor-split:
-260/733 genuine declarants are python313-/314- flavor copies
-(382 atoms, 490 occurrences; deduped 599 declarant names), so the
+strict 691 is the direct non-rich subset. Python flavor-split:
+262/733 genuine declarants are python313-/314- flavor copies
+(380 atoms, 492 occurrences; deduped 603 declarant names), so the
 declarant rate double-counts flavor pairs.
 file/capability/soname dead atoms are F but not genuine because
 primary metadata does not enumerate every file/capability. The
@@ -73,4 +73,4 @@ External audit: 16/1,202 distinct genuine dead atoms in Packman,
 14/733 declarants fully explained, sensitivity 719/15,746.
 Examples in summary.json; audit in EXTERNAL_AUDIT.json.
 
-Census: F 1,173/15,746, genuine 733/15,746, strict 692/15,746.
+Census: F 1,173/15,746, genuine 733/15,746, strict 691/15,746.

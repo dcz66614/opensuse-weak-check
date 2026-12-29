@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r10 review corrections
+NO-GO 2/36, which explicitly required this). r1-r11 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -13,7 +13,7 @@ Framing: "genuine" is a dead plain name against the default
 oss+non-oss universe. It is an upper bound on unintentional
 plain-name rot and simultaneously a lower bound on all dead-name
 rot (plain names only; file/capability/soname rot and conditional
-rot are additional). Strict (692/15,746) is the subset whose dead
+rot are additional). Strict (691/15,746) is the subset whose dead
 plain atom is a direct non-rich entry (one plain atom, optionally
 version-constrained); genuine-minus-strict is rich-entry rot, not
 a different estimand.
@@ -96,7 +96,7 @@ file/soname/namespace triggers are not reachable.
   xfce4-session->xfce4-session-doc, python314-photutils->python314-rasterio,
   suse-xsl-stylesheets->agfa-fonts.
 - Census (exploratory): F 1,173/15,746 (7.4%), genuine 733/15,746
-  (4.7%), strict 692/15,746 (4.4%), conditional 4/15,746,
+  (4.7%), strict 691/15,746 (4.4%), conditional 4/15,746,
   genuine-or-conditional 737/15,746.
 - Wilson 95% caveat (cluster): intervals treat declarants as independent.
   They are not: declarants cluster on shared dead atoms and source
@@ -125,7 +125,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 64/64 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 66/66 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -164,11 +164,12 @@ by patterns-*-32bit meta-bundles. Patterns declarants overall:
 70/149 eligible patterns are genuine with 507 dead plain atoms;
 excluding patterns, genuine is 663/15,597 non-pattern declarants
 (4.3%), so patterns inflate atom counts, not the declarant rate.
-Python flavor-split caveat (r10): 260/733 genuine declarants are
-python313-/python314- flavor copies (382 distinct dead flavor
-atoms, 490 occurrences; the same missing flavor target counted
+Python flavor-split caveat (r10): 262/733 genuine declarants are
+python313-/python314- flavor copies (380 distinct dead flavor
+atoms, 492 occurrences; the same missing flavor target counted
 once per flavor declarant). Deduping flavor in declarant names
-gives 599 distinct genuine declarant names vs 733 declarants, so
+gives 603 distinct genuine declarant names vs 733 declarants
+(eligible denominator likewise deduped: 15,073 vs 15,746), so
 the declarant rate double-counts flavor pairs; pilot/main flavor
 cases (cupy/hist, dataclasses/rasterio) are the same phenomenon
 in miniature. Headline stays declarant-based (frozen).
@@ -231,7 +232,7 @@ exclusion; genuine is an upper bound on unintentional plain-name
 rot and a lower bound on all dead-name rot (conditional and
 dead-component packageand trigger rot additional); Wilson 95%
 intervals ignore clustering and python flavor-split double
-counting (260/733, deduped 599 names); Tumbleweed rolling
+counting (262/733, deduped 603 names); Tumbleweed rolling
 snapshot, not Leap; static resolvability, not measured install
 impact.
 

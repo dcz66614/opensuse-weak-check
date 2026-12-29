@@ -643,13 +643,38 @@ def conditional_dead_plain(expr, universe):
         if not plain:
             return
         plain_set = set(plain)
-        context = [(node, want) for node, want, origin in context
+        # r11: a sibling conditional whose branch contains any
+        # dead plain atom is a co-requirement, not a masking
+        # alternative: ((dead1 if foo) and (dead2 if foo)) counts
+        # both (the sibling is satisfied by reviving dead2, or by
+        # the trigger not firing -- neither masks dead1 when foo
+        # fires). A sibling whose branch is negated, e.g.
+        # (not deadpkg or not foo), is kept and still masks.
+        def _sibling_co_requirement(node):
+            imp = _as_implies(node)
+            branch = imp[1] if imp else (
+                node[2] if node[0] == 'implies' else
+                node[1] if node[0] == 'unless' else None)
+            if branch is None:
+                return False
+            # positive dead plain atoms only: walk without
+            # descending into `not`.
+            stack = [branch]
+            while stack:
+                n = stack.pop()
+                if n[0] == 'atom':
+                    if n[1] not in universe and is_plain(n[1]):
+                        return True
+                elif n[0] != 'not':
+                    stack.extend(n[1:])
+            return False
+        context = [(node, want, origin) for node, want, origin in context
                    if not (origin == 'sibling'
-                           and _cond_branch_atoms(node) & plain_set)]
-        context_atoms = {a for node, _ in context
+                           and _sibling_co_requirement(node))]
+        context_atoms = {a for node, _, _ in context
                          for a in _atoms(node)}
         all_atoms = list(dict.fromkeys(
-            _atoms(branch) + [a for node, _ in context
+            _atoms(branch) + [a for node, _, _ in context
                               for a in _atoms(node)]))
 
         def reachable(a):
@@ -667,7 +692,11 @@ def conditional_dead_plain(expr, universe):
         # Variables: revival bits for branch plain atoms, plus one
         # shared bit per live / reachable non-plain atom. Other
         # dead plain atoms are False in both assignments.
+        trigger_atoms = {a for node, _, origin in context
+                         if origin == 'trigger'
+                         for a in _atoms(node)}
         shared = []
+        available = []
         for a in all_atoms:
             if a in plain_set:
                 continue
@@ -675,7 +704,15 @@ def conditional_dead_plain(expr, universe):
                 continue
             if a not in universe and not reachable(a):
                 continue  # dead non-native/unreachable atom: False
-            shared.append(a)
+            if a in trigger_atoms or a not in universe:
+                shared.append(a)
+            else:
+                # r11: a live atom outside trigger position is
+                # available to install, so it masks in every
+                # writing: ((dead if foo) or bar) and
+                # (dead or bar or not foo) agree (both masked by
+                # bar), instead of forcing the sibling False.
+                available.append(a)
         variables = plain + shared
         minimal = []
         assign = {}
@@ -686,6 +723,8 @@ def conditional_dead_plain(expr, universe):
                 if a in plain_set:
                     reality[a] = False
                     revival[a] = assign.get(a)
+                elif a in available:
+                    reality[a] = revival[a] = True
                 elif a in assign:
                     reality[a] = revival[a] = assign[a]
                 elif a not in universe and a not in shared:
@@ -704,7 +743,7 @@ def conditional_dead_plain(expr, universe):
         def masked(i):
             reality, _ = envs()
             bad, done = decided(reality,
-                                [(branch, True)] + list(context))
+                                [(branch, True)] + [(n, w) for n, w, _ in context])
             if done:
                 return True
             if bad or i == len(shared):
@@ -727,9 +766,9 @@ def conditional_dead_plain(expr, universe):
             if any(m <= true_plain for m in minimal):
                 return
             reality, revival = envs()
-            bad_r, done_r = decided(reality, list(context))
+            bad_r, done_r = decided(reality, [(n, w) for n, w, o in context if o == 'trigger'])
             bad_v, done_v = decided(
-                revival, [(branch, True)] + list(context))
+                revival, [(branch, True)] + [(n, w) for n, w, _ in context])
             if bad_r or bad_v:
                 return
             if done_r and done_v:

@@ -10,7 +10,7 @@ unintentional rot; see RESULTS.md for category sensitivities.
 Pilot genuine-F **4/36** (Wilson 95% 4.4-25.3%; kinit is on the
 release weakremover droplist — a confirmed stale reference, not an
 exclusion), main genuine-F **7/240** (Wilson 95% 1.4-5.9%),
-census genuine **733/15,746 (4.7%)**, strict 692/15,746,
+census genuine **733/15,746 (4.7%)**, strict 691/15,746,
 raw F 1,173/15,746. Per-field genuine declarants: Recommends
 408/3,144 (13.0%), Suggests 291/6,204, Enhances 3/468,
 Supplements 54/6,565. Hard-Requires plain-name dead census
@@ -21,7 +21,7 @@ dead-component/never-fire) Supplements triggers are solver-native
 and excluded from genuine. Genuine is an upper bound on
 unintentional plain-name rot, a lower bound on all dead-name rot;
 strict is its direct non-rich subset. Python flavor-split:
-260/733 genuine declarants are flavor copies (deduped 599 names).
+262/733 genuine declarants are flavor copies (deduped 603 names).
 
 Run: `python3 src/opensuse_weak_check.py raw`
 Verify: `python3 scripts/verify.py` · Tests:

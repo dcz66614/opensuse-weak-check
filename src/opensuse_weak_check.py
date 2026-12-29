@@ -21,6 +21,20 @@ NS = {'c': 'http://linux.duke.edu/metadata/common',
 FIELDS = ['recommends', 'suggests', 'enhances', 'supplements']
 
 
+def is_strict_token(tok):
+    """Strict = direct non-rich entry: one plain atom, optionally
+    with a version constraint (r10). Malformed comparator residue
+    (dead>=, dead>=!1, dead<>1, dead==1, dead~>1) and macro
+    literals (python3%{_pyalt}) fail closed (r11): the old regex
+    absorbed residue into the atom name and is_plain() waved it
+    through. Census strict 692 -> 691 (the macro literal)."""
+    m = re.fullmatch(
+        r'([A-Za-z0-9][A-Za-z0-9._+\-]*)'
+        r'(?:\s*(?:>=|<=|!=|>|<|=)\s*'
+        r'[A-Za-z0-9][A-Za-z0-9._+\-:]*)?', tok)
+    return bool(m) and is_plain(m.group(1))
+
+
 def load(raw_dir):
     pkgs = []
     for repo in ['oss', 'nonoss']:
@@ -68,15 +82,6 @@ def analyze(raw_dir):
             best[k] = p
     elig = [p for p in best.values() if any(p[f] for f in FIELDS)]
 
-    def is_strict_token(tok):
-        # r10: strict = direct non-rich entry: one plain atom,
-        # optionally with a version constraint. Rich operators
-        # (and/or/if/unless/without/not, parentheses, capability
-        # atoms) are never strict, even when the old substring
-        # test missed them (dead without foo, not dead).
-        m = re.fullmatch(
-            r'([^\s()]+?)(?:\s*(?:>=|<=|!=|>|<|=)\s*[^\s()]+)?', tok)
-        return bool(m) and is_plain(m.group(1))
 
     def classify(p):
         de = []
@@ -350,12 +355,27 @@ def analyze(raw_dir):
     # same missing flavor target is counted once per flavor
     # declarant. Deduping flavor in declarant names bounds the
     # double count (headline stays declarant-based, frozen).
-    flavor = category(lambda a: bool(re.match(r'python3\d+-', a)))
+    # r11: flavor copies are a declarant-name property, not a
+    # dead-atom property. The r10 audit filtered dead atoms
+    # (260 declarants with a python-flavor dead atom) while the
+    # docs claimed 260/733 declarants ARE flavor copies; the
+    # declarant-name count is 262 python313-/314- declarants.
+    # Denominator is flavor-deduped too, so the deduped rate
+    # compares like with like.
+    flavor_decl = [(n, ats) for n, ats in genuine_decl_atoms
+                   if re.match(r'python31[34]-', n)]
+    flavor_atoms = {a for _n, ats in flavor_decl for a in ats}
     audits['python_flavor'] = dict(
-        **flavor,
+        distinct_atoms=len(flavor_atoms),
+        occurrences=sum(genuine_atoms[a] for a in flavor_atoms),
+        declarants_any=len(flavor_decl),
+        declarants_only=len(flavor_decl),
         genuine_declarants_flavor_deduped=len({
-            re.sub(r'python3\d+', 'python3XX', n)
+            re.sub(r'python31[34]', 'python3XX', n)
             for n, _ats in genuine_decl_atoms}),
+        eligible_flavor_deduped=len({
+            re.sub(r'python31[34]', 'python3XX', p['name'])
+            for p in elig}),
         genuine_declarants=len(genuine_decl_atoms))
     # Confirmed-rot subset, not a sensitivity subtraction (r4).
     audits['weakremover_droplist'][

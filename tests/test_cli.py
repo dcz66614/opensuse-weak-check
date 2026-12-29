@@ -7,6 +7,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
+from opensuse_weak_check import is_strict_token  # noqa: E402
 from weak_lib import (eval_expr, atom_kind, is_plain,  # noqa: E402
                       conditional_dead_plain, parts_of,
                       packageand_components)
@@ -375,8 +376,11 @@ class EvalTest(unittest.TestCase):
             '((deadpkg if foo) and not foo)', U), [])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg if foo) or foo)', U), [])
+        # r11: live OR sibling bar is available to install and
+        # masks in every writing (OR-associativity invariance:
+        # (deadpkg or bar or not foo) agrees).
         self.assertEqual(conditional_dead_plain(
-            '((deadpkg if foo) or bar)', U), ['deadpkg'])
+            '((deadpkg if foo) or bar)', U), [])
         # Negated / condition-position dead atoms are not targets.
         self.assertEqual(conditional_dead_plain(
             '(not (deadpkg if foo))', U), [])
@@ -432,7 +436,7 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(conditional_dead_plain(
             '(deadpkg if (foo or not foo))', U), [])
         self.assertEqual(conditional_dead_plain(
-            '((deadpkg if (foo or not foo)) or bar)', U), ['deadpkg'])
+            '((deadpkg if (foo or not foo)) or bar)', U), [])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg if not deadpkg) or foo)', U), [])
         self.assertEqual(conditional_dead_plain(
@@ -501,6 +505,37 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(conditional_dead_plain(
             '((deadpkg or packageand(foo:baz)) if bar)', U), [])
 
+
+    def test_r11_conditional_conjunction_associativity(self):
+        # Same-trigger conjunction counts both targets.
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 if foo) and (dead2 if foo))', U),
+            ['dead1', 'dead2'])
+        # OR writings agree: live sibling masks.
+        for expr in ('((deadpkg if foo) or bar)',
+                     '(deadpkg or bar or not foo)',
+                     '((deadpkg or bar) or not foo)',
+                     'not (foo and not deadpkg and not bar)'):
+            self.assertEqual(conditional_dead_plain(expr, U), [], expr)
+        # AND writings agree.
+        for expr in ('((deadpkg if foo) and bar)',
+                     '(bar and (not foo or deadpkg))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        # Tautology trigger alone is headline-unsat, not conditional.
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if (foo or not foo))', U), [])
+
+    def test_r11_is_strict_fail_closed(self):
+        for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
+                    'python314-cupy'):
+            self.assertTrue(is_strict_token(tok), tok)
+        for tok in ('deadpkg>=', 'deadpkg >=', 'deadpkg>=!1',
+                    'deadpkg<>1', 'deadpkg==1', 'deadpkg~>1',
+                    'python3%{_pyalt}', '(deadpkg or foo)',
+                    'deadpkg without foo', 'not deadpkg',
+                    'perl(Foo::Bar)'):
+            self.assertFalse(is_strict_token(tok), tok)
 
 class KindTest(unittest.TestCase):
     def test_plain(self):

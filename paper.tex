@@ -14,7 +14,7 @@ Provides; 15,746 eligible declarants), a preregistered pilot found
 genuine dead plain names in 4/36 declarants (11.1\%, Wilson 95\%
 4.4--25.3\%), a disjoint main sample in 7/240 (2.9\%, Wilson 95\%
 1.4--5.9\%), and the full census in 733/15,746 (4.7\%; strict
-692/15,746; raw F 1,173/15,746; census is the full frame, exact
+691/15,746; raw F 1,173/15,746; census is the full frame, exact
 for this snapshot, no interval). Wilson 95\% intervals ignore clustering
 on shared dead atoms and understate generalisation uncertainty. Genuine dead names
 concentrate in the forward fields: Recommends 408/3,144 declarants
@@ -34,8 +34,8 @@ packageand 263 trigger entries, 212 with every component live and
 51 dead-component/never-fire) are excluded from the genuine
 estimand by design. The genuine rate is an upper bound on
 unintentional plain-name rot and a lower bound on all dead-name
-rot; 260/733 genuine declarants are python flavor copies
-(deduped 599 names), so the declarant rate double-counts pairs.
+rot; 262/733 genuine declarants are python flavor copies
+(deduped 603 names), so the declarant rate double-counts pairs.
 \end{abstract}
 
 \section{Introduction}
@@ -142,7 +142,7 @@ Sample & $n$ & F & Genuine & Strict \\
 \hline
 Pilot & 36 & 7 & 4 (11.1\%, Wilson 95\% 4.4--25.3\%) & 4 \\
 Main & 240 & 11 & 7 (2.9\%, Wilson 95\% 1.4--5.9\%) & 7 \\
-Census & 15,746 & 1,173 (7.4\%) & 733 (4.7\%) & 692 (4.4\%) \\
+Census & 15,746 & 1,173 (7.4\%) & 733 (4.7\%) & 691 (4.4\%) \\
 \hline
 \end{tabular}
 \end{center}
@@ -171,10 +171,10 @@ excluding cupy-only census genuine is 727/15,746), sphinx 46
 \texttt{Sphinx-doc-man}, totals unchanged;
 \texttt{python3-Sphinx} exists, per-flavor names do not), -32bit
 246 atoms but 26 declarants (24 only). Python flavor-split:
-260/733 genuine declarants are python313-/python314- flavor copies
-(382 distinct dead flavor atoms, 490 occurrences), the same
+262/733 genuine declarants are python313-/python314- flavor copies
+(380 distinct dead flavor atoms, 492 occurrences), the same
 missing flavor target counted once per flavor declarant; deduping
-flavor in declarant names gives 599 names vs 733 declarants, so
+flavor in declarant names gives 603 names vs 733 declarants, so
 the declarant rate double-counts flavor pairs (headline stays
 declarant-based, frozen).
 Main-sample cases include
@@ -249,7 +249,7 @@ external-repo, other-product, and conditional/version-gated targets,
 so the genuine rate bounds unintentional plain-name rot from
 above and all dead-name rot from below; strict is its direct
 non-rich subset, and python flavor-split double counting
-(260/733, deduped 599) inflates the declarant rate. Static
+(262/733, deduped 603) inflates the declarant rate. Static
 name resolvability, not measured install impact: a dead
 Suggests may matter less than a dead Recommends, and reverse-field
 rot (Enhances/Supplements) means a supplement never triggers rather
@@ -272,9 +272,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (64 tests, including a synthetic
+\texttt{tests/test\_cli.py} (66 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r10 regressions (exact wide-expression SAT, comparator
+r1--r11 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 context-aware minimal-subset masking including dead OR

@@ -24,7 +24,7 @@ Main240 genuine-F 7/240 (2.9%, Wilson 95% 1.4-5.9%). Wilson 95%
 intervals
 ignore declarant clustering on shared dead atoms (census top atom
 x87 declarants), so they understate generalisation uncertainty.
-Census genuine 733/15,746 (4.7%), strict 692/15,746, F 1,173/15,746.
+Census genuine 733/15,746 (4.7%), strict 691/15,746, F 1,173/15,746.
 Per-field genuine declarants: Recommends 408/3,144 (13.0%),
 Suggests 291/6,204 (4.7%), Enhances 3/468, Supplements 54/6,565 —
 rot is a forward-field phenomenon.
@@ -32,15 +32,15 @@ Modalias (8,015 atoms/121 declarants) and packageand (263 entries/
 240 declarants) Supplements triggers are solver-native and excluded
 from the genuine headline by design; never quote raw F without that
 exclusion. Packageand is not a dead atom: 212/263 entries have
-every component live (reachable, not rot), 51/51 declarants have a
+every component live (reachable, not rot), 51 entries from 51 declarants have a
 dead component and can never fire (trigger rot, excluded from
 genuine and conditional). A modalias trigger is solver-native
 reachable for conditional rot; a packageand trigger only when
 every component is live; dead file/soname/namespace triggers are
 not. Genuine is an upper bound on unintentional plain-name rot, a
-lower bound on all dead-name rot; strict 692 is its direct
-non-rich subset. Python flavor-split: 260/733 genuine declarants
-are python313-/314- flavor copies (deduped 599 names vs 733), so
+lower bound on all dead-name rot; strict 691 is its direct
+non-rich subset. Python flavor-split: 262/733 genuine declarants
+are python313-/314- flavor copies (deduped 603 names vs 733), so
 the declarant rate double-counts flavor pairs. Namespace atoms
 (139/102) are ordinary capability namespaces, one kind colon or not.
 Patterns declarants: 70/149 genuine, 507 atoms; non-pattern genuine

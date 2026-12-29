@@ -3663,7 +3663,7 @@
  "census": {
   "F": 1173,
   "genuine": 733,
-  "strict": 692,
+  "strict": 691,
   "conditional": 4,
   "genuine_or_conditional": 737,
   "n": 15746
@@ -4089,10 +4089,10 @@
    "entries": 8983,
    "F_declarants": 477,
    "genuine_declarants": 408,
-   "strict_declarants": 408,
+   "strict_declarants": 407,
    "F_entries": 1024,
    "genuine_entries": 899,
-   "strict_entries": 899
+   "strict_entries": 898
   },
   "suggests": {
    "declarants": 6204,
@@ -4231,11 +4231,12 @@
    "dead_components_distinct": 29
   },
   "python_flavor": {
-   "distinct_atoms": 382,
-   "occurrences": 490,
-   "declarants_any": 260,
-   "declarants_only": 260,
-   "genuine_declarants_flavor_deduped": 599,
+   "distinct_atoms": 380,
+   "occurrences": 492,
+   "declarants_any": 262,
+   "declarants_only": 262,
+   "genuine_declarants_flavor_deduped": 603,
+   "eligible_flavor_deduped": 15073,
    "genuine_declarants": 733
   }
  },

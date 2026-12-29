@@ -224,3 +224,12 @@ code, census strict unchanged 692). Python flavor-split caveat:
 declarant rate double-counts flavor pairs. Audits for packageand
 and python_flavor ship in summary.json. Headline unchanged:
 pilot 4/36, main 7/240, census 733/15,746, conditional 4. Tests 64.
+
+r11 review corrections (2026-12-29, headline genuine unchanged):
+conditional same-trigger conjunction ((dead1 if foo) and
+(dead2 if foo)) counts both; live OR siblings mask in every
+writing (OR-associativity invariance). Python flavor audit is
+declarant-name based: 262/733 python313-/314- declarants (r10
+260 was a dead-atom filter), deduped 603/15,073. is_strict_token
+fails closed on comparator residue and the python3%{_pyalt}
+macro literal: census strict 692 -> 691. Tests 66.

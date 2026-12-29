@@ -46,7 +46,7 @@ ck('main strict 7/240', r['main']['strict'] == 7)
 ck('main wilson', r['main']['genuine_wilson_95'] == [0.0142, 0.059])
 ck('census F 1173', r['census']['F'] == 1173)
 ck('census genuine 733', r['census']['genuine'] == 733)
-ck('census strict 692', r['census']['strict'] == 692)
+ck('census strict 691', r['census']['strict'] == 691)
 ck('census n 15746', r['census']['n'] == 15746)
 ck('census conditional 4', r['census']['conditional'] == 4)
 ck('census genuine-or-conditional 737',
@@ -172,8 +172,9 @@ ck('audit packageand framing', r['audits']['packageand'] == dict(
     dead_component_entries=51, dead_component_declarants=51,
     dead_components_distinct=29))
 ck('audit python flavor split', r['audits']['python_flavor'] == dict(
-    distinct_atoms=382, occurrences=490, declarants_any=260,
-    declarants_only=260, genuine_declarants_flavor_deduped=599,
+    distinct_atoms=380, occurrences=492, declarants_any=262,
+    declarants_only=262, genuine_declarants_flavor_deduped=603,
+    eligible_flavor_deduped=15073,
     genuine_declarants=733))
 ck('summary genuine_declarants 733',
    s['genuine_declarants'] == r['genuine_declarants']
@@ -202,7 +203,7 @@ ck('audit conditional atoms 5', len(ea['conditional_atoms']) == 5)
 ck('audit conditional in packman 0',
    ea['conditional_atoms_in_packman'] == [])
 
-REQUIRED = ('733', '15,746', '4/36', '7/240', '692', '1,173', '719')
+REQUIRED = ('733', '15,746', '4/36', '7/240', '691', '1,173', '719')
 STALE = ('741', '1,180', '1,514', '8,345', '8,341', 'namespace 8,341',
          'analyze.py',
          'test_controls.py', 'Establishment next', 'controls.out',
@@ -225,19 +226,19 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 64/64', '212/263', '260/733',
-                       'deduped 599', 'upper bound on unintentional'),
+                       'Tests 66/66', '212/263', '262/733',
+                       'deduped 603', 'upper bound on unintentional'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'solver-native\nreachable for conditional rot',
-                      '64 tests', 'r1--r10', '212 have every component',
-                      '260/733', 'deduped'),
+                      '66 tests', 'r1--r11', '212 have every component',
+                      '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
                      'not recognisable/renamed rot',
                      'solver-native\nreachable for conditional rot',
-                     '212/263', '260/733'),
+                     '212/263', '262/733'),
         'README.md': ('all 4 name-reachable, exactly 3',
                       'version-reachable', 'not recognisable/renamed rot'),
         'TAXONOMY_AUDIT.md': ('8,015', '263', '139', 'weakremover',
@@ -269,7 +270,7 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
 import unittest
 _n_tests = unittest.TestLoader().discover(
     os.path.join(ROOT, 'tests')).countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 64)
+ck(f'live test count {_n_tests}', _n_tests == 66)
 for doc, needle in (('paper.tex', f'({_n_tests} tests'),
                     ('RESULTS.md', f'Tests {_n_tests}/{_n_tests}')):
     ck(f'{doc} test count current',
@@ -277,12 +278,12 @@ for doc, needle in (('paper.tex', f'({_n_tests} tests'),
 for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
             'TAXONOMY_AUDIT.md'):
     text = open(os.path.join(ROOT, doc)).read()
-    for stale in ('62 tests', 'r1--r7', '263 dead atoms',
+    for stale in ('62 tests', '64 tests', '65 tests', 'r1--r7', 'r1--r10', '263 dead atoms', '260/733', '51/51',
                   '8,015/263 dead', 'Tests 63',
                   'dead modalias/packageand trigger is solver-native',
                   'dead modalias/\npackageand trigger'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
-    for needle in ('212', '51', '260/733', '599'):
+    for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)
 
 failed = [n for n, ok in checks if not ok]
