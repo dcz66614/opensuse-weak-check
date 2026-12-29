@@ -15,7 +15,9 @@ summary = dict(
     gate_go=r['gate_go'], pilot=r['pilot_rows'], main=r['main_rows'],
     pilot_counts=r['pilot'], main_counts=r['main'],
     census=r['census'], entries=r['entries'], taxonomy=r['taxonomy'],
-    examples=r['examples'], hard_plain=r['hard_plain'])
+    examples=r['examples'], hard_plain=r['hard_plain'],
+    genuine_dead_atoms=r['genuine_dead_atoms'],
+    conditional_examples=r['conditional_examples'])
 with open(os.path.join(ROOT, 'summary.json'), 'w') as fh:
     json.dump(summary, fh, indent=1)
 print('pilot genuine', r['pilot']['genuine'], '/', r['pilot']['n'],

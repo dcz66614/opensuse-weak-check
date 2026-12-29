@@ -44,23 +44,35 @@ ck('main F 11/240', (r['main']['F'], r['main']['n']) == (11, 240))
 ck('main genuine 7/240', r['main']['genuine'] == 7)
 ck('main strict 7/240', r['main']['strict'] == 7)
 ck('main wilson', r['main']['genuine_wilson'] == [0.0142, 0.059])
-ck('census F 1180', r['census']['F'] == 1180)
-ck('census genuine 741', r['census']['genuine'] == 741)
+ck('census F 1173', r['census']['F'] == 1173)
+ck('census genuine 733', r['census']['genuine'] == 733)
 ck('census strict 692', r['census']['strict'] == 692)
 ck('census n 15746', r['census']['n'] == 15746)
-ck('taxonomy plain 1514', r['taxonomy'].get('plain-name') == 1514)
-ck('taxonomy namespace 8345', r['taxonomy'].get('namespace') == 8345)
+ck('census conditional 4', r['census']['conditional'] == 4)
+ck('census genuine-or-conditional 737',
+   r['census']['genuine_or_conditional'] == 737)
+ck('pilot conditional 0', r['pilot']['conditional'] == 0)
+ck('main conditional 0', r['main']['conditional'] == 0)
+ck('genuine atoms distinct 1202', len(r['genuine_dead_atoms']) == 1202)
+ck('genuine atoms total 1499',
+   sum(r['genuine_dead_atoms'].values()) == 1499)
+ck('no 64bit plain atom', '64bit' not in r['genuine_dead_atoms'])
+ck('no comparator atoms',
+   not ({'=', '>=', '<', 'unless', 'if'} & set(r['genuine_dead_atoms'])))
+ck('taxonomy plain 1499', r['taxonomy'].get('plain-name') == 1499)
+ck('taxonomy namespace 8341', r['taxonomy'].get('namespace') == 8341)
 ck('taxonomy file 43', r['taxonomy'].get('file-path') == 43)
-ck('taxonomy paren 79', r['taxonomy'].get('paren-capability') == 79)
-ck('entries recommends unsat 1033',
-   r['entries'].get('recommends:unsat') == 1033)
-ck('entries suggests unsat 542', r['entries'].get('suggests:unsat') == 542)
+ck('taxonomy paren 75', r['taxonomy'].get('paren-capability') == 75)
+ck('taxonomy soname 1', r['taxonomy'].get('soname') == 1)
+ck('entries recommends unsat 1023',
+   r['entries'].get('recommends:unsat') == 1023)
+ck('entries suggests unsat 543', r['entries'].get('suggests:unsat') == 543)
 ck('entries enhances unsat 253', r['entries'].get('enhances:unsat') == 253)
 ck('entries supplements unsat 8136',
    r['entries'].get('supplements:unsat') == 8136)
 ck('hard plain pilot 0', r['hard_plain']['pilot'] == 0)
 ck('hard plain main 0', r['hard_plain']['main'] == 0)
-ck('hard plain census 15', r['hard_plain']['census'] == 15)
+ck('hard plain census 2', r['hard_plain']['census'] == 2)
 ck('pilot/main disjoint',
    not ({(x['name'], x['arch']) for x in r['pilot_rows']}
         & {(x['name'], x['arch']) for x in r['main_rows']}))
@@ -76,11 +88,43 @@ ck('summary entries', s['entries'] == r['entries'])
 ck('summary pilot rows', s['pilot'] == r['pilot_rows'])
 ck('summary main rows', s['main'] == r['main_rows'])
 
-for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex'):
+ck('summary genuine atoms', s['genuine_dead_atoms'] == r['genuine_dead_atoms'])
+ck('summary pilot counts', s['pilot_counts'] == r['pilot'])
+ck('summary main counts', s['main_counts'] == r['main'])
+ck('summary hard plain', s['hard_plain'] == r['hard_plain'])
+
+with open(os.path.join(ROOT, 'EXTERNAL_AUDIT.json')) as fh:
+    ea = json.load(fh)
+ck('audit genuine declarants 733', ea['genuine_declarants'] == 733)
+ck('audit atoms distinct 1202', ea['genuine_dead_atoms_distinct'] == 1202)
+ck('audit atoms in packman 16', ea['genuine_dead_atoms_in_packman'] == 16)
+ck('audit any-atom declarants 22',
+   ea['declarants_with_any_atom_in_packman'] == 22)
+ck('audit fully explained 14',
+   ea['declarants_fully_explained_by_packman'] == 14)
+ck('audit sensitivity 719',
+   ea['genuine_excluding_packman_fully_explained'] == 719)
+ck('audit atoms subset of genuine',
+   set(ea['genuine_dead_atoms_in_packman_list'])
+   <= set(r['genuine_dead_atoms']))
+ck('audit conditional atoms 5', len(ea['conditional_atoms']) == 5)
+ck('audit conditional in packman 0',
+   ea['conditional_atoms_in_packman'] == [])
+
+REQUIRED = ('733', '15,746', '4/36', '7/240', '692', '1,173', '719')
+STALE = ('741', '1,180', '1,514', '8,345', 'analyze.py',
+         'test_controls.py', 'Establishment next', 'controls.out',
+         'analyze.out')
+for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
+            'TAXONOMY_AUDIT.md'):
     text = open(os.path.join(ROOT, doc)).read()
-    ck(f'{doc} genuine census', '741' in text and '15,746' in text)
-    ck(f'{doc} pilot 4/36', '4/36' in text)
-    ck(f'{doc} main 7/240', '7/240' in text)
+    for needle in REQUIRED:
+        ck(f'{doc} contains {needle}', needle in text)
+    for stale in STALE:
+        # RESULTS.md legitimately records the r1 census change 741->733
+        if doc in ('RESULTS.md', 'paper.tex') and stale == '741':
+            continue
+        ck(f'{doc} no stale {stale}', stale not in text)
 
 failed = [n for n, ok in checks if not ok]
 print(f"verify {len(checks) - len(failed)}/{len(checks)}")

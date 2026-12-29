@@ -12,8 +12,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-modulus-doc",
@@ -22,8 +24,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-sshkit",
@@ -32,8 +36,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "frescobaldi",
@@ -42,8 +48,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-comma",
@@ -52,8 +60,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "jag-data",
@@ -62,8 +72,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "dsda-doom",
@@ -72,8 +84,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libwmf-gnome-32bit",
@@ -82,6 +96,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "supplements",
@@ -92,7 +107,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-to-be-determined",
@@ -101,8 +117,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-webrick",
@@ -111,8 +129,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "help2man",
@@ -121,8 +141,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-librecaslon-fonts",
@@ -131,8 +153,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-hf-tikz-doc",
@@ -141,8 +165,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-lscapeenhanced",
@@ -151,8 +177,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-dask-image",
@@ -161,6 +189,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "suggests",
@@ -171,7 +200,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-babel-croatian-doc",
@@ -180,8 +210,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pst-vectorian",
@@ -190,8 +222,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "xfce4-time-out-plugin",
@@ -200,8 +234,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "linkerd-cli-edge-zsh-completion",
@@ -210,8 +246,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-uproot",
@@ -220,6 +258,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "suggests",
@@ -238,7 +277,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 2
+   "dead_count": 2,
+   "conditional_dead": []
   },
   {
    "name": "texlive-rojud",
@@ -247,8 +287,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-quran",
@@ -257,8 +299,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-advice-doc",
@@ -267,8 +311,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-rich",
@@ -277,8 +323,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "pullin-bcm43xx-firmware",
@@ -287,8 +335,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "kernel-firmware-iwlwifi",
@@ -297,6 +347,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "supplements",
@@ -379,7 +430,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 463
+   "dead_count": 463,
+   "conditional_dead": []
   },
   {
    "name": "python313-gobject",
@@ -388,8 +440,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-talos-doc",
@@ -398,8 +452,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "kio",
@@ -408,6 +464,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -418,7 +475,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-was-doc",
@@ -427,8 +485,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "brltty-driver-brlapi",
@@ -437,8 +497,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "FlightGear-data",
@@ -447,6 +509,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -457,7 +520,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-akktex-doc",
@@ -466,8 +530,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "mcomix",
@@ -476,6 +542,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -486,7 +553,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "perl-Compress-Bzip2",
@@ -495,8 +563,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-icite",
@@ -505,8 +575,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   }
  ],
  "main": [
@@ -517,8 +589,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "audaspace-devel",
@@ -527,8 +601,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-docmute-doc",
@@ -537,8 +613,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-gfsdidot-doc",
@@ -547,8 +625,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tex-gyre",
@@ -557,8 +637,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-kluwer",
@@ -567,8 +649,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-silence-doc",
@@ -577,8 +661,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libKUnifiedPush1",
@@ -587,8 +673,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-sapthesis",
@@ -597,8 +685,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-newpx-doc",
@@ -607,8 +697,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-domitian",
@@ -617,8 +709,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-exam",
@@ -627,8 +721,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "nrpe",
@@ -637,8 +733,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "sheldon-zsh-completion",
@@ -647,8 +745,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ucph-revy-doc",
@@ -657,8 +757,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "metatheme-vertex-common",
@@ -667,8 +769,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-knowledge-doc",
@@ -677,8 +781,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libqrtr-glib-devel-doc",
@@ -687,8 +793,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libibverbs",
@@ -697,8 +805,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-showlabels",
@@ -707,8 +817,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tile-graphic-doc",
@@ -717,8 +829,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313",
@@ -727,8 +841,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "xrootd-client-devel",
@@ -737,8 +853,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-historische-zeitschrift",
@@ -747,8 +865,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "xfdesktop-branding-upstream",
@@ -757,6 +877,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "supplements",
@@ -767,7 +888,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-babel-thai",
@@ -776,8 +898,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-context-typescripts-doc",
@@ -786,8 +910,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pst-grad",
@@ -796,8 +922,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-fjodor-doc",
@@ -806,8 +934,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ocg-p",
@@ -816,8 +946,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-jkmath-doc",
@@ -826,8 +958,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "mpt-firmware",
@@ -836,6 +970,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "supplements",
@@ -918,7 +1053,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 18
+   "dead_count": 18,
+   "conditional_dead": []
   },
   {
    "name": "gap-hap",
@@ -927,6 +1063,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "suggests",
@@ -937,7 +1074,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "python313-Mako",
@@ -946,8 +1084,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tiscreen",
@@ -956,8 +1096,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tikz-qtree",
@@ -966,8 +1108,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-niceframe-type1-fonts",
@@ -976,8 +1120,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "uhd-devel",
@@ -986,8 +1132,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "glusterfs",
@@ -996,8 +1144,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-xecyr-doc",
@@ -1006,8 +1156,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "fence-agents-wti",
@@ -1016,8 +1168,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-thematicpuzzle",
@@ -1026,8 +1180,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "godot-runner",
@@ -1036,8 +1192,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pst-uml",
@@ -1046,8 +1204,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-autonum",
@@ -1056,8 +1216,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-spreadtab-doc",
@@ -1066,8 +1228,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-section-doc",
@@ -1076,8 +1240,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-testfixtures",
@@ -1086,8 +1252,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-bibtexperllibs-bin",
@@ -1096,6 +1264,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -1106,7 +1275,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "python314-Flask-HTTPAuth",
@@ -1115,8 +1285,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tikz-planets-doc",
@@ -1125,8 +1297,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-autofancyhdr",
@@ -1135,8 +1309,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-proflabo",
@@ -1145,8 +1321,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "pcp-pmda-gpsd",
@@ -1155,8 +1333,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-turnstile",
@@ -1165,8 +1345,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-libertinus-type1-doc",
@@ -1175,8 +1357,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-patchcmd-doc",
@@ -1185,8 +1369,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-datetime2-english-doc",
@@ -1195,8 +1381,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-expex-doc",
@@ -1205,8 +1393,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-apeye",
@@ -1215,8 +1405,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "telegram-desktop",
@@ -1225,8 +1417,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-websocket",
@@ -1235,8 +1429,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-librefranklin-fonts",
@@ -1245,8 +1441,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-librebodoni",
@@ -1255,8 +1453,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-sourcesanspro-doc",
@@ -1265,8 +1465,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-epigraph-keys-doc",
@@ -1275,8 +1477,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-xetex-devanagari",
@@ -1285,8 +1489,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-flashmovie-doc",
@@ -1295,8 +1501,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pgf-soroban-doc",
@@ -1305,8 +1513,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-bcrypt",
@@ -1315,8 +1525,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "scrcpy",
@@ -1325,8 +1537,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libhogweed7-x86-64-v3",
@@ -1335,8 +1549,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-uwa-pcf-doc",
@@ -1345,8 +1561,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ucsmonograph",
@@ -1355,8 +1573,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-flask-jwt-extended",
@@ -1365,8 +1585,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pinlabel-doc",
@@ -1375,8 +1597,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-greek-fontenc-doc",
@@ -1385,8 +1609,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-dramatist-doc",
@@ -1395,8 +1621,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-enotez-doc",
@@ -1405,8 +1633,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "fetchmail",
@@ -1415,8 +1645,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "sway-branding-upstream",
@@ -1425,8 +1657,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-rmathbr-doc",
@@ -1435,8 +1669,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-strptime",
@@ -1445,8 +1681,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-inlinedef",
@@ -1455,8 +1693,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-sectsty",
@@ -1465,8 +1705,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libtalloc2-x86-64-v3",
@@ -1475,8 +1717,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-chronos-doc",
@@ -1485,8 +1729,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "kor-zsh-completion",
@@ -1495,8 +1741,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "netbird-zsh-completion",
@@ -1505,8 +1753,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-codepage-doc",
@@ -1515,8 +1765,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-captdef-doc",
@@ -1525,8 +1777,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gtk3-metatheme-yaru-mate",
@@ -1535,8 +1789,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-fontspec",
@@ -1545,8 +1801,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "syft-bash-completion",
@@ -1555,8 +1813,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-xcntperchap-doc",
@@ -1565,8 +1825,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-huey",
@@ -1575,8 +1837,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-mathfixs-doc",
@@ -1585,8 +1849,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "bumblebee-status-module-vpn",
@@ -1595,8 +1861,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-bohr",
@@ -1605,8 +1873,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pdfjam",
@@ -1615,8 +1885,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "kernel-vanilla-devel",
@@ -1625,6 +1897,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "supplements",
@@ -1635,7 +1908,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-capt-of-doc",
@@ -1644,8 +1918,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-atspi",
@@ -1654,8 +1930,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-social-auth-core",
@@ -1664,8 +1942,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-texmate",
@@ -1674,8 +1954,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-bigints-doc",
@@ -1684,8 +1966,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-meetingmins",
@@ -1694,8 +1978,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ximera-doc",
@@ -1704,8 +1990,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-versioningit",
@@ -1714,6 +2002,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "suggests",
@@ -1724,7 +2013,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "python313-pyvmomi",
@@ -1733,8 +2023,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-sillypage-doc",
@@ -1743,8 +2035,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-arsenal-math",
@@ -1753,8 +2047,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-actuarialangle",
@@ -1763,8 +2059,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-esieecv",
@@ -1773,8 +2071,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "showtime",
@@ -1783,8 +2083,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-jsonschema-rs",
@@ -1793,8 +2095,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "patterns-desktop-multimedia",
@@ -1803,8 +2107,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-spot-doc",
@@ -1813,8 +2119,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ctlptl-fish-completion",
@@ -1823,8 +2131,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-punknova",
@@ -1833,8 +2143,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-york-thesis",
@@ -1843,8 +2155,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ctan-o-mat",
@@ -1853,8 +2167,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-inputtrc-doc",
@@ -1863,8 +2179,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gtk2-metatheme-numix",
@@ -1873,8 +2191,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "lua54-luasocket",
@@ -1883,8 +2203,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-statsmodels",
@@ -1893,8 +2215,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-timbreicmc-doc",
@@ -1903,8 +2227,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ptolemaicastronomy-doc",
@@ -1913,8 +2239,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-havannah",
@@ -1923,8 +2251,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-combinedgraphics",
@@ -1933,8 +2263,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "agama-cli-fish-completion",
@@ -1943,8 +2275,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "watson-bash-completion",
@@ -1953,8 +2287,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "flatpak-kcm6",
@@ -1963,8 +2299,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-logicpuzzle-doc",
@@ -1973,8 +2311,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-bahaistar",
@@ -1983,8 +2323,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "bootiso-zsh-completion",
@@ -1993,8 +2335,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "switchyard",
@@ -2003,8 +2347,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-practicalreports-doc",
@@ -2013,8 +2359,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "openslp-server",
@@ -2023,8 +2371,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "xfce4-stopwatch-plugin-lang",
@@ -2033,8 +2383,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-spverbatim-doc",
@@ -2043,8 +2395,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "cozy",
@@ -2053,8 +2407,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-orientation",
@@ -2063,8 +2419,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-exercises-doc",
@@ -2073,8 +2431,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-shadethm-doc",
@@ -2083,8 +2443,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-datetime2-italian",
@@ -2093,8 +2455,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "dnscrypt-proxy",
@@ -2103,8 +2467,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-mongolian-babel",
@@ -2113,8 +2479,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ltabptch-doc",
@@ -2123,8 +2491,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "xfce4-session",
@@ -2133,6 +2503,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -2143,7 +2514,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tree-dvips",
@@ -2152,8 +2524,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-beamerthemeconcrete-doc",
@@ -2162,8 +2536,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-datetime2-danish-doc",
@@ -2172,8 +2548,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-graphics-pln-doc",
@@ -2182,8 +2560,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "godot3-bash-completion",
@@ -2192,8 +2572,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tex-ini-files",
@@ -2202,8 +2584,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "inkscape-extensions-scribus",
@@ -2212,8 +2596,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-brushscr-doc",
@@ -2222,8 +2608,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tikz-feynhand-doc",
@@ -2232,8 +2620,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "zellij-bash-completion",
@@ -2242,8 +2632,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-jurabib",
@@ -2252,8 +2644,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-SQLAlchemy-spanner",
@@ -2262,8 +2656,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-nbdime",
@@ -2272,8 +2668,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-python-for-android",
@@ -2282,8 +2680,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-srdp-mathematik",
@@ -2292,8 +2692,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libKGlobalAccelD6-0",
@@ -2302,8 +2704,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-babel-kurmanji-doc",
@@ -2312,8 +2716,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "eiskaltdcpp-qt",
@@ -2322,8 +2728,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-bloques-doc",
@@ -2332,8 +2740,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "libsqlcipher0-x86-64-v3",
@@ -2342,8 +2752,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "qtractor",
@@ -2352,8 +2764,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "yast2-ruby-bindings",
@@ -2362,8 +2776,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "qt6-quick3dphysics-devel",
@@ -2372,8 +2788,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-photutils",
@@ -2382,6 +2800,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -2392,7 +2811,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-zebra-goodies",
@@ -2401,8 +2821,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "polymake",
@@ -2411,8 +2833,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-makebase-doc",
@@ -2421,8 +2845,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-activerecord-8.0",
@@ -2431,8 +2857,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ghc-process-doc",
@@ -2441,8 +2869,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-pytest-check-links",
@@ -2451,8 +2881,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-udes-genie-these-doc",
@@ -2461,8 +2893,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "firehol",
@@ -2471,8 +2905,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-ticket-doc",
@@ -2481,8 +2917,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python3-talloc-x86-64-v3",
@@ -2491,8 +2929,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "skopeo-bash-completion",
@@ -2501,8 +2941,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-autoarea",
@@ -2511,8 +2953,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "clementine",
@@ -2521,8 +2965,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-minted",
@@ -2531,8 +2977,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gfxboot",
@@ -2541,8 +2989,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "xf86-input-joystick",
@@ -2551,8 +3001,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "netfetch-fish-completion",
@@ -2561,8 +3013,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-karnaugh-map-doc",
@@ -2571,8 +3025,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gitea-tea-zsh-completion",
@@ -2581,8 +3037,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "dnglab-bash-completion",
@@ -2591,8 +3049,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "lldb",
@@ -2601,8 +3061,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pst-magneticfield",
@@ -2611,8 +3073,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-tibs",
@@ -2621,8 +3085,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-nicematrix",
@@ -2631,8 +3097,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-tikzbrickfigurines",
@@ -2641,8 +3109,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gap-homalgtocas",
@@ -2651,8 +3121,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-avantgar-fonts",
@@ -2661,8 +3133,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gitea-tea-bash-completion",
@@ -2671,8 +3145,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-nimbus15",
@@ -2681,8 +3157,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-typing-inspect",
@@ -2691,8 +3169,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-delim-doc",
@@ -2701,8 +3181,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-maker-doc",
@@ -2711,8 +3193,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-logpap-doc",
@@ -2721,8 +3205,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-mfware",
@@ -2731,8 +3217,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-lscapeenhanced-doc",
@@ -2741,8 +3229,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-neuralnetwork",
@@ -2751,8 +3241,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-eyed3",
@@ -2761,8 +3253,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-poltawski-doc",
@@ -2771,8 +3265,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-contracard-doc",
@@ -2781,8 +3277,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-dirtytalk",
@@ -2791,8 +3289,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-smartunits",
@@ -2801,8 +3301,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-enumitem-zref",
@@ -2811,8 +3313,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-latex-bin",
@@ -2821,6 +3325,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "recommends",
@@ -2831,7 +3336,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-babel-estonian-doc",
@@ -2840,8 +3346,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "86Box",
@@ -2850,8 +3358,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pst-calendar-doc",
@@ -2860,8 +3370,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-zx-calculus-doc",
@@ -2870,8 +3382,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pagenote-doc",
@@ -2880,8 +3394,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "pnpm-zsh-completion",
@@ -2890,8 +3406,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python3-coconut",
@@ -2900,8 +3418,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "suse-xsl-stylesheets",
@@ -2910,6 +3430,7 @@
    "F": true,
    "genuine": true,
    "strict": true,
+   "conditional": false,
    "dead": [
     {
      "field": "suggests",
@@ -2920,7 +3441,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-enumsub",
@@ -2929,8 +3451,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "yast2-ntp-client",
@@ -2939,6 +3463,7 @@
    "F": true,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [
     {
      "field": "supplements",
@@ -2949,7 +3474,8 @@
      "live_atoms": []
     }
    ],
-   "dead_count": 1
+   "dead_count": 1,
+   "conditional_dead": []
   },
   {
    "name": "texlive-recipe-doc",
@@ -2958,8 +3484,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-hep-doc",
@@ -2968,8 +3496,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python314-charset-normalizer",
@@ -2978,8 +3508,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "ruby4.0-rubygem-ffi",
@@ -2988,8 +3520,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "exiv2",
@@ -2998,8 +3532,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "scummvm",
@@ -3008,8 +3544,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-pykwalify",
@@ -3018,8 +3556,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "systemd-default-settings-branding-openSUSE",
@@ -3028,8 +3568,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-semantic-doc",
@@ -3038,8 +3580,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-leadsheets",
@@ -3048,8 +3592,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "python313-atspi",
@@ -3058,8 +3604,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "texlive-pgf-blur",
@@ -3068,8 +3616,10 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   },
   {
    "name": "gap-liepring",
@@ -3078,14 +3628,17 @@
    "F": false,
    "genuine": false,
    "strict": false,
+   "conditional": false,
    "dead": [],
-   "dead_count": 0
+   "dead_count": 0,
+   "conditional_dead": []
   }
  ],
  "pilot_counts": {
   "F": 7,
   "genuine": 4,
   "strict": 4,
+  "conditional": 0,
   "n": 36,
   "genuine_wilson": [
    0.0441,
@@ -3096,6 +3649,7 @@
   "F": 11,
   "genuine": 7,
   "strict": 7,
+  "conditional": 0,
   "n": 240,
   "genuine_wilson": [
    0.0142,
@@ -3103,26 +3657,29 @@
   ]
  },
  "census": {
-  "F": 1180,
-  "genuine": 741,
+  "F": 1173,
+  "genuine": 733,
   "strict": 692,
+  "conditional": 4,
+  "genuine_or_conditional": 737,
   "n": 15746
  },
  "entries": {
   "enhances:sat": 480,
   "enhances:unsat": 253,
-  "recommends:sat": 7950,
-  "recommends:unsat": 1033,
-  "suggests:sat": 8021,
-  "suggests:unsat": 542,
+  "recommends:sat": 7960,
+  "recommends:unsat": 1023,
+  "suggests:sat": 8020,
+  "suggests:unsat": 543,
   "supplements:sat": 6251,
   "supplements:unsat": 8136
  },
  "taxonomy": {
-  "plain-name": 1514,
-  "namespace": 8345,
+  "plain-name": 1499,
+  "namespace": 8341,
   "file-path": 43,
-  "paren-capability": 79
+  "paren-capability": 75,
+  "soname": 1
  },
  "examples": {
   "plain-name": [
@@ -3420,11 +3977,1265 @@
     "dbus(dleyna-renderer-service)",
     "dbus(dleyna-renderer-service)"
    ]
+  ],
+  "soname": [
+   [
+    "kailee",
+    "recommends",
+    "libyaml-cpp.so.0.8()(64bit)",
+    "libyaml-cpp.so.0.8()(64bit)"
+   ]
   ]
  },
  "hard_plain": {
   "pilot": 0,
   "main": 0,
-  "census": 15
- }
+  "census": 2
+ },
+ "genuine_dead_atoms": {
+  "texlive-collection-genericrecommended": 87,
+  "python313-sphinx": 22,
+  "python314-sphinx": 22,
+  "bundle-lang-other": 6,
+  "galculator": 5,
+  "libavcodec-full": 4,
+  "leechcraft-xoox": 4,
+  "leechcraft-newlife": 4,
+  "python313-dataclasses": 4,
+  "python313-cupy": 4,
+  "python313-sphinx-lint": 4,
+  "python314-dataclasses": 4,
+  "python314-cupy": 4,
+  "python314-sphinx-lint": 4,
+  "breeze4-style": 3,
+  "pk-update-icon": 3,
+  "khal": 3,
+  "python-magic-wormhole": 3,
+  "python313-sphinx-rtd-theme": 3,
+  "python313-enum34": 3,
+  "python313-s3fs": 3,
+  "python313-pytest-checkdocs": 3,
+  "python313-pytest-enabler": 3,
+  "python313-pytest-ruff": 3,
+  "python313-pyyaml": 3,
+  "python314-sphinx-rtd-theme": 3,
+  "python314-enum34": 3,
+  "python314-s3fs": 3,
+  "python314-pytest-checkdocs": 3,
+  "python314-pytest-enabler": 3,
+  "python314-pytest-ruff": 3,
+  "python314-pyyaml": 3,
+  "OpenColorIO-doc": 2,
+  "acroread": 2,
+  "nomarch": 2,
+  "rar": 2,
+  "unace": 2,
+  "unalz": 2,
+  "unarj": 2,
+  "faac": 2,
+  "zfs": 2,
+  "sword-bible": 2,
+  "sword-commentary": 2,
+  "branding-SLE": 2,
+  "katacontainers": 2,
+  "dapl-doc": 2,
+  "kio-extras6": 2,
+  "lv2-calf": 2,
+  "gap-homology": 2,
+  "google-chrome-stable": 2,
+  "xboard": 2,
+  "mplayer": 2,
+  "hddtemp": 2,
+  "vlc-codecs": 2,
+  "kiwi-templates": 2,
+  "rofi-wayland": 2,
+  "leechcraft-acetamide": 2,
+  "breeze6-icons": 2,
+  "wxWidgets-lang": 2,
+  "libdbi-drivers-dbd-sqlite": 2,
+  "texlive-collection-htmlxml": 2,
+  "bzr": 2,
+  "monitoring-plugins-bgpstate": 2,
+  "monitoring-plugins-linux_raid": 2,
+  "monitoring-plugins-apt": 2,
+  "monitoring-plugins-game": 2,
+  "mrtg": 2,
+  "nemo-extension-file-roller": 2,
+  "nemo-extension-gtkhash": 2,
+  "e2fsprogs-32bit": 2,
+  "pam-config-32bit": 2,
+  "timezone-32bit": 2,
+  "sudo-rpm": 2,
+  "command-not-found-32bit": 2,
+  "glibc-locale-32bit": 2,
+  "x11-tools-32bit": 2,
+  "xdmbgrd-32bit": 2,
+  "xorg-x11-essentials-32bit": 2,
+  "xorg-x11-fonts-32bit": 2,
+  "xorg-x11-fonts-core-32bit": 2,
+  "perl-HTML-Template-Expr": 2,
+  "perl-HTML-Template-JIT": 2,
+  "kipi-plugins": 2,
+  "leechcraft-netstoremanager-googledrive": 2,
+  "gconf2-branding-openSUSE": 2,
+  "totem-browser-plugin": 2,
+  "apper": 2,
+  "kdesu": 2,
+  "xournal": 2,
+  "sssd-32bit": 2,
+  "libdnf-repo-config-zypp": 2,
+  "samba-32bit": 2,
+  "dbus-1-x11": 2,
+  "yast2-printer": 2,
+  "yast2-ldap-client": 2,
+  "python313-flup": 2,
+  "libvorbis": 2,
+  "python313-mldesigner": 2,
+  "dask": 2,
+  "python313-rasterio": 2,
+  "python313-cartopy": 2,
+  "python313-atomicwrites": 2,
+  "python313-sphinx-copybutton": 2,
+  "mongodb": 2,
+  "cuneiform": 2,
+  "python313-pdoc": 2,
+  "python313-coveralls": 2,
+  "python313-mock": 2,
+  "python313-myst-nb": 2,
+  "python314-flup": 2,
+  "python314-mldesigner": 2,
+  "python314-rasterio": 2,
+  "python314-cartopy": 2,
+  "python314-atomicwrites": 2,
+  "python314-sphinx-copybutton": 2,
+  "python314-pdoc": 2,
+  "python314-coveralls": 2,
+  "python314-mock": 2,
+  "python314-myst-nb": 2,
+  "webp-pixbuf-loader": 2,
+  "gstreamer-plugins-bad-orig-addon": 2,
+  "gstreamer-plugins-ugly-orig-addon": 2,
+  "nvidia_driver": 2,
+  "branding-MicroOS": 2,
+  "v4l2loopback": 2,
+  "auditd": 2,
+  "alsa-plugins-32bit": 2,
+  "mailcap": 2,
+  "xpadneo-autoload": 2,
+  "openSUSE-repos-Aeon": 1,
+  "zita-a2jbridge": 1,
+  "FlightGear-docs-2024.1.7": 1,
+  "openSUSE-repos-Kalpa": 1,
+  "OpenImageIO-devel-doc": 1,
+  "PackageKit-command-not-found": 1,
+  "libdnf5": 1,
+  "moodbar": 1,
+  "python3-darglint": 1,
+  "python3-mkdocs-ansible": 1,
+  "python-eyeD3": 1,
+  "avr-example": 1,
+  "rubygem-aytests": 1,
+  "sfdisk": 1,
+  "delta": 1,
+  "bcachefs-tools-ueficert": 1,
+  "netperf": 1,
+  "mp3val": 1,
+  "libX11": 1,
+  "perl-DBD-Oracle": 1,
+  "VirtualGL-32bit": 1,
+  "primus-32bit": 1,
+  "light": 1,
+  "sensible-utils": 1,
+  "reiserfs": 1,
+  "cdemu-daemon-lang": 1,
+  "python3-influxdb": 1,
+  "blueberry": 1,
+  "gnome-themes-standard": 1,
+  "clamav-db": 1,
+  "python3-gobject-base": 1,
+  "NetworkManager-team": 1,
+  "python3-tracer": 1,
+  "sscg": 1,
+  "system-logos": 1,
+  "compicc": 1,
+  "branding-SLED": 1,
+  "python3-liquidctl": 1,
+  "devel-doc": 1,
+  "ditaa": 1,
+  "epubcheck": 1,
+  "perl-checkbot": 1,
+  "suse-documentation-dicts-en": 1,
+  "datovka-lang": 1,
+  "dehydrated-acmeresponder": 1,
+  "python3-GeoIP": 1,
+  "python3-notify": 1,
+  "kdelibs3": 1,
+  "libkde4": 1,
+  "cdrkit-cdrtools-compat": 1,
+  "dynamic-wallpaper-branding-openSUSE": 1,
+  "lv2-x42-plugins": 1,
+  "rakarrack-plus": 1,
+  "zemberek-server": 1,
+  "NetworkManager-appindicator": 1,
+  "libddcutil3": 1,
+  "sni-qt": 1,
+  "udisks": 1,
+  "mimic": 1,
+  "python3-cx_Freeze": 1,
+  "python3-cyclonedx-bom": 1,
+  "python3-cyclonedx-python-lib": 1,
+  "python3-pyyaml": 1,
+  "python3-CDDB": 1,
+  "python3-gpod": 1,
+  "seclists": 1,
+  "fdkaac": 1,
+  "ttaenc": 1,
+  "python": 1,
+  "libfolks1": 1,
+  "python-framework16_inputmodule": 1,
+  "xtrabackup": 1,
+  "libgamemode": 1,
+  "libgamemodeauto": 1,
+  "ganglia-gmetad": 1,
+  "gap-ctblocks": 1,
+  "gap-mfer": 1,
+  "gap-compilerforcap": 1,
+  "gap-chevie": 1,
+  "gap-nautytracesinterface": 1,
+  "gap-vole": 1,
+  "gap-pargap": 1,
+  "gap-char0gauss": 1,
+  "gap-topcominterface": 1,
+  "gap-autodic": 1,
+  "gfs2-kmp": 1,
+  "multimarkdown": 1,
+  "ssh": 1,
+  "pristine-tar": 1,
+  "perl-Parallel-Iterator": 1,
+  "gitg-devel": 1,
+  "glucat-main-doc": 1,
+  "googletest": 1,
+  "ppd-server": 1,
+  "finger": 1,
+  "goaccess-lang": 1,
+  "gupnp-plugin-dleyna": 1,
+  "ipmctl": 1,
+  "branding-kalpa": 1,
+  "googlemock": 1,
+  "gtk2-engine-cleanice-32bit": 1,
+  "gtk2-engines-32bit": 1,
+  "gucharmap-doc": 1,
+  "gvfs-common": 1,
+  "php5": 1,
+  "sunshine": 1,
+  "microsoft-edge-stable": 1,
+  "openssh-client": 1,
+  "speedometer": 1,
+  "autopano-sift-C": 1,
+  "libqt5-qtsvg": 1,
+  "qt6-svg": 1,
+  "yast-installation": 1,
+  "icingaweb2-module-pdfexport": 1,
+  "create-repo-utils": 1,
+  "kiwi-instsource": 1,
+  "zsh-completion": 1,
+  "python3-docprovider": 1,
+  "mddm-conf": 1,
+  "kdbg-doc": 1,
+  "kded6": 1,
+  "kid3-trans-lang": 1,
+  "texlive-doc": 1,
+  "kinit": 1,
+  "python-kiwi": 1,
+  "crafty": 1,
+  "tmuxp": 1,
+  "toolame": 1,
+  "laditools": 1,
+  "python3-poppler-qt5": 1,
+  "libcompizconfig-backend": 1,
+  "libconfig-doc": 1,
+  "dlm-kmp": 1,
+  "libdnf-lang": 1,
+  "lxshortcut-1.4.1": 1,
+  "gcr-ask-pass": 1,
+  "fuuncube-udev": 1,
+  "libKF5Sane6": 1,
+  "libopenslide-doc": 1,
+  "libparlatype-lang": 1,
+  "libpeas-loader-gjs": 1,
+  "libpeas-loader-python": 1,
+  "libreoffice-debuginfo": 1,
+  "libstorage-ng": 1,
+  "libxine2-codecs": 1,
+  "opensuse-codecs-installer": 1,
+  "libyang-extentions": 1,
+  "GeoLite2": 1,
+  "python3-textblob": 1,
+  "looking-glass": 1,
+  "lttng-modules-kmp": 1,
+  "lua53-filesystem": 1,
+  "lua54-filesystem": 1,
+  "lua55-filesystem": 1,
+  "luajit-filesystem": 1,
+  "texlive-bezos": 1,
+  "maliit-keyboard-styles-ubuntu": 1,
+  "maliit-keyboard-themes": 1,
+  "libunity": 1,
+  "libXNVCtrl": 1,
+  "mate-hud": 1,
+  "php-geoip": 1,
+  "apache2-mod_geoip": 1,
+  "darcs": 1,
+  "monotone": 1,
+  "tla": 1,
+  "docker-machine-driver-kvm2": 1,
+  "edk2-ovmf": 1,
+  "monitoring-plugins-diskio": 1,
+  "monitoring-plugins-hpasm": 1,
+  "monitoring-plugins-maintenance": 1,
+  "monitoring-plugins-nfsmounts": 1,
+  "monitoring-plugins-ups_alarm": 1,
+  "nagios-xen-host": 1,
+  "mugshot-lang": 1,
+  "mumble-32bit": 1,
+  "icinga-monitoring-tools": 1,
+  "monitoring-tools": 1,
+  "xplayer": 1,
+  "php-ffmpeg": 1,
+  "qt-jdenticon": 1,
+  "libqt6svg6": 1,
+  "obs-aitum-multistream": 1,
+  "obs-pipewire-audio-capture": 1,
+  "obs-vkcapture-32bit": 1,
+  "ocfs2-kmp": 1,
+  "epstool": 1,
+  "Mesa-libGLESv2_2": 1,
+  "openmpi4-testsuite-config": 1,
+  "openmpi5-testsuite-config": 1,
+  "openmpi6-testsuite-config": 1,
+  "ovpn-kmp": 1,
+  "dumponlyconsole": 1,
+  "powerpc32": 1,
+  "rpm-python3": 1,
+  "pantheon-appcenter": 1,
+  "pantheon-session": 1,
+  "python3-secretstorage": 1,
+  "paman": 1,
+  "apparmor-abstractions-32bit": 1,
+  "apparmor-docs-32bit": 1,
+  "apparmor-parser-32bit": 1,
+  "apparmor-profiles-32bit": 1,
+  "apparmor-utils-32bit": 1,
+  "audit-32bit": 1,
+  "SUSEConnect-32bit": 1,
+  "aaa_base-32bit": 1,
+  "aaa_base-malloccheck-32bit": 1,
+  "bash-32bit": 1,
+  "btrfsprogs-32bit": 1,
+  "ca-certificates-mozilla-32bit": 1,
+  "coreutils-32bit": 1,
+  "coreutils-systemd-32bit": 1,
+  "ntp-daemon-32bit": 1,
+  "ppc64-diag-32bit": 1,
+  "procps-32bit": 1,
+  "rollback-helper-32bit": 1,
+  "shadow-32bit": 1,
+  "terminfo-base-32bit": 1,
+  "util-linux-32bit": 1,
+  "wtmpdb-32bit": 1,
+  "xfsprogs-32bit": 1,
+  "convert": 1,
+  "ncftp": 1,
+  "slrn": 1,
+  "aaa_base-extras-32bit": 1,
+  "acl-32bit": 1,
+  "acpica-32bit": 1,
+  "attr-32bit": 1,
+  "bash-completion-32bit": 1,
+  "bind-utils-32bit": 1,
+  "blog-plymouth-32bit": 1,
+  "cifs-utils-32bit": 1,
+  "cpio-32bit": 1,
+  "cpupower-32bit": 1,
+  "cryptsetup-32bit": 1,
+  "diffutils-32bit": 1,
+  "dmidecode-32bit": 1,
+  "dos2unix-32bit": 1,
+  "dosfstools-32bit": 1,
+  "ethtool-32bit": 1,
+  "file-32bit": 1,
+  "fillup-32bit": 1,
+  "findutils-32bit": 1,
+  "firewalld-32bit": 1,
+  "fuse-32bit": 1,
+  "fwupd-32bit": 1,
+  "gawk-32bit": 1,
+  "gpg2-32bit": 1,
+  "gpm-32bit": 1,
+  "grep-32bit": 1,
+  "gzip-32bit": 1,
+  "hdparm-32bit": 1,
+  "hfsutils-32bit": 1,
+  "hwinfo-32bit": 1,
+  "info-32bit": 1,
+  "iputils-32bit": 1,
+  "irqbalance-32bit": 1,
+  "iw-32bit": 1,
+  "kmod-32bit": 1,
+  "kpartx-32bit": 1,
+  "less-32bit": 1,
+  "logrotate-32bit": 1,
+  "lsscsi-32bit": 1,
+  "lvm2-32bit": 1,
+  "man-32bit": 1,
+  "mcelog-32bit": 1,
+  "mdadm-32bit": 1,
+  "mouseemu-32bit": 1,
+  "multipath-tools-32bit": 1,
+  "nano-32bit": 1,
+  "ncurses-utils-32bit": 1,
+  "netcat-openbsd-32bit": 1,
+  "netcfg-32bit": 1,
+  "ntfs-3g-32bit": 1,
+  "ntfsprogs-32bit": 1,
+  "openssh-32bit": 1,
+  "parted-32bit": 1,
+  "pciutils-ids-32bit": 1,
+  "pdisk-32bit": 1,
+  "pinentry-32bit": 1,
+  "plymouth-32bit": 1,
+  "powerpc32-32bit": 1,
+  "prctl-32bit": 1,
+  "procinfo-32bit": 1,
+  "psmisc-32bit": 1,
+  "rsync-32bit": 1,
+  "rsyslog-32bit": 1,
+  "screen-32bit": 1,
+  "sed-32bit": 1,
+  "sg3_utils-32bit": 1,
+  "sharutils-32bit": 1,
+  "smartmontools-32bit": 1,
+  "smp_utils-32bit": 1,
+  "spax-32bit": 1,
+  "strace-32bit": 1,
+  "sudo-32bit": 1,
+  "supportutils-32bit": 1,
+  "systemd-coredump-32bit": 1,
+  "systemd-logger-32bit": 1,
+  "terminfo-32bit": 1,
+  "time-32bit": 1,
+  "tnftp-32bit": 1,
+  "tuned-32bit": 1,
+  "udev-extra-rules-32bit": 1,
+  "update-bootloader-32bit": 1,
+  "usbutils-32bit": 1,
+  "vim-32bit": 1,
+  "vlan-32bit": 1,
+  "wget-32bit": 1,
+  "wireless-regdb-32bit": 1,
+  "wol-32bit": 1,
+  "xz-32bit": 1,
+  "branding-32bit": 1,
+  "build-key-32bit": 1,
+  "distribution-release-32bit": 1,
+  "filesystem-32bit": 1,
+  "cockpit-packages-32bit": 1,
+  "lifecycle-data-32bit": 1,
+  "suse-lifecycle-32bit": 1,
+  "zypper-32bit": 1,
+  "zypper-lifecycle-plugin-32bit": 1,
+  "dejavu-fonts-32bit": 1,
+  "noto-sans-fonts-32bit": 1,
+  "xf86-input-libinput-32bit": 1,
+  "xf86-input-vmmouse-32bit": 1,
+  "xf86-input-wacom-32bit": 1,
+  "xorg-x11-Xvnc-32bit": 1,
+  "xorg-x11-driver-video-32bit": 1,
+  "xorg-x11-server-32bit": 1,
+  "xorg-x11-server-extra-32bit": 1,
+  "xterm-32bit": 1,
+  "xtermset-32bit": 1,
+  "WindowMaker-applets": 1,
+  "MozillaFirefox-branding-SLE-32bit": 1,
+  "cabextract-32bit": 1,
+  "desktop-data-SLE-32bit": 1,
+  "dialog-32bit": 1,
+  "fonts-config-32bit": 1,
+  "fribidi-32bit": 1,
+  "ghostscript-x11-32bit": 1,
+  "myrlyn-32bit": 1,
+  "numlockx-32bit": 1,
+  "opensuse-welcome-launcher-32bit": 1,
+  "susepaste-32bit": 1,
+  "susepaste-screenshot-32bit": 1,
+  "udev-configure-printer-32bit": 1,
+  "web_browser-32bit": 1,
+  "xauth-32bit": 1,
+  "xkeyboard-config-32bit": 1,
+  "xorg-x11-libX11-ccache-32bit": 1,
+  "gnome-documents": 1,
+  "budgie-app-launcher-applet": 1,
+  "budgie-applications-menu-applet": 1,
+  "budgie-brightness-controller-applet": 1,
+  "budgie-clockworks-applet": 1,
+  "budgie-countdown-applet": 1,
+  "budgie-dropby-applet": 1,
+  "budgie-fuzzyclock-applet": 1,
+  "budgie-hotcorners-applet": 1,
+  "budgie-kangaroo-applet": 1,
+  "budgie-keyboard-autoswitch-applet": 1,
+  "budgie-network-manager-applet": 1,
+  "budgie-previews": 1,
+  "budgie-quickchar": 1,
+  "budgie-quicknote-applet": 1,
+  "budgie-recentlyused-applet": 1,
+  "budgie-rotation-lock-applet": 1,
+  "budgie-showtime-applet": 1,
+  "budgie-takeabreak-applet": 1,
+  "budgie-visualspace-applet": 1,
+  "budgie-wallstreet": 1,
+  "budgie-weathershow-applet": 1,
+  "budgie-window-shuffler": 1,
+  "budgie-workspace-stopwatch-applet": 1,
+  "budgie-workspace-wallpaper-applet": 1,
+  "libmxml1": 1,
+  "bin86": 1,
+  "libgcj-devel": 1,
+  "libgssglue-devel": 1,
+  "autoconf-32bit": 1,
+  "automake-32bit": 1,
+  "bin86-32bit": 1,
+  "binutils-32bit": 1,
+  "cpp-32bit": 1,
+  "db-devel-32bit": 1,
+  "e2fsprogs-devel-32bit": 1,
+  "fdupes-32bit": 1,
+  "flex-32bit": 1,
+  "gcc-info-32bit": 1,
+  "gettext-tools-32bit": 1,
+  "git-32bit": 1,
+  "glibc-info-32bit": 1,
+  "gperf-32bit": 1,
+  "libapparmor-devel-32bit": 1,
+  "libgcj-devel-32bit": 1,
+  "libosip2-devel-32bit": 1,
+  "m4-32bit": 1,
+  "make-32bit": 1,
+  "makeinfo-32bit": 1,
+  "patch-32bit": 1,
+  "pkg-config-32bit": 1,
+  "subversion-32bit": 1,
+  "kernel-debug": 1,
+  "ctags-32bit": 1,
+  "diffstat-32bit": 1,
+  "git-core-32bit": 1,
+  "git-email-32bit": 1,
+  "gitk-32bit": 1,
+  "indent-32bit": 1,
+  "kernel-source-32bit": 1,
+  "kernel-syms-32bit": 1,
+  "patchutils-32bit": 1,
+  "quilt-32bit": 1,
+  "apache2-mod_tidy": 1,
+  "html-dtd": 1,
+  "kde3-quanta": 1,
+  "kfilereplace": 1,
+  "klinkstatus": 1,
+  "kompozer": 1,
+  "php8-imap": 1,
+  "php8-mcrypt": 1,
+  "php8-wddx": 1,
+  "xhtml-dtd": 1,
+  "boo": 1,
+  "dbus-1-mono": 1,
+  "gsf-sharp": 1,
+  "gtksourceview2-sharp": 1,
+  "mono-data-postgresql": 1,
+  "mono-tools": 1,
+  "monodevelop": 1,
+  "mono-debugger": 1,
+  "rsvg2-sharp": 1,
+  "vte016-sharp": 1,
+  "perl-Apache-AuthNetLDAP": 1,
+  "perl-Authen-SASL-Cyrus": 1,
+  "perl-Getopt-Mixed": 1,
+  "perl-Gtk2": 1,
+  "perl-Mcrypt": 1,
+  "perl-PDA-Pilot": 1,
+  "perl-PDL": 1,
+  "perl-ldap-ssl": 1,
+  "frink": 1,
+  "snack": 1,
+  "tclplug": 1,
+  "tktable": 1,
+  "scotty": 1,
+  "libgdata-devel": 1,
+  "libgweather-devel": 1,
+  "libwebkitgtk-devel": 1,
+  "gnome-papers": 1,
+  "gnome-games-extra-data": 1,
+  "evolution-plugin-rss": 1,
+  "gdk-pixbuf-thumbnailer": 1,
+  "baloo5-devel": 1,
+  "bluez-qt-devel": 1,
+  "kactivities-stats-devel": 1,
+  "kactivities5-devel": 1,
+  "kcalendarcore-devel": 1,
+  "kcontacts-devel": 1,
+  "kdav-devel": 1,
+  "kdelibs4support-devel": 1,
+  "kdesignerplugin-devel": 1,
+  "kdesu-devel": 1,
+  "kdnssd-framework-devel": 1,
+  "kemoticons-devel": 1,
+  "kfilemetadata5-devel": 1,
+  "kholidays-devel": 1,
+  "khotkeys5-devel": 1,
+  "khtml-devel": 1,
+  "kidletime-devel": 1,
+  "kinit-devel": 1,
+  "kirigami-devel": 1,
+  "knotifyconfig-devel": 1,
+  "kpeople5-devel": 1,
+  "kplotting-devel": 1,
+  "kpty-devel": 1,
+  "kquickcharts-devel": 1,
+  "kwayland-server-devel": 1,
+  "kxmlrpcclient5-devel": 1,
+  "libAppStreamQt-devel": 1,
+  "libkdecoration2-devel": 1,
+  "plasma-framework-devel": 1,
+  "plasma5-integration-devel": 1,
+  "prison-qt5-devel": 1,
+  "threadweaver-devel": 1,
+  "libkexiv2-devel": 1,
+  "libqt5-qtpdf-devel": 1,
+  "libqt5-qtwebengine-devel": 1,
+  "libqt5-qtwebview-devel": 1,
+  "kiosktool": 1,
+  "cervisia": 1,
+  "knotes": 1,
+  "kwrited6": 1,
+  "k4dirstat": 1,
+  "leechcraft-poshuku-dcac": 1,
+  "leechcraft-poshuku-onlinebookmarks-delicious": 1,
+  "leechcraft-poshuku-onlinebookmarks-readitlater": 1,
+  "leechcraft-poshuku-qrd": 1,
+  "leechcraft-lmp-mp3tunes": 1,
+  "leechcraft-vgrabber": 1,
+  "leechcraft-vtyulc": 1,
+  "leechcraft-azoth-adiumstyles": 1,
+  "leechcraft-azoth-astrality": 1,
+  "leechcraft-azoth-juick": 1,
+  "leechcraft-azoth-metacontacts": 1,
+  "leechcraft-azoth-murm": 1,
+  "leechcraft-azoth-vader": 1,
+  "leechcraft-azoth-velvetbird": 1,
+  "leechcraft-azoth-woodpecker": 1,
+  "leechcraft-azoth-zheet": 1,
+  "leechcraft-aggregator-bodyfetch": 1,
+  "leechcraft-blasq-vangog": 1,
+  "leechcraft-popishu": 1,
+  "leechcraft-harbinger": 1,
+  "gmixer": 1,
+  "lxcc": 1,
+  "lxmusic": 1,
+  "mtpaint": 1,
+  "uget": 1,
+  "xarchiver": 1,
+  "libsocialweb-branding-openSUSE": 1,
+  "susehelp": 1,
+  "gftp": 1,
+  "linphone": 1,
+  "smuxi": 1,
+  "conduit": 1,
+  "kerneloops-applet": 1,
+  "pdfmod": 1,
+  "synapse": 1,
+  "tasque": 1,
+  "the-board": 1,
+  "bundle-lang-common-en": 1,
+  "dvb": 1,
+  "grub2-arm64-efi-bls": 1,
+  "grub2-riscv64-efi-bls": 1,
+  "insserv": 1,
+  "irda": 1,
+  "libatm1": 1,
+  "pam_ldap": 1,
+  "smpppd": 1,
+  "susehelp_en": 1,
+  "suspend": 1,
+  "virtualbox-guest-x11": 1,
+  "xf86-video-fbdev": 1,
+  "xf86-video-glint": 1,
+  "xf86-video-tga": 1,
+  "apport-gtk": 1,
+  "apport-qt": 1,
+  "capi4hylafax": 1,
+  "capisuite": 1,
+  "cellwriter": 1,
+  "clicfs": 1,
+  "isns": 1,
+  "kernel-firmware-nvidia-gsp-G06": 1,
+  "kiwi": 1,
+  "kiwi-config-openSUSE": 1,
+  "kiwi-desc-isoboot": 1,
+  "kiwi-desc-netboot": 1,
+  "kiwi-desc-oemboot": 1,
+  "kiwi-desc-vmxboot": 1,
+  "kiwi-media-requires": 1,
+  "libopensync-plugin-google-calendar": 1,
+  "libopensync-plugin-moto": 1,
+  "libopensync-plugin-python-module": 1,
+  "libstdc++33": 1,
+  "libsyncml-tools": 1,
+  "msynctool": 1,
+  "nbd-doc": 1,
+  "nss_ldap-32bit": 1,
+  "omnibook-kmp-default": 1,
+  "omnibook-kmp-desktop": 1,
+  "pam_krb5-32bit": 1,
+  "pam_ldap-32bit": 1,
+  "qinternet": 1,
+  "tsclient": 1,
+  "vboxgtk": 1,
+  "virtualbox-guest-kmp-default": 1,
+  "virtualbox-guest-kmp-desktop": 1,
+  "vmware-guest-kmp-default": 1,
+  "vmware-guest-kmp-desktop": 1,
+  "wacom-kmp": 1,
+  "yast2-add-on-creator": 1,
+  "yast2-iscsi-server": 1,
+  "yast2-live-installer": 1,
+  "yast2-nis-server": 1,
+  "yast2-product-creator": 1,
+  "bind-32bit": 1,
+  "bind-doc-32bit": 1,
+  "kea-32bit": 1,
+  "kea-hooks-32bit": 1,
+  "389-ds-32bit": 1,
+  "sssd-ldap-32bit": 1,
+  "nfs-kernel-server-32bit": 1,
+  "tftp-32bit": 1,
+  "vsftpd-32bit": 1,
+  "ddclient-32bit": 1,
+  "fetchmail-32bit": 1,
+  "fetchmailconf-32bit": 1,
+  "frr-32bit": 1,
+  "radvd-32bit": 1,
+  "squid-32bit": 1,
+  "whois-32bit": 1,
+  "wireshark-32bit": 1,
+  "apache2-32bit": 1,
+  "apache2-manual-32bit": 1,
+  "apache2-mod_php8-32bit": 1,
+  "apache2-prefork-32bit": 1,
+  "libapr-util1-0-32bit": 1,
+  "libapr1-0-32bit": 1,
+  "mariadb-32bit": 1,
+  "amavisd-new-32bit": 1,
+  "clamav-32bit": 1,
+  "dovecot-32bit": 1,
+  "postfix-32bit": 1,
+  "spamassassin-32bit": 1,
+  "vacation-32bit": 1,
+  "OpenPrintingPPDs-ghostscript-32bit": 1,
+  "OpenPrintingPPDs-hpijs-32bit": 1,
+  "OpenPrintingPPDs-postscript-32bit": 1,
+  "cups-32bit": 1,
+  "cups-backends-32bit": 1,
+  "cups-filters-32bit": 1,
+  "cups-filters-cups-browsed-32bit": 1,
+  "epson-inkjet-printer-escpr-32bit": 1,
+  "gutenprint-32bit": 1,
+  "hplip-driver-hpcups-32bit": 1,
+  "manufacturer-PPDs-32bit": 1,
+  "splix-32bit": 1,
+  "xfce4-timeout-plugin": 1,
+  "exo-branding-openSUSE": 1,
+  "yast2-libyui-devel": 1,
+  "deskew": 1,
+  "mrsh": 1,
+  "roarpld": 1,
+  "antiword": 1,
+  "python313-mod_wsgi": 1,
+  "purple-import-empathy": 1,
+  "plasma": 1,
+  "GoogleChrome": 1,
+  "vivaldi": 1,
+  "plasma6-addons": 1,
+  "NetworkManager-ssh": 1,
+  "NetworkManager-sstp": 1,
+  "PolicyKit": 1,
+  "libpolkit0": 1,
+  "php-imap": 1,
+  "php5-ZendFramework": 1,
+  "python2-pybugz": 1,
+  "python-beautifulsoup4": 1,
+  "python-flake8": 1,
+  "python-numpy": 1,
+  "python310-pip": 1,
+  "python313-pycryptopp": 1,
+  "python313-extract_msg": 1,
+  "python313-pdoc3": 1,
+  "python313-pocketsphinx-python": 1,
+  "python313-Sphinx-doc-man": 1,
+  "python313-logfire": 1,
+  "python313-cChardet": 1,
+  "python313-aiohttp-doc": 1,
+  "python313-aiohttp_cors-doc": 1,
+  "python313-releasecmd": 1,
+  "python313-vega_datasets": 1,
+  "python313-fastners": 1,
+  "python313-pysphere": 1,
+  "python313-PGPy": 1,
+  "python313-gntp": 1,
+  "python313-netcdf4": 1,
+  "python313-python-hglib": 1,
+  "python313-aws-xray-sdk-Flask-SQLAlchemy": 1,
+  "python313-aws-xray-sdk-aiobotocore": 1,
+  "python313-argparse": 1,
+  "python313-importlib": 1,
+  "python313-modernize": 1,
+  "python313-ordereddict": 1,
+  "python313-pathlib": 1,
+  "python313-pycmd": 1,
+  "python313-sphinx_bootstrap_theme": 1,
+  "python313-traceback2": 1,
+  "python313-flake8-pep585": 1,
+  "python313-cotengrust": 1,
+  "python313-kahypar": 1,
+  "python313-optuna": 1,
+  "python313-ray": 1,
+  "python313-cityhash": 1,
+  "python313-crick": 1,
+  "python313-django-taggit-lang": 1,
+  "python313-jasmine": 1,
+  "python313-unidecode": 1,
+  "python313-pywin32": 1,
+  "python313-pipenv": 1,
+  "python313-tbump": 1,
+  "python313-gmpy": 1,
+  "python313-json-spec": 1,
+  "python313-validictory": 1,
+  "python313-flake8-annotations": 1,
+  "python313-flake8-bandit": 1,
+  "python313-flake8-commas": 1,
+  "python313-flake8-continuation": 1,
+  "python313-flake8-datetimez": 1,
+  "python313-flake8-literal": 1,
+  "python313-flake8-modern-annotations": 1,
+  "python313-flake8-pyproject": 1,
+  "python313-flake8-requirements": 1,
+  "python313-flake8-typechecking-import": 1,
+  "python313-flake8-use-fstring": 1,
+  "python313-vispy": 1,
+  "python313-adlfs": 1,
+  "python313-dropboxdrivefs": 1,
+  "python313-futures": 1,
+  "python313-gthread": 1,
+  "python313-inspiral-range": 1,
+  "python313-ibis-framework": 1,
+  "python313-brotli": 1,
+  "python313-intake-parquet": 1,
+  "python313-intake-xarray": 1,
+  "python313-nbsite": 1,
+  "python313-phantomjs": 1,
+  "python313-scikit-mage": 1,
+  "python313-spatialpandas": 1,
+  "python313-duckdb": 1,
+  "python313-geoviews": 1,
+  "python313-simpleitk": 1,
+  "python313-cherrypy": 1,
+  "python313-types-cachetools": 1,
+  "python313-lalpulsar-data": 1,
+  "python313-libeconf-doc": 1,
+  "python313-funcsigs": 1,
+  "python313-rst2ansi": 1,
+  "python313-marshmallow-doc": 1,
+  "python313-python-olm": 1,
+  "python313-dbus-fast": 1,
+  "python313-babel": 1,
+  "python313-mkdocstrings-crystal": 1,
+  "python313-mkdocstrings-python": 1,
+  "python313-mkdocstrings-python-legacy": 1,
+  "python313-ansible": 1,
+  "python313-gitfs2": 1,
+  "python313-pypifs": 1,
+  "python313-tomli_w": 1,
+  "python313-nbconvert-latex": 1,
+  "python313-qtwebengine-qt5": 1,
+  "python313-gensim": 1,
+  "python313-nogil-pip": 1,
+  "python313-mkdocs-jupyter": 1,
+  "python313-dnspython3": 1,
+  "python313-instapush": 1,
+  "python313-rocketchat-API": 1,
+  "python313-sleekxmpp": 1,
+  "python313-telegram-send": 1,
+  "python313-zfpy": 1,
+  "python313-pcodec": 1,
+  "python313-nose": 1,
+  "python313-hnswlib": 1,
+  "python313-pynndescent": 1,
+  "python313-win_unicode_console": 1,
+  "python313-flask": 1,
+  "python313-flask-wtf": 1,
+  "python313-pillow-heif-doc": 1,
+  "python313-cmake": 1,
+  "python313-flex": 1,
+  "python313-myst_parser": 1,
+  "python313-qtpy": 1,
+  "python313-codecov": 1,
+  "python313-pymisp-doc": 1,
+  "python313-pydeep": 1,
+  "python313-pyobjc-framework-ApplicationServices": 1,
+  "python313-pyobjc-framework-Quartz": 1,
+  "python313-interrogate": 1,
+  "python313-types-html5lib": 1,
+  "python313-readme-renderer": 1,
+  "python313-ipdb": 1,
+  "python313-pillow": 1,
+  "python313-sphinx-astropy": 1,
+  "python313-pywebmtools": 1,
+  "python313-requests-credssp": 1,
+  "python313-petsc4py": 1,
+  "python313-slepc4py": 1,
+  "python313-mongodb": 1,
+  "python313-timelib": 1,
+  "python313-pyrtlsdr": 1,
+  "python313-SimpleITK": 1,
+  "python313-pyamg": 1,
+  "python313-pyobjc-framework-Cocoa": 1,
+  "python313-outlines": 1,
+  "python313-py-spy": 1,
+  "python313-smg-grpc-servicer": 1,
+  "python313-ablog": 1,
+  "python313-myst_nb": 1,
+  "python313-sphinx-thebe": 1,
+  "python313-sphinx-togglebutton": 1,
+  "python313-sphinx_thebe": 1,
+  "python313-sphinxcontrib-bibtex": 1,
+  "python313-web-compile": 1,
+  "python313-sphinx-immaterial": 1,
+  "python313-daphne": 1,
+  "python313-subunit2sql": 1,
+  "python313-itables": 1,
+  "python313-spiceypy": 1,
+  "python313-symengine": 1,
+  "python313-systemd-doc": 1,
+  "python313-distance": 1,
+  "python313-python-Levenshtein": 1,
+  "python313-pyxDamerauLevenshtein": 1,
+  "python313-tree-sitter-languages": 1,
+  "python313-kerchunk": 1,
+  "python313-translate-toolkit-doc": 1,
+  "python313-translate-toolkit-man-doc": 1,
+  "python313-translate-toolkit-man-man": 1,
+  "python313-hist": 1,
+  "python313-PyOpenSSL": 1,
+  "python313-py3nvml": 1,
+  "python313-pytest-pep8": 1,
+  "python313-flox": 1,
+  "python313-numbagg": 1,
+  "python313-pydap": 1,
+  "python313-nc-time-axis": 1,
+  "python313-ipytree": 1,
+  "python314-pycryptopp": 1,
+  "python314-extract_msg": 1,
+  "python314-pdoc3": 1,
+  "python314-pocketsphinx-python": 1,
+  "python314-Sphinx-doc-man": 1,
+  "python314-logfire": 1,
+  "python314-cChardet": 1,
+  "python314-aiohttp-doc": 1,
+  "python314-aiohttp_cors-doc": 1,
+  "python314-releasecmd": 1,
+  "python314-vega_datasets": 1,
+  "python314-fastners": 1,
+  "python314-pysphere": 1,
+  "python314-PGPy": 1,
+  "python314-gntp": 1,
+  "python314-netcdf4": 1,
+  "python314-python-hglib": 1,
+  "python314-aws-xray-sdk-Flask-SQLAlchemy": 1,
+  "python314-aws-xray-sdk-aiobotocore": 1,
+  "python314-argparse": 1,
+  "python314-importlib": 1,
+  "python314-modernize": 1,
+  "python314-ordereddict": 1,
+  "python314-pathlib": 1,
+  "python314-pycmd": 1,
+  "python314-sphinx_bootstrap_theme": 1,
+  "python314-traceback2": 1,
+  "python314-flake8-pep585": 1,
+  "python314-cotengrust": 1,
+  "python314-kahypar": 1,
+  "python314-optuna": 1,
+  "python314-ray": 1,
+  "python314-cityhash": 1,
+  "python314-crick": 1,
+  "python314-django-taggit-lang": 1,
+  "python314-jasmine": 1,
+  "python314-unidecode": 1,
+  "python314-pywin32": 1,
+  "python314-pipenv": 1,
+  "python314-tbump": 1,
+  "python314-gmpy": 1,
+  "python314-json-spec": 1,
+  "python314-validictory": 1,
+  "python314-flake8-annotations": 1,
+  "python314-flake8-bandit": 1,
+  "python314-flake8-commas": 1,
+  "python314-flake8-continuation": 1,
+  "python314-flake8-datetimez": 1,
+  "python314-flake8-literal": 1,
+  "python314-flake8-modern-annotations": 1,
+  "python314-flake8-pyproject": 1,
+  "python314-flake8-requirements": 1,
+  "python314-flake8-typechecking-import": 1,
+  "python314-flake8-use-fstring": 1,
+  "python314-vispy": 1,
+  "python314-adlfs": 1,
+  "python314-dropboxdrivefs": 1,
+  "python314-futures": 1,
+  "python314-gthread": 1,
+  "python314-inspiral-range": 1,
+  "python314-ibis-framework": 1,
+  "python314-brotli": 1,
+  "python314-intake-parquet": 1,
+  "python314-intake-xarray": 1,
+  "python314-nbsite": 1,
+  "python314-phantomjs": 1,
+  "python314-scikit-mage": 1,
+  "python314-spatialpandas": 1,
+  "python314-duckdb": 1,
+  "python314-geoviews": 1,
+  "python314-simpleitk": 1,
+  "python314-cherrypy": 1,
+  "python314-types-cachetools": 1,
+  "python314-lalpulsar-data": 1,
+  "python314-libeconf-doc": 1,
+  "python314-funcsigs": 1,
+  "python314-rst2ansi": 1,
+  "python314-marshmallow-doc": 1,
+  "python314-python-olm": 1,
+  "python314-dbus-fast": 1,
+  "python314-babel": 1,
+  "python314-mkdocstrings-crystal": 1,
+  "python314-mkdocstrings-python": 1,
+  "python314-mkdocstrings-python-legacy": 1,
+  "python314-ansible": 1,
+  "python314-gitfs2": 1,
+  "python314-pypifs": 1,
+  "python314-tomli_w": 1,
+  "python314-nbconvert-latex": 1,
+  "python314-qtwebengine-qt5": 1,
+  "python314-gensim": 1,
+  "python314-nogil-pip": 1,
+  "python314-mkdocs-jupyter": 1,
+  "python314-dnspython3": 1,
+  "python314-instapush": 1,
+  "python314-rocketchat-API": 1,
+  "python314-sleekxmpp": 1,
+  "python314-telegram-send": 1,
+  "python314-zfpy": 1,
+  "python314-pcodec": 1,
+  "python314-nose": 1,
+  "python314-hnswlib": 1,
+  "python314-pynndescent": 1,
+  "python314-backports.zstd": 1,
+  "python314-win_unicode_console": 1,
+  "python314-flask": 1,
+  "python314-flask-wtf": 1,
+  "python314-pillow-heif-doc": 1,
+  "python314-cmake": 1,
+  "python314-flex": 1,
+  "python314-myst_parser": 1,
+  "python314-qtpy": 1,
+  "python314-codecov": 1,
+  "python314-pymisp-doc": 1,
+  "python314-pydeep": 1,
+  "python314-pyobjc-framework-ApplicationServices": 1,
+  "python314-pyobjc-framework-Quartz": 1,
+  "python314-interrogate": 1,
+  "python314-types-html5lib": 1,
+  "python314-readme-renderer": 1,
+  "python314-ipdb": 1,
+  "python314-pyside6": 1,
+  "python314-pillow": 1,
+  "python314-sphinx-astropy": 1,
+  "python314-pywebmtools": 1,
+  "python314-requests-credssp": 1,
+  "python314-petsc4py": 1,
+  "python314-slepc4py": 1,
+  "python314-mongodb": 1,
+  "python314-timelib": 1,
+  "python314-pyrtlsdr": 1,
+  "python314-SimpleITK": 1,
+  "python314-pyamg": 1,
+  "python314-pyobjc-framework-Cocoa": 1,
+  "python314-outlines": 1,
+  "python314-py-spy": 1,
+  "python314-smg-grpc-servicer": 1,
+  "python314-ablog": 1,
+  "python314-myst_nb": 1,
+  "python314-sphinx-thebe": 1,
+  "python314-sphinx-togglebutton": 1,
+  "python314-sphinx_thebe": 1,
+  "python314-sphinxcontrib-bibtex": 1,
+  "python314-web-compile": 1,
+  "python314-sphinx-immaterial": 1,
+  "python314-daphne": 1,
+  "python314-subunit2sql": 1,
+  "python314-itables": 1,
+  "python314-spiceypy": 1,
+  "python314-symengine": 1,
+  "python314-systemd-doc": 1,
+  "python314-distance": 1,
+  "python314-python-Levenshtein": 1,
+  "python314-pyxDamerauLevenshtein": 1,
+  "python314-tree-sitter-languages": 1,
+  "python314-kerchunk": 1,
+  "python314-translate-toolkit-doc": 1,
+  "python314-translate-toolkit-man-doc": 1,
+  "python314-translate-toolkit-man-man": 1,
+  "python314-hist": 1,
+  "python314-PyOpenSSL": 1,
+  "python314-py3nvml": 1,
+  "python314-pytest-pep8": 1,
+  "python314-flox": 1,
+  "python314-numbagg": 1,
+  "python314-pydap": 1,
+  "python314-nc-time-axis": 1,
+  "python314-ipytree": 1,
+  "python315-pip": 1,
+  "python315-nogil-pip": 1,
+  "python316-pip": 1,
+  "python316-nogil-pip": 1,
+  "python3%{_pyalt}": 1,
+  "saga-gis": 1,
+  "python-qmk_gui": 1,
+  "python3-pyheif": 1,
+  "node": 1,
+  "dettrace": 1,
+  "moor": 1,
+  "mysql-server-devel": 1,
+  "LibOpenCL1": 1,
+  "php-pear-Crypt_GPG": 1,
+  "diffuse": 1,
+  "perl-Curses-UI": 1,
+  "perl-RPM2": 1,
+  "perl-URPM": 1,
+  "vulkan-loader": 1,
+  "s390-tools-genprotimg-data": 1,
+  "prometheus-hanadb_exporter": 1,
+  "supportutils-plugin-ha-sap": 1,
+  "libssr-glinject-32bit": 1,
+  "simutrans-pak128": 1,
+  "simutrans-pak128-german": 1,
+  "simutrans-pak64": 1,
+  "smplayer-skins": 1,
+  "smplayer-themes": 1,
+  "librespot": 1,
+  "spyder-line-profiler": 1,
+  "spyder-memory-profiler": 1,
+  "spyder-notebook": 1,
+  "spyder-terminal": 1,
+  "spyder-unittest": 1,
+  "libX116": 1,
+  "python3-cElementTree": 1,
+  "agfa-fonts": 1,
+  "SuSEfirewall2": 1,
+  "xfce4-indicator-plugin": 1,
+  "sword-frontend": 1,
+  "branding-SLE-Micro": 1,
+  "systemd-presets": 1,
+  "openSUSE-dynamic-wallpaper": 1,
+  "texlive-collection-omega": 1,
+  "torsocks": 1,
+  "gromit": 1,
+  "python-tree-sitter": 1,
+  "python3-onnx": 1,
+  "python3-pyenet": 1,
+  "recoll": 1,
+  "python3-numpy-stl": 1,
+  "rfcat": 1,
+  "vala-panel-plugin-appmenu": 1,
+  "libdvdcss": 1,
+  "ticker": 1,
+  "warzone2100-movies": 1,
+  "wayfire-config-manager": 1,
+  "wine-snapshot": 1,
+  "xfce4-clipman-plugin-doc": 1,
+  "xfce4-panel-profiles-lang": 1,
+  "xfce4-screensaver-lang": 1,
+  "xfce4-session-doc": 1,
+  "xfwm4-themes": 1,
+  "fslsfonts": 1,
+  "fstobdf": 1,
+  "lbxproxy": 1,
+  "proxymngr": 1,
+  "rstart": 1,
+  "showfont": 1,
+  "xfindproxy": 1,
+  "xfs": 1,
+  "xfsinfo": 1,
+  "xfwp": 1,
+  "xplsprinters": 1,
+  "xprehashprinterlist": 1,
+  "xrx": 1,
+  "xtrap": 1,
+  "poppler": 1,
+  "php8-mysqli": 1,
+  "FZFangSong": 1,
+  "FZHeiTi": 1,
+  "FZKaiTi": 1,
+  "FZKaiTiB": 1,
+  "FZMingTiB": 1,
+  "FZSongTi": 1,
+  "iscan-firmware": 1
+ },
+ "conditional_examples": [
+  [
+   "libcontainers-common",
+   "suggests",
+   "(libcontainers-policy-openSUSE if openSUSE-release)",
+   [
+    "libcontainers-policy-openSUSE"
+   ]
+  ],
+  [
+   "patterns-base-base",
+   "recommends",
+   "(system-group-trusted if (product(openSUSE) or product(SLES) or product(SLES_SAP) or product(SLES_NVIDIA) or Leap-release))",
+   [
+    "system-group-trusted"
+   ]
+  ],
+  [
+   "plasma6-workspace",
+   "recommends",
+   "(appmenu-gtk2-module if libgtk-2_0-0)",
+   [
+    "appmenu-gtk2-module"
+   ]
+  ],
+  [
+   "plasma6-workspace",
+   "recommends",
+   "(appmenu-gtk3-module if libgtk-3-0)",
+   [
+    "appmenu-gtk3-module"
+   ]
+  ],
+  [
+   "python314-urllib3",
+   "recommends",
+   "(python314-backports.zstd >= 1.0.0 if python314-base < 3.14)",
+   [
+    "python314-backports.zstd"
+   ]
+  ]
+ ]
 }

@@ -12,7 +12,11 @@ versions ignored; genuine = dead plain name only).
 
 Pilot genuine-F 4/36 (Wilson 4.4-25.3%), gate >=3/36 GO.
 Main240 genuine-F 7/240 (2.9%, Wilson 1.4-5.9%).
-Census genuine 741/15,746 (4.7%), strict 692/15,746, F 1,180/15,746.
-Namespace dead atoms (8,345, modalias/packageand Supplements) are
+Census genuine 733/15,746 (4.7%), strict 692/15,746, F 1,173/15,746.
+Namespace dead atoms (8,341, modalias/packageand Supplements) are
 solver-native and excluded from genuine by design; never quote raw F
-without that exclusion. Hard plain-name dead census 15/15,746.
+without that exclusion. Hard plain-name dead census 2/15,746.
+Conditional rot (dead plain target in triggered if/unless/else
+branch): 4/15,746 census, 0 pilot/main, reported separately.
+Packman audit: 14/733 genuine declarants fully explained;
+sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.

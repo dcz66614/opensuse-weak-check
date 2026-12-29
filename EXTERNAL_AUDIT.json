@@ -1,0 +1,144 @@
+{
+ "scope": "Packman Essentials+Multimedia+Extra+Games (Tumbleweed), fetched 2026-12-29; OBS not audited",
+ "files": [
+  {
+   "file": "Essentials-primary.xml.gz",
+   "sha256": "9df32c5678c1a314438f455441d91ab77615a4942f5ee5db12343048a3088b06"
+  },
+  {
+   "file": "Extra-primary.xml.gz",
+   "sha256": "9982318e2e687279f9a978f696396990a6ed5e24b185ab643b04dd534df862b1"
+  },
+  {
+   "file": "Games-primary.xml.gz",
+   "sha256": "c506f3402be55da2c91dd6a072a5f7f05adb14e9009c8cce4fa7b3b0a2ef7e3a"
+  },
+  {
+   "file": "Multimedia-primary.xml.gz",
+   "sha256": "7b42461546aa287a99d05deb56a52c500578a8afe34329fddbc6ca4306b5b06c"
+  }
+ ],
+ "external_universe": 8993,
+ "genuine_dead_atoms_distinct": 1202,
+ "genuine_dead_atoms_in_packman": 16,
+ "genuine_dead_atoms_in_packman_list": [
+  "crafty",
+  "faac",
+  "fdkaac",
+  "gstreamer-plugins-bad-orig-addon",
+  "gstreamer-plugins-ugly-orig-addon",
+  "iscan-firmware",
+  "libavcodec-full",
+  "libxine2-codecs",
+  "lv2-calf",
+  "mp3val",
+  "mplayer",
+  "rar",
+  "smplayer-skins",
+  "smplayer-themes",
+  "ttaenc",
+  "vlc-codecs"
+ ],
+ "genuine_declarants": 733,
+ "declarants_with_any_atom_in_packman": 22,
+ "declarants_fully_explained_by_packman": 14,
+ "fully_explained_examples": [
+  {
+   "name": "MozillaFirefox",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "MozillaThunderbird",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "beets",
+   "atoms": [
+    "mp3val"
+   ]
+  },
+  {
+   "name": "firefox-esr",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "flac2all",
+   "atoms": [
+    "fdkaac"
+   ]
+  },
+  {
+   "name": "flacon",
+   "atoms": [
+    "faac",
+    "ttaenc"
+   ]
+  },
+  {
+   "name": "kaffeine",
+   "atoms": [
+    "vlc-codecs"
+   ]
+  },
+  {
+   "name": "knights",
+   "atoms": [
+    "crafty"
+   ]
+  },
+  {
+   "name": "leechcraft-dumbeep",
+   "atoms": [
+    "mplayer"
+   ]
+  },
+  {
+   "name": "pulseeffects",
+   "atoms": [
+    "lv2-calf"
+   ]
+  },
+  {
+   "name": "seamonkey",
+   "atoms": [
+    "libavcodec-full"
+   ]
+  },
+  {
+   "name": "smplayer",
+   "atoms": [
+    "smplayer-skins",
+    "smplayer-themes"
+   ]
+  },
+  {
+   "name": "soundconverter",
+   "atoms": [
+    "gstreamer-plugins-bad-orig-addon",
+    "gstreamer-plugins-ugly-orig-addon"
+   ]
+  },
+  {
+   "name": "vokoscreenNG",
+   "atoms": [
+    "gstreamer-plugins-bad-orig-addon",
+    "gstreamer-plugins-ugly-orig-addon"
+   ]
+  }
+ ],
+ "genuine_excluding_packman_fully_explained": 719,
+ "conditional_atoms": [
+  "appmenu-gtk2-module",
+  "appmenu-gtk3-module",
+  "libcontainers-policy-openSUSE",
+  "python314-backports.zstd",
+  "system-group-trusted"
+ ],
+ "conditional_atoms_in_packman": []
+}
