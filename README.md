@@ -15,8 +15,13 @@ raw F 1,173/15,746. Per-field genuine declarants: Recommends
 408/3,144 (13.0%), Suggests 291/6,204, Enhances 3/468,
 Supplements 54/6,565. Hard-Requires plain-name dead census
 2/15,746 (both the intentional `this-is-only-for-build-envs`
-sentinel) for contrast. Modalias/packageand Supplements triggers
-(8,015/263 dead atoms) are solver-native and excluded from genuine.
+sentinel) for contrast. Modalias (8,015 atoms) and packageand
+(263 trigger entries: 212 all-components-live/reachable, 51
+dead-component/never-fire) Supplements triggers are solver-native
+and excluded from genuine. Genuine is an upper bound on
+unintentional plain-name rot, a lower bound on all dead-name rot;
+strict is its direct non-rich subset. Python flavor-split:
+260/733 genuine declarants are flavor copies (deduped 599 names).
 
 Run: `python3 src/opensuse_weak_check.py raw`
 Verify: `python3 scripts/verify.py` · Tests:

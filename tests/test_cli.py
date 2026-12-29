@@ -7,7 +7,9 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
-from weak_lib import eval_expr, atom_kind, is_plain, conditional_dead_plain, parts_of  # noqa: E402
+from weak_lib import (eval_expr, atom_kind, is_plain,  # noqa: E402
+                      conditional_dead_plain, parts_of,
+                      packageand_components)
 
 U = {'foo', 'bar', 'baz', 'foo(x86-64)', '/usr/bin/foo', 'pattern:base',
      'libfoo.so.1()(64bit)', 'modalias(pci:v0000)'}
@@ -455,6 +457,49 @@ class EvalTest(unittest.TestCase):
             '((deadpkg or modalias(x)) if foo)', U), [])
         self.assertEqual(conditional_dead_plain(
             '((deadpkg and modalias(x)) if foo)', U), ['deadpkg'])
+
+    def test_r10_same_trigger_demorgan_packageand(self):
+        # Same-trigger duplicate branches count (or and and);
+        # a negated sibling still masks.
+        for expr in ('((deadpkg if foo) or (deadpkg if foo))',
+                     '((deadpkg if foo) and (deadpkg if foo))',
+                     '((deadpkg if foo) or (deadpkg if bar))',
+                     'not (not (deadpkg if foo) and '
+                     'not (deadpkg if foo))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        for expr in ('((deadpkg if foo) or (not deadpkg))',
+                     '((deadpkg if foo) and '
+                     '(not deadpkg or not foo))'):
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
+        # DeMorgan / implication writings are the same conditional.
+        for expr in ('(not foo or deadpkg)', '(deadpkg or not foo)',
+                     'not (foo and not deadpkg)',
+                     '((not foo or deadpkg) or '
+                     '(not foo or deadpkg))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['deadpkg'], expr)
+        for expr in ('(foo or not deadpkg)',
+                     'not (deadpkg and not foo)',
+                     '(foo or deadpkg)'):
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
+        # Packageand is a conjunction trigger: reachable only
+        # when every component is live, in context and as mask.
+        self.assertEqual(packageand_components(
+            'packageand(foo:bar)'), ['foo', 'bar'])
+        self.assertEqual(conditional_dead_plain(
+            '(deadpkg if packageand(foo:bar))', U), ['deadpkg'])
+        for expr in ('(deadpkg if packageand(foo:dead2))',
+                     '(deadpkg if packageand(deadpkg:foo))'):
+            self.assertEqual(conditional_dead_plain(expr, U), [],
+                             expr)
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or packageand(foo:dead2)) if bar)', U),
+            ['deadpkg'])
+        self.assertEqual(conditional_dead_plain(
+            '((deadpkg or packageand(foo:baz)) if bar)', U), [])
 
 
 class KindTest(unittest.TestCase):

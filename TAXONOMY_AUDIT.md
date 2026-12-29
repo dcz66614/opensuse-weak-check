@@ -4,11 +4,19 @@ Atoms/declarants: plain-name 1,499/733 · modalias 8,015/121 ·
 packageand 263/240 · namespace 139/102 · file-path 43/22 ·
 soname 1/1. Modalias (hardware-match Supplements triggers) and
 packageand (conjunction triggers) are solver-native and excluded
-from genuine; namespace is one kind for every capability namespace
+from genuine; packageand 263 is trigger entries, not dead atoms:
+212 all-components-live (reachable, not rot), 51 entries/51
+declarants dead-component (29 distinct, never fire, trigger rot
+excluded from genuine and conditional); namespace is one kind for every capability namespace
 (perl(Foo::Bar), rubygem(foo), autoyast(add-on), filesystem(btrfs),
 product(openSUSE), user(nobody)-32bit), ordinary capability
 namespaces, not triggers. Genuine counts only dead plain names
-(733/15,746 census, 4/36 pilot, 7/240 main), a lower bound:
+(733/15,746 census, 4/36 pilot, 7/240 main): an upper bound on
+unintentional plain-name rot, a lower bound on all dead-name rot;
+strict 692 is the direct non-rich subset. Python flavor-split:
+260/733 genuine declarants are python313-/314- flavor copies
+(382 atoms, 490 occurrences; deduped 599 declarant names), so the
+declarant rate double-counts flavor pairs.
 file/capability/soname dead atoms are F but not genuine because
 primary metadata does not enumerate every file/capability. The
 single dead soname is libyaml-cpp.so.0.8()(64bit) (kailee

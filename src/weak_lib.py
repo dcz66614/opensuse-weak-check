@@ -94,6 +94,16 @@ the genuine headline, but a dead modalias/packageand trigger is
 solver-native reachable for conditional rot; file/soname/namespace
 dead triggers are not.
 
+r10: conditional detection is syntax-invariant under DeMorgan /
+implication rewriting (not (foo and not dead) == (not foo or dead)
+== (dead if foo)), and a same-trigger duplicate branch
+((dead if foo) or (dead if foo), likewise and) counts: a sibling
+conditional branch containing the same dead plain target is not a
+masking alternative. Packageand framing: packageand(a:b) is a
+conjunction trigger, not a dead atom -- it is reachable only when
+every component is live; a dead component (packageand(foo:dead))
+makes the trigger unreachable, in context and as a branch mask.
+
 r7: a chained comparator (foo >= 1 <= 2, in any spacing, including
 after a parenthesised versioned atom) is residue and fails closed;
 only the first comparator+version is stripped. Conditional masked
@@ -524,10 +534,76 @@ def eval_expr(expr, universe, extra_live=frozenset()):
     return _can_be(ast, universe, True, extra_live), dead, live
 
 
+def packageand_components(a):
+    """Components of a packageand(a:b) conjunction trigger, else []."""
+    if a.startswith('packageand(') and a.endswith(')'):
+        return a[len('packageand('):-1].split(':')
+    return []
+
+
+def _nnf(node, neg=False):
+    """Negation normal form (r10 DeMorgan): push `not` through
+    and/or/implies/unless/ite so equivalent writings of a
+    conditional -- (dead if foo), (not foo or dead),
+    not (foo and not dead) -- reach visit() in the same shape."""
+    kind = node[0]
+    if kind == 'atom':
+        return ('not', node) if neg else node
+    if kind == 'not':
+        return _nnf(node[1], not neg)
+    if kind in ('and', 'or'):
+        op = kind if not neg else ('or' if kind == 'and' else 'and')
+        return (op, _nnf(node[1], neg), _nnf(node[2], neg))
+    if kind == 'implies':  # cond -> branch
+        if not neg:
+            return ('implies', _nnf(node[1]), _nnf(node[2]))
+        return ('and', _nnf(node[1]), _nnf(node[2], True))
+    if kind == 'unless':  # branch unless cond == (not cond) -> branch
+        if not neg:
+            return ('unless', _nnf(node[1]), _nnf(node[2]))
+        return ('and', _nnf(node[2], True), _nnf(node[1], True))
+    if kind == 'ite':
+        if not neg:
+            return ('ite', _nnf(node[1]), _nnf(node[2]), _nnf(node[3]))
+        return ('or',
+                ('and', _nnf(node[1]), _nnf(node[2], True)),
+                ('and', _nnf(node[1], True), _nnf(node[3], True)))
+    raise ValueError(kind)
+
+
+def _as_implies(node):
+    """(not B or A) / (A or not B) is B -> A (r10): recognise the
+    DeMorgan writing of a conditional branch. Returns
+    (cond, branch) or None."""
+    if node[0] != 'or':
+        return None
+    for neg_side, branch in ((node[1], node[2]), (node[2], node[1])):
+        if neg_side[0] == 'not':
+            return neg_side[1], branch
+    return None
+
+
+def _cond_branch_atoms(node):
+    """Dead-target position atoms of a conditional node (implies /
+    unless / ite / DeMorgan or-form), else empty set. Used to tell
+    a same-target sibling branch from a masking alternative."""
+    imp = _as_implies(node)
+    if imp:
+        return set(_atoms(imp[1]))
+    if node[0] == 'implies':
+        return set(_atoms(node[2]))
+    if node[0] == 'unless':
+        return set(_atoms(node[1]))
+    if node[0] == 'ite':
+        return set(_atoms(node[2])) | set(_atoms(node[3]))
+    return set()
+
+
 def conditional_dead_plain(expr, universe):
-    """Dead plain atoms in a triggered branch of if/unless/else whose
-    trigger is reachable: satisfiable entry, silently dead target when
-    the condition holds. Reported separately from the headline."""
+    """Dead plain atoms in a triggered branch of if/unless/else
+    (or its DeMorgan equivalent) whose trigger is reachable:
+    satisfiable entry, silently dead target when the condition
+    holds. Reported separately from the headline."""
     if expr in universe:
         return []
     # Conditional rot is separate from the headline: an entry that
@@ -536,10 +612,8 @@ def conditional_dead_plain(expr, universe):
     if not eval_expr(expr, universe)[0]:
         return []
     parts = parts_of(expr)
-    if not any(p in ('if', 'unless') for p in parts):
-        return []
     try:
-        ast = _Parser(parts).parse()
+        ast = _nnf(_Parser(parts).parse())
     except ValueError:
         return []
     out = []
@@ -548,7 +622,8 @@ def conditional_dead_plain(expr, universe):
         # Two-assignment minimal-subset check (r9), sharing one
         # live/non-plain assignment: (1) context holds in reality
         # (dead plain False; dead non-plain free only if solver-
-        # native modalias/packageand in context, free in branch),
+        # native modalias, or packageand with every component
+        # live -- r10: packageand(foo:dead) can never fire),
         # so a shared branch/trigger conjunction cannot fire its
         # own trigger, but an alternative live trigger path can;
         # (2) branch+context is not already satisfiable in reality
@@ -557,29 +632,49 @@ def conditional_dead_plain(expr, universe):
         # together under that same assignment, so tautology
         # triggers count only when genuinely required and negated
         # self-implication (dead if not dead) never counts.
+        # Context entries are (node, want, origin); a sibling
+        # conditional branch whose target contains a candidate
+        # dead plain atom is dropped (r10 same-trigger duplicate:
+        # ((dead if foo) or (dead if foo)) -- the sibling is the
+        # same conditional, not a masking alternative; a sibling
+        # like (not dead) is kept and still masks).
         plain = [a for a in dict.fromkeys(_atoms(branch))
                  if a not in universe and is_plain(a)]
         if not plain:
             return
         plain_set = set(plain)
+        context = [(node, want) for node, want, origin in context
+                   if not (origin == 'sibling'
+                           and _cond_branch_atoms(node) & plain_set)]
         context_atoms = {a for node, _ in context
                          for a in _atoms(node)}
         all_atoms = list(dict.fromkeys(
             _atoms(branch) + [a for node, _ in context
                               for a in _atoms(node)]))
+
+        def reachable(a):
+            # Dead non-plain atom free only if solver-native:
+            # modalias hardware match, or packageand whose every
+            # component is live (r10). In branch position the same
+            # rule applies, so packageand(foo:dead) cannot mask.
+            if atom_kind(a) == 'modalias':
+                return True
+            if atom_kind(a) == 'packageand':
+                return all(c in universe
+                           for c in packageand_components(a))
+            return a not in context_atoms
+
         # Variables: revival bits for branch plain atoms, plus one
-        # shared bit per live / non-plain atom. Other dead plain
-        # atoms are False in both assignments.
+        # shared bit per live / reachable non-plain atom. Other
+        # dead plain atoms are False in both assignments.
         shared = []
         for a in all_atoms:
             if a in plain_set:
                 continue
             if a not in universe and is_plain(a):
                 continue
-            if (a not in universe and a in context_atoms
-                    and atom_kind(a) not in ('modalias',
-                                             'packageand')):
-                continue  # dead non-native context atom: False
+            if a not in universe and not reachable(a):
+                continue  # dead non-native/unreachable atom: False
             shared.append(a)
         variables = plain + shared
         minimal = []
@@ -660,39 +755,52 @@ def conditional_dead_plain(expr, universe):
         # entry to be satisfied in the scenario being traced.
         # Condition subexpressions are not visited: a dead atom in
         # condition position is not a conditional target.
+        imp = _as_implies(node) if required else None
+        if imp:
+            cond, branch = imp
+            ctx = context + ((cond, True, 'trigger'),)
+            collect(branch, ctx)
+            visit(branch, ctx, True)
+            return
         kind = node[0]
         if kind == 'implies':
             if required:
-                ctx = context + ((node[1], True),)
+                ctx = context + ((node[1], True, 'trigger'),)
                 collect(node[2], ctx)
                 visit(node[2], ctx, True)
         elif kind == 'unless':
             if required:
-                ctx = context + ((node[2], False),)
+                ctx = context + ((node[2], False, 'trigger'),)
                 collect(node[1], ctx)
                 visit(node[1], ctx, True)
         elif kind == 'ite':
             if required:
-                ctx_t = context + ((node[1], True),)
-                ctx_f = context + ((node[1], False),)
+                ctx_t = context + ((node[1], True, 'trigger'),)
+                ctx_f = context + ((node[1], False, 'trigger'),)
                 collect(node[2], ctx_t)
                 collect(node[3], ctx_f)
                 visit(node[2], ctx_t, True)
                 visit(node[3], ctx_f, True)
         elif kind == 'and':
             if required:
-                visit(node[1], context + ((node[2], True),), True)
-                visit(node[2], context + ((node[1], True),), True)
+                visit(node[1],
+                      context + ((node[2], True, 'sibling'),), True)
+                visit(node[2],
+                      context + ((node[1], True, 'sibling'),), True)
             else:
                 visit(node[1], context, False)
                 visit(node[2], context, False)
         elif kind == 'or':
             if required:
-                visit(node[1], context + ((node[2], False),), True)
-                visit(node[2], context + ((node[1], False),), True)
+                visit(node[1],
+                      context + ((node[2], False, 'sibling'),), True)
+                visit(node[2],
+                      context + ((node[1], False, 'sibling'),), True)
             else:
-                visit(node[1], context + ((node[2], False),), False)
-                visit(node[2], context + ((node[1], False),), False)
+                visit(node[1],
+                      context + ((node[2], False, 'sibling'),), False)
+                visit(node[2],
+                      context + ((node[1], False, 'sibling'),), False)
         elif kind == 'not':
             visit(node[1], context, not required)
 

@@ -203,3 +203,24 @@ BRIEF: excluded from genuine headline, solver-native reachable as
 conditional trigger, unlike file/soname/namespace triggers.
 Census conditional unchanged (4). Headline unchanged: pilot 4/36,
 main 7/240, census 733/15,746. Tests 63.
+
+r10 review corrections (2026-12-29, estimand/headline unchanged):
+paper reproducibility was stale (62 tests, r1--r7); now 64 tests,
+r1--r10, and verify.py guards the paper/RESULTS test count against
+the live unittest count. Conditional: same-trigger duplicate
+branches ((dead if foo) or/and (dead if foo)) count, and DeMorgan
+writings ((not foo or dead), not (foo and not dead)) are the same
+conditional as (dead if foo); a negated sibling still masks.
+Packageand framing: 263 trigger entries, not dead atoms -- 212
+all-components-live (reachable, not rot), 51 entries/declarants
+dead-component (29 distinct, never fire); a packageand conditional
+trigger/mask is reachable only when every component is live.
+Genuine/strict framing: genuine is an upper bound on unintentional
+plain-name rot and a lower bound on all dead-name rot; strict is
+its direct non-rich subset (exact single-plain-atom definition in
+code, census strict unchanged 692). Python flavor-split caveat:
+260/733 genuine declarants are python313-/314- flavor copies
+(382 atoms, 490 occurrences, deduped 599 declarant names), so the
+declarant rate double-counts flavor pairs. Audits for packageand
+and python_flavor ship in summary.json. Headline unchanged:
+pilot 4/36, main 7/240, census 733/15,746, conditional 4. Tests 64.

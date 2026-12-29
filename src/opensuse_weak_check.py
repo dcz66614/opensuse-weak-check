@@ -13,7 +13,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from weak_lib import eval_expr, atom_kind, is_plain, conditional_dead_plain  # noqa: E402
+from weak_lib import (eval_expr, atom_kind, is_plain,  # noqa: E402
+                      conditional_dead_plain, packageand_components)
 
 NS = {'c': 'http://linux.duke.edu/metadata/common',
       'rpm': 'http://linux.duke.edu/metadata/rpm'}
@@ -67,6 +68,16 @@ def analyze(raw_dir):
             best[k] = p
     elig = [p for p in best.values() if any(p[f] for f in FIELDS)]
 
+    def is_strict_token(tok):
+        # r10: strict = direct non-rich entry: one plain atom,
+        # optionally with a version constraint. Rich operators
+        # (and/or/if/unless/without/not, parentheses, capability
+        # atoms) are never strict, even when the old substring
+        # test missed them (dead without foo, not dead).
+        m = re.fullmatch(
+            r'([^\s()]+?)(?:\s*(?:>=|<=|!=|>|<|=)\s*[^\s()]+)?', tok)
+        return bool(m) and is_plain(m.group(1))
+
     def classify(p):
         de = []
         cond = []
@@ -80,8 +91,7 @@ def analyze(raw_dir):
                 if cda:
                     cond.append(dict(field=f, token=tok, dead_atoms=cda))
         genuine = [e for e in de if any(is_plain(a) for a in e['dead_atoms'])]
-        strict = [e for e in genuine
-                  if not any(op in e['token'] for op in ('(', ' and ', ' or '))]
+        strict = [e for e in genuine if is_strict_token(e['token'])]
         return de, genuine, strict, cond
 
     def key(p):
@@ -162,8 +172,7 @@ def analyze(raw_dir):
                     if any(is_plain(a) for a in dead):
                         pf['genuine_entries'] += 1
                         seen.add('genuine')
-                        if not any(op in tok
-                                   for op in ('(', ' and ', ' or ')):
+                        if is_strict_token(tok):
                             pf['strict_entries'] += 1
                             seen.add('strict')
             for lab in seen:
@@ -307,6 +316,47 @@ def analyze(raw_dir):
             re.search(r'(?i)(^|[-_])sphinx', a))),
         bit32=category(lambda a: a.endswith('-32bit')),
     )
+    # r10 packageand framing audit: packageand(a:b) is a
+    # conjunction trigger, not a dead atom. Of its census
+    # occurrences in unsatisfiable entries, most have every
+    # component live (trigger reachable, not rot); only the
+    # dead-component subset can never fire. Counted over all
+    # eligible entries (the taxonomy 263 is the same set: every
+    # packageand entry is unsatisfiable vs the universe).
+    pa_entries = pa_all_live = pa_dead_comp = 0
+    pa_decl, pa_dead_decl, pa_dead_atoms = set(), set(), set()
+    for p in elig:
+        for f in FIELDS:
+            for tok in p[f]:
+                for m in re.finditer(r'packageand\([^)]*\)', tok):
+                    comps = packageand_components(m.group(0))
+                    pa_entries += 1
+                    pa_decl.add((p['name'], p['arch']))
+                    dead_comps = [c for c in comps if c not in universe]
+                    if dead_comps:
+                        pa_dead_comp += 1
+                        pa_dead_decl.add((p['name'], p['arch']))
+                        pa_dead_atoms.update(dead_comps)
+                    else:
+                        pa_all_live += 1
+    audits['packageand'] = dict(
+        entries=pa_entries, declarants=len(pa_decl),
+        all_live_component_entries=pa_all_live,
+        dead_component_entries=pa_dead_comp,
+        dead_component_declarants=len(pa_dead_decl),
+        dead_components_distinct=len(pa_dead_atoms))
+    # r10 python flavor-split caveat: python313-/python314-
+    # declarants are flavor copies of one upstream package; the
+    # same missing flavor target is counted once per flavor
+    # declarant. Deduping flavor in declarant names bounds the
+    # double count (headline stays declarant-based, frozen).
+    flavor = category(lambda a: bool(re.match(r'python3\d+-', a)))
+    audits['python_flavor'] = dict(
+        **flavor,
+        genuine_declarants_flavor_deduped=len({
+            re.sub(r'python3\d+', 'python3XX', n)
+            for n, _ats in genuine_decl_atoms}),
+        genuine_declarants=len(genuine_decl_atoms))
     # Confirmed-rot subset, not a sensitivity subtraction (r4).
     audits['weakremover_droplist'][
         'confirmed_rot_only_droplist_declarants'] = (

@@ -4221,6 +4221,22 @@
    "occurrences": 259,
    "declarants_any": 26,
    "declarants_only": 24
+  },
+  "packageand": {
+   "entries": 263,
+   "declarants": 240,
+   "all_live_component_entries": 212,
+   "dead_component_entries": 51,
+   "dead_component_declarants": 51,
+   "dead_components_distinct": 29
+  },
+  "python_flavor": {
+   "distinct_atoms": 382,
+   "occurrences": 490,
+   "declarants_any": 260,
+   "declarants_only": 260,
+   "genuine_declarants_flavor_deduped": 599,
+   "genuine_declarants": 733
   }
  },
  "genuine_dead_atoms": {

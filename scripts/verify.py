@@ -167,6 +167,14 @@ ck('audit sphinx', r['audits']['sphinx'] == dict(
 ck('audit 32bit', r['audits']['bit32'] == dict(
     distinct_atoms=246, occurrences=259, declarants_any=26,
     declarants_only=24))
+ck('audit packageand framing', r['audits']['packageand'] == dict(
+    entries=263, declarants=240, all_live_component_entries=212,
+    dead_component_entries=51, dead_component_declarants=51,
+    dead_components_distinct=29))
+ck('audit python flavor split', r['audits']['python_flavor'] == dict(
+    distinct_atoms=382, occurrences=490, declarants_any=260,
+    declarants_only=260, genuine_declarants_flavor_deduped=599,
+    genuine_declarants=733))
 ck('summary genuine_declarants 733',
    s['genuine_declarants'] == r['genuine_declarants']
    and len(s['genuine_declarants']) == 733)
@@ -217,15 +225,19 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 63/63'),
+                       'Tests 64/64', '212/263', '260/733',
+                       'deduped 599', 'upper bound on unintentional'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
-                      'solver-native\nreachable for conditional rot'),
+                      'solver-native\nreachable for conditional rot',
+                      '64 tests', 'r1--r10', '212 have every component',
+                      '260/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
                      'not recognisable/renamed rot',
-                     'solver-native reachable for conditional rot'),
+                     'solver-native\nreachable for conditional rot',
+                     '212/263', '260/733'),
         'README.md': ('all 4 name-reachable, exactly 3',
                       'version-reachable', 'not recognisable/renamed rot'),
         'TAXONOMY_AUDIT.md': ('8,015', '263', '139', 'weakremover',
@@ -252,6 +264,26 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'exactly 3 name-reachable',
                   'exactly 3 are name-reachable'):
         ck(f'{doc} no stale wording {stale!r}', stale not in text)
+
+# r10: paper/RESULTS test count guarded against live unittest count
+import unittest
+_n_tests = unittest.TestLoader().discover(
+    os.path.join(ROOT, 'tests')).countTestCases()
+ck(f'live test count {_n_tests}', _n_tests == 64)
+for doc, needle in (('paper.tex', f'({_n_tests} tests'),
+                    ('RESULTS.md', f'Tests {_n_tests}/{_n_tests}')):
+    ck(f'{doc} test count current',
+       needle in open(os.path.join(ROOT, doc)).read())
+for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
+            'TAXONOMY_AUDIT.md'):
+    text = open(os.path.join(ROOT, doc)).read()
+    for stale in ('62 tests', 'r1--r7', '263 dead atoms',
+                  '8,015/263 dead', 'Tests 63',
+                  'dead modalias/packageand trigger is solver-native',
+                  'dead modalias/\npackageand trigger'):
+        ck(f'{doc} no stale r10 {stale!r}', stale not in text)
+    for needle in ('212', '51', '260/733', '599'):
+        ck(f'{doc} contains r10 {needle}', needle in text)
 
 failed = [n for n, ok in checks if not ok]
 print(f"verify {len(checks) - len(failed)}/{len(checks)}")

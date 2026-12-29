@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r9 review corrections
+NO-GO 2/36, which explicitly required this). r1-r10 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -10,7 +10,13 @@ sensitivity, cluster caveat. Pilot/main/census headline unchanged
 by r2: genuine 4/36, 7/240, 733/15,746.
 
 Framing: "genuine" is a dead plain name against the default
-oss+non-oss universe. That is an upper bound on unintentional rot,
+oss+non-oss universe. It is an upper bound on unintentional
+plain-name rot and simultaneously a lower bound on all dead-name
+rot (plain names only; file/capability/soname rot and conditional
+rot are additional). Strict (692/15,746) is the subset whose dead
+plain atom is a direct non-rich entry (one plain atom, optionally
+version-constrained); genuine-minus-strict is rich-entry rot, not
+a different estimand.
 not proof of it: dead names include renamed/removed targets,
 versioned names, legacy/binary names, names that resolve only in
 external repos (Packman) or other products (Leap/SLES/Aeon/Kalpa),
@@ -51,10 +57,13 @@ in the headline; a dead atom masked by a live OR alternative in the
 same branch (`(dead or foo) if bar`) is not conditional rot, while
 dead OR alternatives with no live cover (`(dead or dead2) if bar`)
 count both (minimal-subset check, r6; two-assignment shared-atom/
-tautology/negated-implication check, r9). Modalias/packageand atoms
-are excluded from the genuine headline, but a dead modalias/
-packageand trigger is solver-native reachable for conditional rot;
-dead file/soname/namespace triggers are not.
+tautology/negated-implication check, r9; same-trigger duplicates
+and DeMorgan writings count identically, r10: `(not foo or dead)`
+and `not (foo and not dead)` are `(dead if foo)`). Modalias atoms
+are excluded from the genuine headline, but a modalias trigger is
+solver-native reachable for conditional rot; a packageand trigger
+is reachable only when every component is live (below); dead
+file/soname/namespace triggers are not reachable.
 
 ## Result
 - **Pilot genuine-F 4/36 (11.1%, Wilson 95% 4.4-25.3%) — gate >=3/36 GO.**
@@ -116,7 +125,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 63/63 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 64/64 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -126,6 +135,12 @@ namespace 139/102; file-path 43/22; soname 1/1. Modalias
 (hardware-match Supplements triggers) and packageand (conjunction
 triggers) are solver-native and excluded from genuine by design;
 they inflate raw F/entry-unsat (Supplements unsat 8,136/14,387).
+Packageand framing (r10): 263 is trigger entries, not dead atoms:
+212/263 have every component live (trigger reachable, not rot);
+51 entries / 51 declarants have a dead component (29 distinct
+dead components) and can never fire -- trigger rot, excluded from
+genuine and from conditional (whose target is a plain branch
+atom), so genuine understates that slice.
 Namespace is one kind for every capability namespace, colon or not
 (perl(Foo::Bar), rubygem(foo), autoyast(add-on), filesystem(btrfs),
 product(openSUSE), user(nobody)-32bit): ordinary capability
@@ -149,6 +164,14 @@ by patterns-*-32bit meta-bundles. Patterns declarants overall:
 70/149 eligible patterns are genuine with 507 dead plain atoms;
 excluding patterns, genuine is 663/15,597 non-pattern declarants
 (4.3%), so patterns inflate atom counts, not the declarant rate.
+Python flavor-split caveat (r10): 260/733 genuine declarants are
+python313-/python314- flavor copies (382 distinct dead flavor
+atoms, 490 occurrences; the same missing flavor target counted
+once per flavor declarant). Deduping flavor in declarant names
+gives 599 distinct genuine declarant names vs 733 declarants, so
+the declarant rate double-counts flavor pairs; pilot/main flavor
+cases (cupy/hist, dataclasses/rasterio) are the same phenomenon
+in miniature. Headline stays declarant-based (frozen).
 Masked/version-marker sensitivity (corrected r6): of 1,498 genuine
 entries, 2 have no single pivotal dead plain atom, for different
 reasons. One is joint-plain (pantheon-sideload Supplements
@@ -204,8 +227,11 @@ genuine rate (2.9% main, 4.7% census, 4.6% after Packman
 sensitivity), concentrated in Recommends (13.0% of declarants).
 Caveats: dead-name rate is an upper bound on unintentional rot;
 F headline must never be quoted without the modalias/packageand
-exclusion; genuine is plain-name only (lower bound, conditional rot
-additional); Wilson 95% intervals ignore clustering; Tumbleweed rolling
+exclusion; genuine is an upper bound on unintentional plain-name
+rot and a lower bound on all dead-name rot (conditional and
+dead-component packageand trigger rot additional); Wilson 95%
+intervals ignore clustering and python flavor-split double
+counting (260/733, deduped 599 names); Tumbleweed rolling
 snapshot, not Leap; static resolvability, not measured install
 impact.
 

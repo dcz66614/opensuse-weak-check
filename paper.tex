@@ -29,9 +29,13 @@ snapshot. A Packman external-repo audit fully explains
 14/733 genuine declarants (sensitivity 719/15,746, 4.6\%).
 Hard-Requires plain-name dead declarants are 2/15,746 (0.01\%), both
 the intentional \texttt{this-is-only-for-build-envs} sentinel.
-Solver-native Supplements triggers (modalias 8,015 and packageand
-263 dead atoms) are excluded from the genuine estimand by design.
-The dead-name rate is an upper bound on unintentional rot.
+Solver-native Supplements triggers (modalias 8,015 atoms and
+packageand 263 trigger entries, 212 with every component live and
+51 dead-component/never-fire) are excluded from the genuine
+estimand by design. The genuine rate is an upper bound on
+unintentional plain-name rot and a lower bound on all dead-name
+rot; 260/733 genuine declarants are python flavor copies
+(deduped 599 names), so the declarant rate double-counts pairs.
 \end{abstract}
 
 \section{Introduction}
@@ -72,9 +76,12 @@ universe; version constraints are ignored for existence. A declarant
 is F if it has at least one unsatisfiable weak entry, genuine-F if an
 unsatisfiable entry contains a dead plain package name, and
 genuine-strict if that dead plain atom sits in a direct non-rich
-entry. File-path, capability, namespace, and soname dead atoms are F
-but not genuine, because primary metadata does not enumerate every
-file or capability; genuine is therefore a lower bound.
+entry (one plain atom, optionally version-constrained; strict is a
+subset of genuine, not a separate estimand). File-path, capability,
+namespace, and soname dead atoms are F but not genuine, because
+primary metadata does not enumerate every file or capability;
+genuine is therefore a lower bound on all dead-name rot, while
+remaining an upper bound on unintentional plain-name rot.
 Operator semantics follow RPM rich dependencies: \texttt{and}/
 \texttt{with} conjunction, \texttt{or} disjunction,
 \texttt{without} AND NOT, \texttt{A if B} implication $B \rightarrow
@@ -102,9 +109,12 @@ dead OR alternatives with no live cover count both, by a
 minimal-subset check (non-plain dead atoms free in the branch,
 since modalias/namespace/file atoms may resolve in the solver;
 two-assignment shared-atom/tautology/negated-implication check,
-r9). Modalias/packageand atoms are excluded from the genuine
-headline, but a dead modalias/packageand trigger is solver-native
-reachable for conditional rot; dead file/soname/namespace
+r9; same-trigger duplicates and DeMorgan writings such as
+\texttt{(not foo or dead)} count identically to
+\texttt{(dead if foo)}, r10). Modalias atoms are excluded from the
+genuine headline, but a modalias trigger is solver-native
+reachable for conditional rot; a packageand trigger is reachable
+only when every component is live; dead file/soname/namespace
 triggers are not. Conditional rot
 is counted
 separately and never folded into the preregistered headline.
@@ -160,7 +170,13 @@ excluding cupy-only census genuine is 727/15,746), sphinx 46
 (24 only; segment filter excludes pocketsphinx and includes
 \texttt{Sphinx-doc-man}, totals unchanged;
 \texttt{python3-Sphinx} exists, per-flavor names do not), -32bit
-246 atoms but 26 declarants (24 only).
+246 atoms but 26 declarants (24 only). Python flavor-split:
+260/733 genuine declarants are python313-/python314- flavor copies
+(382 distinct dead flavor atoms, 490 occurrences), the same
+missing flavor target counted once per flavor declarant; deduping
+flavor in declarant names gives 599 names vs 733 declarants, so
+the declarant rate double-counts flavor pairs (headline stays
+declarant-based, frozen).
 Main-sample cases include
 texlive-collection-genericrecommended (two declarants),
 python313-dataclasses, xfce4-session-doc, python314-rasterio, and
@@ -189,7 +205,11 @@ Dead-atom taxonomy over unsatisfiable census entries (atoms):
 plain-name 1,499; modalias 8,015; packageand 263; namespace 139;
 file-path 43; soname 1. Modalias hardware
 matches and packageand conjunctions are libzypp solver-native
-Supplements triggers, excluded from genuine by design; namespace
+Supplements triggers, excluded from genuine by design; packageand
+263 is trigger entries, not dead atoms: 212 have every component
+live (reachable, not rot) and 51 entries/declarants have a dead
+component (29 distinct) and can never fire, a trigger-rot slice
+excluded from genuine and conditional; namespace
 is one kind for every capability namespace (perl, rubygem,
 autoyast, filesystem, product), not triggers. Raw F must never be quoted
 without the modalias/packageand exclusion. Entry-level
@@ -226,7 +246,10 @@ include renamed/removed and versioned-name targets; unresolved
 external-CUDA targets (cupy, not recognisable/renamed rot on
 present evidence); droplist names (kinit) are confirmed rot,
 external-repo, other-product, and conditional/version-gated targets,
-so the genuine rate bounds unintentional rot from above. Static
+so the genuine rate bounds unintentional plain-name rot from
+above and all dead-name rot from below; strict is its direct
+non-rich subset, and python flavor-split double counting
+(260/733, deduped 599) inflates the declarant rate. Static
 name resolvability, not measured install impact: a dead
 Suggests may matter less than a dead Recommends, and reverse-field
 rot (Enhances/Supplements) means a supplement never triggers rather
@@ -249,9 +272,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 \texttt{summary.json}; \texttt{scripts/verify.py} fail-closed checks
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers;
-\texttt{tests/test\_cli.py} (62 tests, including a synthetic
+\texttt{tests/test\_cli.py} (64 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r7 regressions (exact wide-expression SAT, comparator
+r1--r10 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 context-aware minimal-subset masking including dead OR
