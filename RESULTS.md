@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r22 review corrections
+NO-GO 2/36, which explicitly required this). r1-r23 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -71,7 +71,7 @@ conjunct cannot unmask `((dead or foo) if bar)`); monotone
 alternatives (positive only) are all-installed, mixed-role
 alternatives are subset-checked exactly. Invariance is claimed only for the tested role-preserving
 forms (left/right association, cross-if nesting, negated
-without with the condition in without-position,
+without with the target in without-position (not (cond without dead)),
 unless/unless-else, partition-DNF ite including
 compound-condition and ternary decision-tree DNF,
 ite-with-positive-sibling), judged by the same truth function
@@ -92,10 +92,16 @@ taxonomy (263 entries, malformed_entries 0), not a regex sweep
 over all tokens. The else-branch ite DNF writing
 `((foo and bar) or (not foo and dead))` is role-normalised to
 `(bar if foo else dead)`: foo is the observed condition, not an
-installable alternative. Search witnesses are recorded only
-once every revival variable is assigned, and a masked verdict
-prunes only once available scenario atoms are assigned (or
-simplified away, e.g. tautology conjuncts). Modalias must be
+installable alternative. Search witnesses are recorded per scenario (minimal under
+that scenario, shrink checked against installable
+alternatives, no global subset suppression), counted-union
+early-stop bounds coexisting witnesses, mixed-role
+alternatives positive-only in the masked AST are promoted
+to monotone to a fixed point, strictly nested partition
+cubes are ordinary DNF, wider ORs over 12 branches try
+connected-component partition subsets, and without keeps
+its target role in the AST (not (cond without dead)
+counts). Modalias must be
 well-formed `modalias(<nonempty>)`; empty/truncated forms are
 not solver-native reachable and do not mask. Modalias atoms
 are excluded from the genuine headline, but a modalias trigger is
@@ -163,7 +169,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 77/77 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 78/78 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.

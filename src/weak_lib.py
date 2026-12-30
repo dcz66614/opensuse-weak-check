@@ -387,7 +387,12 @@ class _Parser:
         while self.peek() in ('and', 'with', 'without'):
             op = self.take()
             rhs = self.parse_unary()
-            node = ('and', node, ('not', rhs) if op == 'without' else rhs)
+            # r23: keep `without` as its own AST node. Expanding
+            # it to and/not at parse time erased the target role
+            # in not (cond without dead), which then flattened
+            # to a role-changing OR-writing and masked dead.
+            node = ('without', node, rhs) if op == 'without' \
+                else ('and', node, rhs)
         return node
 
     def parse_unary(self):
@@ -419,6 +424,8 @@ def _eval(node, env):
         return all(_eval(c, env) for c in node[1:])
     if kind == 'or':
         return any(_eval(c, env) for c in node[1:])
+    if kind == 'without':
+        return _eval(node[1], env) and not _eval(node[2], env)
     if kind == 'implies':
         return (not _eval(node[1], env)) or _eval(node[2], env)
     if kind == 'unless':
@@ -463,6 +470,8 @@ def _eval3(node, env):
         if any(vals):
             return True
         return False if all(v is False for v in vals) else None
+    if kind == 'without':
+        return _eval3(('and', node[1], ('not', node[2])), env)
     if kind == 'implies':
         return _eval3(('or', ('not', node[1]), node[2]), env)
     if kind == 'unless':
@@ -612,6 +621,14 @@ def _nnf(node, neg=False):
     if kind in ('and', 'or'):
         op = kind if not neg else ('or' if kind == 'and' else 'and')
         return (op, _nnf(node[1], neg), _nnf(node[2], neg))
+    if kind == 'without':  # lhs without rhs == lhs and not rhs
+        if not neg:
+            return ('without', _nnf(node[1]), _nnf(node[2]))
+        # not (cond without target) == cond -> target: cond is
+        # the observed condition, target the positive branch
+        # (r23 negated-without AST; the DeMorgan OR-writing
+        # not ((cond) and not target) stays role-changing).
+        return ('implies', _nnf(node[1]), _nnf(node[2]))
     if kind == 'implies':  # cond -> branch
         if not neg:
             return ('implies', _nnf(node[1]), _nnf(node[2]))
@@ -644,6 +661,62 @@ def _literal(node):
         return node[1], True
     if node[0] == 'not' and node[1][0] == 'atom':
         return node[1][1], False
+    return None
+
+
+def _cond_cubes(node, neg=False):
+    """DNF cubes of a literal-only condition expression, else
+    None (r23). Handles and/or/not/without/implies/unless/ite
+    over literal leaves, so a partition branch condition
+    written (foo without bar), not (foo without bar) (an
+    implies node after _nnf) or a compound without/implies
+    is recognised by the same cube machinery as literal /
+    DeMorgan-disjunction conditions. Capped: a condition
+    whose DNF exceeds 64 cubes is not normalised."""
+    kind = node[0]
+    if kind == 'atom':
+        return [{node[1]: not neg}]
+    if kind == 'not':
+        return _cond_cubes(node[1], not neg)
+    if kind in ('and', 'or'):
+        op = kind if not neg else ('or' if kind == 'and' else 'and')
+        a, b = _cond_cubes(node[1], neg), _cond_cubes(node[2], neg)
+        if a is None or b is None:
+            return None
+        if op == 'or':
+            cubes = a + b
+        else:
+            cubes = []
+            for ca in a:
+                for cb in b:
+                    if all(ca.get(k, v) == v for k, v in cb.items()):
+                        cubes.append({**ca, **cb})
+        return cubes if cubes and len(cubes) <= 64 else None
+    if kind == 'without':  # lhs and not rhs; neg: lhs -> rhs
+        if neg:
+            return _cond_cubes(('implies', node[1], node[2]))
+        a = _cond_cubes(node[1])
+        b = _cond_cubes(node[2], True)
+        if a is None or b is None:
+            return None
+        cubes = [{**ca, **cb} for ca in a for cb in b
+                 if all(ca.get(k, v) == v for k, v in cb.items())]
+        return cubes if cubes and len(cubes) <= 64 else None
+    if kind == 'implies':  # not lhs or rhs; neg: lhs and not rhs
+        if neg:
+            return _cond_cubes(('without', node[1], node[2]))
+        a = _cond_cubes(node[1], True)
+        b = _cond_cubes(node[2])
+        if a is None or b is None:
+            return None
+        cubes = a + b
+        return cubes if len(cubes) <= 64 else None
+    if kind == 'unless':  # branch or cond
+        return _cond_cubes(('or', node[1], node[2]), neg)
+    if kind == 'ite':
+        return _cond_cubes(
+            ('or', ('and', node[1], node[2]),
+             ('and', ('not', node[1]), node[3])), neg)
     return None
 
 
@@ -685,24 +758,9 @@ def _ite_dnf(node):
     conj = [_flatten(b, 'and') for b in branches]
 
     def dnf_cubes(c):
-        """Cubes of a DNF-of-literals conjunct, else None."""
-        lit = _literal(c)
-        if lit:
-            return [{lit[0]: lit[1]}]
-        if c[0] != 'or':
-            return None
-        cubes = []
-        for d in _flatten(c, 'or'):
-            lits = [_literal(x) for x in _flatten(d, 'and')]
-            if not lits or not all(lits):
-                return None
-            cube = {}
-            for a, pol in lits:
-                if cube.get(a, pol) != pol:
-                    return None
-                cube[a] = pol
-            cubes.append(cube)
-        return cubes or None
+        """Cubes of a literal-only condition conjunct (r23:
+        without/implies/compound forms included), else None."""
+        return _cond_cubes(c)
 
     # Candidate condition atoms: literal in both polarities
     # anywhere in a branch conjunct or its DNF disjuncts.
@@ -778,6 +836,25 @@ def _ite_dnf(node):
 
     if not covered(all_cubes, sorted(cond)):
         return None
+    # Nested-cube hijack guard (r23): a branch cube strictly
+    # containing another branch's cube ((foo and bar and x)
+    # or (foo and dead) or (not foo and not bar and y) or
+    # (not foo and z)) is ordinary DNF -- bar is an
+    # installable alternative in the more specific branch
+    # and masks dead -- not a decision tree. Identical
+    # cubes (shared condition, rests as alternatives) and
+    # merely overlapping cubes ((foo without bar) / not foo
+    # / bar) still group; strictly nested cubes do not
+    # normalise (role-changing, see docs).
+    for i, cubes_i in enumerate(branch_cubes):
+        for j, cubes_j in enumerate(branch_cubes):
+            if i == j:
+                continue
+            for ci in cubes_i:
+                for cj in cubes_j:
+                    if len(ci) < len(cj) and all(
+                            cj.get(a) == p for a, p in ci.items()):
+                        return None
     return cond, rests
 
 def _roles(node, polarity=True, in_cond=False, acc=None,
@@ -836,16 +913,9 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             pol = {}
             for b in branches:
                 for c in _flatten(b, 'and'):
-                    lit = _literal(c)
-                    if lit:
-                        pol.setdefault(lit[0], set()).add(lit[1])
-                    elif c[0] == 'or':
-                        for d in _flatten(c, 'or'):
-                            for x in _flatten(d, 'and'):
-                                lit = _literal(x)
-                                if lit:
-                                    pol.setdefault(
-                                        lit[0], set()).add(lit[1])
+                    for cube in _cond_cubes(c) or []:
+                        for a, pp in cube.items():
+                            pol.setdefault(a, set()).add(pp)
             cand = {a for a, ps in pol.items() if len(ps) == 2}
             subsets = [tuple(range(len(branches)))]
             mention = tuple(
@@ -863,6 +933,39 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             # mentioning its condition atom(s) when extras do
             # not mention them (outside-mention guard below
             # still rejects hijacks).
+            # r23 connected components: branches sharing a
+            # candidate condition atom form a component; a
+            # partition subset is a union of whole components
+            # (its condition atoms link its branches, extras
+            # mentioning none of them lie elsewhere), so try
+            # each component and each union of components
+            # sharing no candidate atom with the rest. This
+            # reaches partitions whose condition atoms number
+            # three or more, which per-atom/per-pair mention
+            # subsets miss when some branch mentions only the
+            # third condition atom.
+            mention_sets = [cand & set(_atoms(b)) for b in branches]
+            parent = list(range(len(branches)))
+
+            def find(v):
+                while parent[v] != v:
+                    parent[v] = parent[parent[v]]
+                    v = parent[v]
+                return v
+
+            for i in range(len(branches)):
+                for j in range(i + 1, len(branches)):
+                    if mention_sets[i] & mention_sets[j]:
+                        parent[find(i)] = find(j)
+            comps = {}
+            for i in range(len(branches)):
+                if mention_sets[i]:
+                    comps.setdefault(find(i), []).append(i)
+            for comp in comps.values():
+                sub = tuple(sorted(comp))
+                if 1 < len(sub) < len(branches) \
+                        and sub not in subsets:
+                    subsets.append(sub)
             cand_sorted = sorted(cand)
             for size in (1, 2):
                 for atoms in combinations(cand_sorted, size):
@@ -902,6 +1005,9 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
     elif kind in ('and', 'or'):
         _roles(node[1], polarity, in_cond, acc, universe)
         _roles(node[2], polarity, in_cond, acc, universe)
+    elif kind == 'without':
+        _roles(node[1], polarity, in_cond, acc, universe)
+        _roles(node[2], not polarity, in_cond, acc, universe)
     elif kind == 'implies':
         _roles(node[1], True, True, acc, universe)
         _roles(node[2], polarity, in_cond, acc, universe)
@@ -933,6 +1039,8 @@ def _simplify(node):
         if child[0] == 'not':
             return child[1]
         return ('not', child)
+    if kind == 'without':
+        return _simplify(('and', node[1], ('not', node[2])))
     if kind == 'implies':
         return _simplify(('or', ('not', node[1]), node[2]))
     if kind == 'unless':
@@ -1085,6 +1193,33 @@ def conditional_dead_plain(expr, universe):
         return (node[0], *[_subst_true(c, atoms)
                            for c in node[1:]])
     masked_ast = _simplify(_subst_true(search_ast, monotone))
+    # Fixed-point roles (r23 mixed masked explosion): a
+    # mixed-role alternative whose negative/condition
+    # occurrences all sit in branches the monotone
+    # substitution satisfied ((dead_i or live_i) and
+    # (not live_i or baz_i), baz_i monotone) occurs only
+    # positively in the masked AST, so installing it can
+    # only help satisfy the entry -- it is monotone for
+    # every masked/trial check. Substitute such atoms True
+    # and iterate: each round can expose the next atom in a
+    # chain ((not live_i or live_{i+1}) links) as
+    # positive-only. Without the fixed point the search
+    # enumerated revival subsets of mixed-masked pairs
+    # exactly as it once did for monotone pairs.
+    promoted = set()
+    while True:
+        masked_roles = _roles(masked_ast, universe=universe)
+        newly = {a for a in available - monotone - promoted
+                 if a in masked_roles and masked_roles[a][0]
+                 and not masked_roles[a][1]
+                 and not masked_roles[a][2]}
+        if not newly:
+            break
+        promoted |= newly
+        masked_ast = _simplify(_subst_true(masked_ast, newly))
+    if promoted:
+        monotone = monotone | promoted
+        mixed = mixed - promoted
     masked_freq = {}
     for a in _atoms(masked_ast):
         masked_freq[a] = masked_freq.get(a, 0) + 1

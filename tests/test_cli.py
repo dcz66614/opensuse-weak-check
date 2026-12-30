@@ -819,7 +819,7 @@ class EvalTest(unittest.TestCase):
                      '(foo and baz) or (bar and qux and not foo))'):
             self.assertEqual(conditional_dead_plain(expr, U),
                              ['dead1'], expr)
-        # Negated-without: condition in without-position, incl.
+        # Negated-without: target in without-position, incl.
         # compound and partition-DNF conditions.
         for expr in ('not (foo without dead1)',
                      'not ((foo and bar) without dead1)',
@@ -1074,6 +1074,67 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(conditional_dead_plain(
             'not ((foo without bar) and not dead1)', U), [])
 
+
+    def test_r23_mixed_fixed_point_hijack_components_neg_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z'}
+        # Mixed masked explosion, fixed-point roles: live_i is
+        # mixed-role (positive in the dead pair, negative in
+        # the baz_i conjunct) but positive-only in the masked
+        # AST once monotone baz_i is substituted, so it is
+        # promoted and the dead pair vanishes; the chained
+        # variant needs the iteration to reach a fixed point.
+        n = 24
+        live = {f'live{i}' for i in range(n)} | \
+            {f'baz{i}' for i in range(n)}
+        self.assertEqual(conditional_dead_plain(
+            '((dead0 if foo) and ' + ' and '.join(
+                f'((dead{i+1} or live{i}) and '
+                f'(not live{i} or baz{i}))' for i in range(n))
+            + ')', U | live), ['dead0'])
+        live = {f'live{i}' for i in range(n)}
+        self.assertEqual(conditional_dead_plain(
+            '((dead0 if foo) and '
+            + ' and '.join(f'(dead{i+1} or live{i})'
+                           for i in range(n))
+            + ' and '
+            + ' and '.join(f'(not live{i} or live{i+1})'
+                           for i in range(n - 1))
+            + ' and (not live23 or baz))', U | live), ['dead0'])
+        # _ite_dnf nested-cube hijack: strictly nested branch
+        # cubes are ordinary DNF (bar installable, masks
+        # dead1); identical/overlapping cubes still group.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and dead1) or '
+            '(not foo and not bar and y) or (not foo and z))',
+            U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (foo and dead2) '
+            'or (not foo and baz))', U), ['dead1', 'dead2'])
+        # >12 branches, connected components: a three-atom
+        # partition subset (some branch mentions only the
+        # third condition atom) is one component, extras with
+        # their own both-polarity atoms are others.
+        extras = ' or '.join(
+            f'((x{i} and not y{i}) or (not x{i} and not z{i}))'
+            for i in range(6))
+        U2 = U | {f'{p}{i}' for i in range(6) for p in 'xyz'}
+        self.assertEqual(conditional_dead_plain(
+            '(((foo and bar and dead1) or '
+            '(foo and not bar and qux) or '
+            '(not foo and baz and qux) or (not baz and qux)) '
+            f'or {extras})', U2), ['dead1'])
+        # Negated-without AST: without keeps its target role;
+        # not (cond without dead) counts, nested without in
+        # target position and plain without do not.
+        for expr, want in (
+                ('not ((foo without bar) without dead1)',
+                 ['dead1']),
+                ('not (foo without (bar without dead1))', []),
+                ('(foo without dead1)', []),
+                ('(((foo without bar) and dead1) or '
+                 '(not (foo without bar) and baz))', ['dead1'])):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             want, expr)
 
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',

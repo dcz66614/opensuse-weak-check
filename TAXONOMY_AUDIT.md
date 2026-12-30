@@ -80,7 +80,7 @@ Examples in summary.json; audit in EXTERNAL_AUDIT.json.
 
 Census: F 1,173/15,746, genuine 733/15,746, strict 691/15,746.
 
-Conditional rot (r22) is a semantic root witness: minimal
+Conditional rot (r23) is a semantic root witness: minimal
 dead-plain revival, entry false in reality and under every
 installation subset of available alternatives (live/native
 atoms with a positive outside-condition occurrence, even if

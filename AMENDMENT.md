@@ -356,3 +356,13 @@ partition subsets per candidate atom/pair (extras with own
 both-polarity atoms no longer poison the targeted subset),
 negated-without literal forms. Census unchanged: genuine
 733, strict 691, conditional 4. Tests 77.
+
+r23 (Gemini FAIL): mixed masked explosion fixed-point roles
+(mixed alternatives positive-only in the masked AST promoted
+to monotone iteratively), _ite_dnf strictly-nested-cube
+hijack guard and >12-branch connected-component partition
+subsets, negated-without AST node (without keeps target
+role; not (cond without dead) counts), docs wording
+(target, not condition, in without-position). Census
+unchanged: genuine 733, strict 691, conditional 4.
+Tests 78.
