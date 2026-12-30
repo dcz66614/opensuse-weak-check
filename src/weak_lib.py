@@ -562,6 +562,27 @@ def _sat_specialized(node, env):
                 return all(solve(c[0] if len(c) == 1
                                  else ('and', *c))
                            for c in comps.values())
+        # Pure-literal elimination (r25): an atom occurring
+        # only positively/negatively in the specialized AST
+        # can be fixed to satisfy those occurrences; without
+        # it a top-level OR of independent mixed pairs still
+        # branched over every pair.
+        pol = {}
+        def collect(m, neg=False):
+            if m[0] == 'atom':
+                pol.setdefault(m[1], set()).add(not neg)
+            elif m[0] == 'not':
+                collect(m[1], not neg)
+            elif m[0] != 'const':
+                for c in m[1:]:
+                    collect(c, neg)
+        collect(n)
+        pure = {a: next(iter(ps)) for a, ps in pol.items()
+                if len(ps) == 1}
+        if pure:
+            for a, bit in pure.items():
+                n = subst_atom(n, a, bit)
+            return solve(n)
         freq = {}
         for a in _atoms(n):
             freq[a] = freq.get(a, 0) + 1
@@ -791,6 +812,28 @@ def _cond_cubes(node, neg=False):
     return None
 
 
+def _branch_conjuncts(b):
+    """Conjuncts of a partition-DNF branch (r24/r25): a
+    branch written ((foo and dead) without bar) is the
+    conjunction foo and dead and not bar, and a compound
+    without rhs is negated in NNF (((foo and dead) without
+    (bar and baz)) == foo and dead and (not bar or not
+    baz); ((foo and dead) without (bar without baz)) ==
+    foo and dead and (bar -> baz)), so the condition
+    conjunct reaches the cube machinery in the same shape
+    as its DeMorgan writing. Shared by _ite_dnf and the
+    _roles >12-branch candidate scan, which previously
+    flattened only 'and' and missed without branches."""
+    if b[0] == 'and':
+        out = []
+        for c in b[1:]:
+            out.extend(_branch_conjuncts(c))
+        return out
+    if b[0] == 'without':
+        return _branch_conjuncts(b[1]) + [_nnf(b[2], True)]
+    return [b]
+
+
 def _ite_dnf(node):
     """Partition-DNF writing of a (possibly nested/compound)
     ite, else None (r17, generalised r21). Returns
@@ -827,26 +870,7 @@ def _ite_dnf(node):
     if len(branches) < 2:
         return None
 
-    def branch_conjuncts(b):
-        # Without-flatten (r24): a branch written
-        # ((foo and dead) without bar) is the conjunction
-        # foo and dead and not bar; flattening only 'and'
-        # left the without node as a single conjunct whose
-        # cubes mention rest atoms, so the branch was
-        # misclassified (condition missed / rest hijacked).
-        # Expand without in positive branch position into
-        # lhs conjuncts plus negated rhs. (Negated without
-        # at the root is handled by _nnf, not here.)
-        if b[0] == 'and':
-            out = []
-            for c in b[1:]:
-                out.extend(branch_conjuncts(c))
-            return out
-        if b[0] == 'without':
-            return branch_conjuncts(b[1]) + [('not', b[2])]
-        return [b]
-
-    conj = [branch_conjuncts(b) for b in branches]
+    conj = [_branch_conjuncts(b) for b in branches]
 
     def dnf_cubes(c):
         """Cubes of a literal-only condition conjunct (r23:
@@ -973,6 +997,43 @@ def _ite_dnf(node):
             if i != j and union_covers(cubes_i, cubes_j) \
                     and not union_covers(cubes_j, cubes_i):
                 return None
+    # Distributive-split bypass (r25): splitting a padded
+    # branch by distributivity -- (foo and (bar or not bar)
+    # and dead1) into (foo and bar and dead1) or (foo and
+    # not bar and dead1) beside (foo and bar and x) -- made
+    # every cube equal-length and pairwise non-nested, so
+    # bar was hijacked as a condition atom although
+    # installing bar reaches the live x branch and masks
+    # dead1. Signature: the same rest occurs under both
+    # polarities of a condition atom with all other cube
+    # literals equal (that atom does not condition that
+    # rest), while a third branch under one polarity with
+    # the same other literals carries a different rest (the
+    # installable alternative). A genuine shared-condition
+    # grouping has no such third branch.
+    rest_key = [tuple(sorted(repr(c) for c in rest))
+                for rest in rests]
+    for i in range(len(branch_cubes)):
+        for j in range(len(branch_cubes)):
+            if i == j or rest_key[i] != rest_key[j]:
+                continue
+            for ci in branch_cubes[i]:
+                for cj in branch_cubes[j]:
+                    diff = {a for a in set(ci) | set(cj)
+                            if ci.get(a) != cj.get(a)}
+                    if len(diff) != 1:
+                        continue
+                    a = next(iter(diff))
+                    if a not in ci or a not in cj:
+                        continue
+                    others = {k: v for k, v in ci.items()
+                              if k != a}
+                    for k in range(len(branch_cubes)):
+                        if k in (i, j) or rest_key[k] == rest_key[i]:
+                            continue
+                        if any(cube == ci or cube == cj
+                               for cube in branch_cubes[k]):
+                            return None
     return cond, rests
 
 def _roles(node, polarity=True, in_cond=False, acc=None,
@@ -1030,7 +1091,7 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
         else:
             pol = {}
             for b in branches:
-                for c in _flatten(b, 'and'):
+                for c in _branch_conjuncts(b):
                     for cube in _cond_cubes(c) or []:
                         for a, pp in cube.items():
                             pol.setdefault(a, set()).add(pp)
@@ -1096,7 +1157,7 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             # in a candidate set (the partition branches
             # mention only its condition atoms; extras
             # mentioning other candidates fall outside).
-            for size in (1, 2, 3):
+            for size in (1, 2, 3, 4) if len(cand_sorted) <= 16 else (1, 2, 3):
                 for atoms in combinations(cand_sorted, size):
                     aset = set(atoms)
                     for sub in (
@@ -1294,6 +1355,55 @@ def conditional_dead_plain(expr, universe):
         ast = _nnf(_Parser(parts).parse())
     except ValueError:
         return []
+    # Atom-disjoint AND-component decomposition (r25 mixed
+    # explosion): a conjunction of components sharing no
+    # atom at all (scenario, revival and installable atoms
+    # all disjoint) counts the union of its components'
+    # counted atoms -- a witness in one component extends
+    # to the whole entry by reviving each other component
+    # to satisfiable (checked below), reality is already
+    # False from the witness component, and install-unsat
+    # of the witness component alone blocks every global
+    # installation subset. Without this, 24 independent
+    # mixed-masked pairs beside one conditional atom made
+    # the variable search enumerate 2^24 mixed assignments
+    # although each pair is decided locally.
+    conjuncts = _flatten(_simplify(ast), 'and')
+    if len(conjuncts) > 1:
+        parent = list(range(len(conjuncts)))
+        def find(v):
+            while parent[v] != v:
+                parent[v] = parent[parent[v]]
+                v = parent[v]
+            return v
+        seen = {}
+        for i, c in enumerate(conjuncts):
+            for a in set(_atoms(c)):
+                if a in seen:
+                    parent[find(i)] = find(seen[a])
+                else:
+                    seen[a] = i
+        comps = {}
+        for i, c in enumerate(conjuncts):
+            comps.setdefault(find(i), []).append(c)
+        if len(comps) > 1:
+            counted = []
+            for comp in comps.values():
+                node = comp[0] if len(comp) == 1 else ('and', *comp)
+                # Every component must be revival-satisfiable
+                # (dead plain atoms free to revive, other dead
+                # atoms False), else no global witness exists.
+                env = {a: False for a in set(_atoms(node))
+                       if a not in universe and not is_plain(a)}
+                if not _sat_specialized(node, env):
+                    return []
+                counted.extend(_conditional_ast(node, universe))
+            order = list(dict.fromkeys(_atoms(ast)))
+            return [a for a in order if a in set(counted)]
+    return _conditional_ast(ast, universe)
+
+
+def _conditional_ast(ast, universe):
     all_atoms = list(dict.fromkeys(_atoms(ast)))
 
     def native_reachable(a):
@@ -1307,13 +1417,13 @@ def conditional_dead_plain(expr, universe):
     roles = _roles(ast, universe=universe)
     available = {a for a in all_atoms
                  if ((a in universe or native_reachable(a))
-                     and roles[a][0])}
+                     and roles.get(a, [False, False, False])[0])}
     monotone = {a for a in available
-                if not roles[a][1] and not roles[a][2]}
+                if not roles.get(a, [False, False, False])[1] and not roles.get(a, [False, False, False])[2]}
     mixed = available - monotone
     revival_atoms = [a for a in all_atoms
                      if a not in universe and is_plain(a)
-                     and roles[a][0]]
+                     and roles.get(a, [False, False, False])[0]]
     if not revival_atoms:
         return []
     scenario_atoms = [a for a in all_atoms
@@ -1352,7 +1462,7 @@ def conditional_dead_plain(expr, universe):
     while True:
         masked_roles = _roles(masked_ast, universe=universe)
         newly = {a for a in available - monotone - promoted
-                 if a in masked_roles and masked_roles[a][0]
+                 if a in masked_roles and masked_roles.get(a, [False, False, False])[0]
                  and not masked_roles[a][1]
                  and not masked_roles[a][2]}
         if not newly:

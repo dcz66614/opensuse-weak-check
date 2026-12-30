@@ -376,3 +376,15 @@ graph >12-branch subsets (triple mention, component
 unions, mention-contained subsets), without-flatten
 branch conjunct expansion. Census unchanged: genuine
 733, strict 691, conditional 4. Tests 79.
+
+r25 (Gemini FAIL): mixed explosion atom-disjoint AND-component
+decomposition (independent mixed-masked pairs decided locally,
+pure-literal elimination in specialized SAT), _ite_dnf
+distributive-split duplicate-rest hijack guard, >12-branch
+four-condition-atom mention subsets with bridging extras,
+compound without branch rhs negated in NNF shared by _ite_dnf
+and the _roles candidate scan, docs patterns/sphinx units
+(507 is declarant-atom pairs, not distinct atoms;
+python313/314-sphinx x22 occurrences across 19 declarants
+each). Census unchanged: genuine 733, strict 691,
+conditional 4. Tests 80.

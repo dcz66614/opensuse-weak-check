@@ -45,7 +45,7 @@ declarant qbittorrent, `python3%{_pyalt}`). Python flavor-split:
 deduped 603/15,073 (4.0%) vs headline 733/15,746 (4.7%), so the
 declarant rate double-counts flavor pairs. Namespace atoms
 (139/102) are ordinary capability namespaces, one kind colon or not.
-Patterns declarants: 70/149 genuine, 507 atoms; non-pattern genuine
+Patterns declarants: 70/149 genuine, 507 declarant-atom pairs (not distinct atoms); non-pattern genuine
 663/15,597. Categories: cupy 8 declarants (6 only; GPU-optional, 4 Suggests +
 4 Recommends,
 unresolved external-CUDA category, census sensitivity excluding
@@ -64,7 +64,7 @@ name-reachable in snapshot, exactly 3 version-reachable
 Packman audit: 14/733 genuine declarants fully explained;
 sensitivity 719/15,746 (4.6%). See RESULTS.md/EXTERNAL_AUDIT.json.
 
-Conditional rot (r24) is a semantic root witness: minimal
+Conditional rot (r25) is a semantic root witness: minimal
 dead-plain revival, entry false in reality and under every
 installation subset of available alternatives (live/native
 atoms with a positive outside-condition occurrence, even if
@@ -75,6 +75,6 @@ unless/partition-DNF ite incl. compound-condition and ternary
 decision-tree DNF); arbitrary equivalent rewrites are
 not claimed invariant, and role-changing rewrites differ by
 design: (dead unless foo) counts, (foo or dead) masks, because
-condition-only foo is not an installable target. Partition-DNF subsets of a wider OR count in any association/order when no outside branch mentions a condition atom; the DeMorgan OR-writing of a negated-without condition (not ((foo without bar) and not dead)) is role-changing and masks. Witness sets are recorded per scenario (minimal under that scenario, shrink checked against installable alternatives; no global subset suppression across scenarios), counted-union early-stop and uncounted-subtree prune bound coexisting witnesses, and masked entries prune via the cached all-available-installed state. Shared-condition OR branches group by condition cube (jointly exhaustive, overlap allowed), partition subsets of wider ORs over 12 branches are tried as targeted subsets, and negated-without complementary disjunctions of literal conjunctions are recognised. Census conditional 4/15,746, genuine 733/15,746,
+condition-only foo is not an installable target. Partition-DNF subsets of a wider OR count in any association/order when no outside branch mentions a condition atom; the DeMorgan OR-writing of a negated-without condition (not ((foo without bar) and not dead)) is role-changing and masks. Witness sets are recorded per scenario (minimal under that scenario, shrink checked against installable alternatives; no global subset suppression across scenarios), counted-union early-stop and uncounted-subtree prune bound coexisting witnesses, and masked entries prune via the cached all-available-installed state. Shared-condition OR branches group by condition cube (jointly exhaustive, overlap allowed), partition subsets of wider ORs over 12 branches are tried as targeted subsets (up to four condition atoms, bridging extras included), negated-without complementary disjunctions of literal conjunctions are recognised, atom-disjoint AND components are decided independently (r25), distributive-split duplicate-rest branches do not hijack an installable atom as a condition, and compound without branch conditions are negated in NNF. Census conditional 4/15,746, genuine 733/15,746,
 strict 691, pilot 4/36, main 7/240, F 1,173; Packman
 sensitivity 719/15,746.

@@ -1202,6 +1202,81 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(conditional_dead_plain(
             '(foo without dead1)', U), [])
 
+    def test_r25_components_split_bridge_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z',
+             'a', 'b', 'c', 'd'}
+        n = 24
+        # Mixed explosion, atom-disjoint AND components:
+        # 24 independent mixed-masked pairs beside one
+        # conditional atom are decided per component, not
+        # by enumerating 2^24 mixed assignments; 24
+        # independent conditional components all count.
+        live = {f'm{i}' for i in range(n)} | \
+            {f'baz{i}' for i in range(n)}
+        self.assertEqual(conditional_dead_plain(
+            '((dead0 if foo) and ' + ' and '.join(
+                f'((dead{i+1} or m{i}) and '
+                f'(not m{i} or baz{i}) and '
+                f'(m{i} or not baz{i}))'
+                for i in range(n)) + ')', U | live), ['dead0'])
+        self.assertEqual(conditional_dead_plain(
+            ' and '.join(f'(dead{i} if foo{i})'
+                         for i in range(n)),
+            {f'foo{i}' for i in range(n)}),
+            [f'dead{i}' for i in range(n)])
+        # Distributive-split bypass: splitting the padded
+        # dead branch into both bar polarities beside the
+        # live x branch does not hijack bar as a condition
+        # atom; the same dead rest under both polarities
+        # with no third live branch still groups.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and bar and dead1) '
+            'or (foo and not bar and dead1) or '
+            '(not foo and not bar and y) or '
+            '(not foo and bar and z))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and dead1) or '
+            '(foo and not bar and dead1) or '
+            '(not foo and baz))', U), ['dead1'])
+        # Four-condition-atom partition in a >12-branch OR
+        # whose extras bridge via the shared rest atom x.
+        branches = []
+        for av in (1, 0):
+            for bv in (1, 0):
+                for cv in (1, 0):
+                    for dv in (1, 0):
+                        lits = [('a' if av else 'not a'),
+                                ('b' if bv else 'not b'),
+                                ('c' if cv else 'not c'),
+                                ('d' if dv else 'not d')]
+                        rest = 'dead1' if (av, bv, cv, dv) == \
+                            (1, 1, 1, 1) else 'x'
+                        branches.append(
+                            '(' + ' and '.join(lits + [rest]) + ')')
+        part = '(' + ' or '.join(branches) + ')'
+        extras = ' or '.join(
+            f'((x and e{i} and not y{i}) or '
+            f'(not e{i} and not z{i}))' for i in range(6))
+        U2 = U | {f'{q}{i}' for i in range(6)
+                  for q in ('e', 'y', 'z')}
+        self.assertEqual(conditional_dead_plain(
+            f'({part} or {extras})', U2), ['dead1'])
+        # Compound without rhs negated in NNF, plain and
+        # in a >12-branch OR (candidate scan shares the
+        # branch-conjunct flattening).
+        without_part = ('(((foo and dead1) without '
+                        '(bar and baz)) or (foo and bar and x) '
+                        'or (foo and baz and y) or '
+                        '(not foo and qux))')
+        self.assertEqual(conditional_dead_plain(
+            without_part, U), ['dead1'])
+        extras2 = ' or '.join(
+            f'((e{i} and not y{i}) or '
+            f'(not e{i} and not z{i}))' for i in range(6))
+        self.assertEqual(conditional_dead_plain(
+            f'({without_part} or {extras2})', U2), ['dead1'])
+
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

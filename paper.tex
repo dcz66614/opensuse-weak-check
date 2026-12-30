@@ -180,7 +180,7 @@ this is confirmed stale rot, not an exclusion. Census-wide 248
 genuine atoms (144 declarants) are on the droplist, 99 declarants
 only so: at least 99/15,746 (0.63\%) declarants are confirmed rot
 on droplist evidence alone, inside the 733 upper bound. Patterns meta-bundles are 70/149 eligible
-patterns genuine with 507 dead atoms; non-pattern genuine is
+patterns genuine with 507 declarant-atom pairs (not distinct atoms); non-pattern genuine is
 663/15,597 (4.3\%). Named categories (segment filters): cupy 8 declarants (6 only;
 GPU-optional, 4 Suggests and 4 Recommends, unresolved
 external-CUDA category,
@@ -292,9 +292,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers,
 and runs the unit test suite itself (not only a test count);
-\texttt{tests/test\_cli.py} (79 tests, including a synthetic
+\texttt{tests/test\_cli.py} (80 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r24 regressions (exact wide-expression SAT, comparator
+r1--r25 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 semantic root-witness conditional masking (monotone

@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r24 review corrections
+NO-GO 2/36, which explicitly required this). r1-r25 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -147,7 +147,7 @@ file/soname/namespace triggers are not reachable.
   families (main: one atom x2; census: 126/1,202 genuine atoms are
   shared by >=2 declarants, 238/733 genuine declarants have only
   shared atoms, top atom texlive-collection-genericrecommended x87,
-  python313/314-sphinx x22 occurrences each). Effective sample
+  python313/314-sphinx x22 occurrences across 19 declarants each). Effective sample
   size is smaller than n, so Wilson 95% intervals understate
   generalisation uncertainty.
   The census proportion itself is exact for this snapshot.
@@ -169,7 +169,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 79/79 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 80/80 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -202,10 +202,11 @@ python314-uproot also has dead python314-hist); sphinx 24/78/46/24
 (segment+case-insensitive filter: pocketsphinx-python excluded as
 unrelated speech software, capitalised Sphinx-doc-man included —
 totals coincidentally unchanged from the substring filter;
-python313/314-sphinx x22 occurrences each — python3-Sphinx exists,
+python313/314-sphinx x22 occurrences across 19 declarants each — python3-Sphinx exists,
 the per-flavor names do not); -32bit 246/259/26/24, atom-inflated
 by patterns-*-32bit meta-bundles. Patterns declarants overall:
-70/149 eligible patterns are genuine with 507 dead plain atoms;
+70/149 eligible patterns are genuine with 507 declarant-atom pairs
+(not distinct atoms);
 excluding patterns, genuine is 663/15,597 non-pattern declarants
 (4.3%), so patterns inflate atom counts, not the declarant rate.
 Python flavor-split caveat (r10, labels corrected r12): 262/733
