@@ -412,30 +412,6 @@ class _Parser:
         return ('atom', t)
 
 
-def _eval(node, env):
-    kind = node[0]
-    if kind == 'const':
-        return node[1]
-    if kind == 'atom':
-        return env[node[1]]
-    if kind == 'not':
-        return not _eval(node[1], env)
-    if kind == 'and':
-        return all(_eval(c, env) for c in node[1:])
-    if kind == 'or':
-        return any(_eval(c, env) for c in node[1:])
-    if kind == 'without':
-        return _eval(node[1], env) and not _eval(node[2], env)
-    if kind == 'implies':
-        return (not _eval(node[1], env)) or _eval(node[2], env)
-    if kind == 'unless':
-        return _eval(node[2], env) or _eval(node[1], env)
-    if kind == 'ite':
-        return _eval(node[2], env) if _eval(node[1], env) \
-            else _eval(node[3], env)
-    raise ValueError(kind)
-
-
 def _atoms(node, acc=None):
     if acc is None:
         acc = []
@@ -487,7 +463,7 @@ def _eval3(node, env):
     raise ValueError(kind)
 
 
-def _can_be(node, universe, value, extra_live=frozenset()):
+def _can_be(node, universe, extra_live=frozenset()):
     """Exact satisfiability; dead atoms are forced False.
     No atom-count guard: expressions of any width are
     decided exactly. r28: decided by the specialized SAT
@@ -500,8 +476,6 @@ def _can_be(node, universe, value, extra_live=frozenset()):
     atoms = list(dict.fromkeys(_atoms(node)))
     env = {a: False for a in atoms
            if a not in universe and a not in extra_live}
-    if not value:
-        node = ('not', node)
     return _sat_specialized(node, env)
 
 def _sat_specialized(node, env):
@@ -675,7 +649,7 @@ def eval_expr(expr, universe, extra_live=frozenset()):
         # parentheses around a single atom) must not mask dead atoms
         # behind a live alternative. Zero occurrences in frame.
         return False, dead, live
-    return _can_be(_simplify(ast), universe, True,
+    return _can_be(_simplify(ast), universe,
                    extra_live), dead, live
 
 
@@ -751,7 +725,21 @@ def _literal(node):
     return None
 
 
+_COND_CUBES_CACHE = {}
+
+
 def _cond_cubes(node, neg=False):
+    key = (node, neg)
+    if key in _COND_CUBES_CACHE:
+        return _COND_CUBES_CACHE[key]
+    result = _cond_cubes_impl(node, neg)
+    if len(_COND_CUBES_CACHE) > 20000:
+        _COND_CUBES_CACHE.clear()
+    _COND_CUBES_CACHE[key] = result
+    return result
+
+
+def _cond_cubes_impl(node, neg=False):
     """DNF cubes of a literal-only condition expression, else
     None (r23). Handles and/or/not/without/implies/unless/ite
     over literal leaves, so a partition branch condition
@@ -839,7 +827,25 @@ def _branch_conjuncts(b):
     return [b]
 
 
+_ITE_DNF_CACHE = {}
+
+
 def _ite_dnf(node, universe=frozenset()):
+    # r29: _roles() re-runs the partition-subset search on
+    # overlapping sub-ASTs (masked AST, rests); caching by
+    # node + universe avoids repeating thousands of
+    # _ite_dnf attempts on wide ORs.
+    key = (node, frozenset(universe))
+    if key in _ITE_DNF_CACHE:
+        return _ITE_DNF_CACHE[key]
+    result = _ite_dnf_impl(node, universe)
+    if len(_ITE_DNF_CACHE) > 20000:
+        _ITE_DNF_CACHE.clear()
+    _ITE_DNF_CACHE[key] = result
+    return result
+
+
+def _ite_dnf_impl(node, universe=frozenset()):
     """Partition-DNF writing of a (possibly nested/compound)
     ite, else None (r17, generalised r21). Returns
     (condition_atoms, rests): rests[i] is branch i's
@@ -935,6 +941,15 @@ def _ite_dnf(node, universe=frozenset()):
             for a, p in cube.items():
                 cube_pol.setdefault(a, set()).add(p)
     if any(len(cube_pol.get(a, set())) < 2 for a in cond):
+        return None
+    # Coverage-volume prune (r29): exhaustive cubes cover
+    # the condition assignment space, so their volumes
+    # (2^-|cube| each) must sum to at least 1. Wide
+    # extra-branch subsets past 16 candidates failed this
+    # only after the recursive cover check, thousands of
+    # times per _roles call.
+    if sum(2.0 ** -len(cube) for cubes in branch_cubes
+           for cube in cubes) < 1.0 - 1e-12:
         return None
     # Jointly exhaustive (r21 shared-condition grouping):
     # every assignment of the condition atoms hits at least
@@ -1080,11 +1095,27 @@ def _ite_dnf(node, universe=frozenset()):
                 if a not in universe and is_plain(a)}
         if not dead:
             return None
+        # r29: solver-native modalias / all-live packageand
+        # atoms are free in a rest, not forced False -- a
+        # rest (dead1 or modalias(...)) is satisfiable
+        # without revival and is not a dead rest, and rests
+        # differing in their native atoms do not group as
+        # the same dead rest for split evidence.
+        def _native(a):
+            if atom_kind(a) == 'modalias':
+                return True
+            if atom_kind(a) == 'packageand':
+                comps = packageand_components(a)
+                return bool(comps) and all(
+                    c in universe for c in comps)
+            return False
         env = {a: False for c in rest for a in _atoms(c)
-               if a not in universe}
+               if a not in universe and not _native(a)}
         if _sat_specialized(('and', *rest), env):
             return None
-        return frozenset(dead)
+        native = {a for c in rest for a in _atoms(c)
+                  if a not in universe and _native(a)}
+        return (frozenset(dead), frozenset(native))
 
     group_keys = [rest_group_key(rest) for rest in rests]
     groups = {}
@@ -1137,11 +1168,22 @@ def _ite_dnf(node, universe=frozenset()):
                             for c in group_cubes):
                         return None
                     if a not in invariant:
+                        # r29: an atom no group cube mentions
+                        # flips to the identical cube set, so
+                        # union_covers was trivially True and
+                        # every exact decision tree whose dead
+                        # leaves split on another atom beside a
+                        # live branch mentioning a further atom
+                        # was rejected. Absence is not split
+                        # evidence; invariance requires the
+                        # atom to occur in the group.
                         flipped_cubes = [
                             {**c, a: not c[a]} if a in c else c
                             for c in group_cubes]
-                        invariant[a] = union_covers(
-                            group_cubes, flipped_cubes)
+                        invariant[a] = (
+                            any(a in c for c in group_cubes)
+                            and union_covers(
+                                group_cubes, flipped_cubes))
                     if invariant[a]:
                         return None
                     if has_pos_context and not all(
@@ -1328,16 +1370,34 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                 for m in mention_sets:
                     for a in m:
                         adj[a] |= m - {a}
+                # r29: record connected sets of three and
+                # four atoms too -- past 16 candidates the
+                # exhaustive combinations stop at size 2 and
+                # grow() recorded only 5/6 sets, so a 3D/4D
+                # partition whose extras bridge the mention
+                # graph was missed (its condition set is a
+                # connected 3/4 set, never tried). Per-size
+                # caps keep 3/4 sets from starving 5/6.
                 recorded = set()
+                recorded_by_size = {}
                 calls = [0]
+
+                def _full():
+                    return all(
+                        recorded_by_size.get(k, 0) >= 800
+                        for k in (3, 4, 5, 6))
 
                 def grow(current, frontier, excluded):
                     calls[0] += 1
-                    if calls[0] > 8000 \
-                            or len(recorded) >= 800:
+                    if calls[0] > 32000 or _full():
                         return
-                    if len(current) >= 5:
-                        recorded.add(frozenset(current))
+                    if len(current) >= 3:
+                        if recorded_by_size.get(
+                                len(current), 0) < 800:
+                            recorded.add(frozenset(current))
+                            recorded_by_size[len(current)] = \
+                                recorded_by_size.get(
+                                    len(current), 0) + 1
                         if len(current) == 6:
                             return
                     for a in sorted(
@@ -1348,18 +1408,17 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                              - {a} - excluded,
                              excluded)
                         excluded = excluded | {a}
-                        if calls[0] > 8000 \
-                                or len(recorded) >= 800:
+                        if calls[0] > 32000 or _full():
                             return
 
                 for seed in sorted(
                         cand_sorted,
                         key=lambda x: (len(adj[x]), x)):
                     grow({seed}, set(adj[seed]), set())
-                    if calls[0] > 8000 \
-                            or len(recorded) >= 800:
+                    if calls[0] > 32000 or _full():
                         break
                 cand_atom_sets += [set(a) for a in recorded]
+            subset_aset = {tuple(range(len(branches))): 99}
             for aset in cand_atom_sets:
                 for sub in (
                         tuple(i for i in range(len(branches))
@@ -1367,10 +1426,12 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                         tuple(i for i in range(len(branches))
                               if mention_sets[i]
                               and mention_sets[i] <= aset)):
-                    if 1 < len(sub) < len(branches) \
-                            and sub not in seen_subsets:
-                        seen_subsets.add(sub)
-                        subsets.append(sub)
+                    if 1 < len(sub) < len(branches):
+                        subset_aset[sub] = max(
+                            subset_aset.get(sub, 0), len(aset))
+                        if sub not in seen_subsets:
+                            seen_subsets.add(sub)
+                            subsets.append(sub)
             comp_list = [tuple(sorted(c)) for c in comps.values()]
             if len(comp_list) <= 10:
                 for r in range(2, len(comp_list) + 1):
@@ -1387,9 +1448,21 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
         # a later condition atom into an installable
         # alternative that masks the dead leaf. The full
         # partition subset is larger, so it is tried first.
-        subsets = sorted(dict.fromkeys(subsets),
-                         key=len, reverse=True)
-        both_pol = set()
+        # r29: within largest-first, subsets derived from
+        # larger candidate atom sets first -- a partition's
+        # condition set is larger than the size-1/2 sets
+        # generating thousands of extra-branch subsets past
+        # 16 candidates, and finding the partition first
+        # lets handled-branch skipping prune the rest.
+        _aset_sizes = locals().get('subset_aset', {})
+        _dead_branch = [
+            any(a not in universe and is_plain(a)
+                for a in _atoms(b)) for b in branches]
+        subsets = sorted(
+            dict.fromkeys(subsets),
+            key=lambda sub: (
+                -any(_dead_branch[i] for i in sub),
+                -_aset_sizes.get(sub, 0), -len(sub)))
         pol_all = {}
         for b in branches:
             for c in _branch_conjuncts(b):
@@ -1431,9 +1504,24 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             # (baz dead1 dead2)) both count, r28 dual-atom).
             rest_atoms = {a for rest in rests for c in rest
                           for a in _atoms(c)}
+            # r29 narrowing: the both-polarity atom in the
+            # outside branch must occur in every subset
+            # branch (the hidden split branch shares the
+            # wider partition's common context atom, e.g.
+            # foo in (foo baz dead1) beside foo-branches).
+            # An outside dead branch mentioning a
+            # both-polarity rest atom of one subset branch
+            # ((foo bar) / (not foo dead1) /
+            # (baz dead1 bar) / (not bar dead2)) is a
+            # genuine partition plus an unrelated branch
+            # and still counts.
+            common_atoms = set(_atoms(branches[idxs[0]]))
+            for i in idxs[1:]:
+                common_atoms &= set(_atoms(branches[i]))
             if any(any(a in rest_atoms and a not in universe
                        and is_plain(a) for a in _atoms(b))
-                   and both_pol & set(_atoms(b))
+                   and both_pol & common_atoms
+                   & set(_atoms(b))
                    for i, b in enumerate(branches)
                    if i not in idxs):
                 continue
@@ -1563,6 +1651,30 @@ def _simplify(node):
     return (kind, *children)
 
 
+def _native_reachable(a, universe):
+    """Solver-native atom free in a scenario: modalias, or
+    well-formed packageand with every component live."""
+    if atom_kind(a) == 'modalias':
+        return True
+    if atom_kind(a) == 'packageand':
+        comps = packageand_components(a)
+        return bool(comps) and all(c in universe for c in comps)
+    return False
+
+
+def _revival_sat(node, universe):
+    """Node satisfiable with dead plain atoms free to revive
+    and solver-native atoms free; other dead atoms False.
+    r29: modalias/packageand were forced False here, so a
+    guard-cut component ((dead0 and modalias(...)) if not
+    bar) was judged revival-unsatisfiable and its witness
+    assignment discarded (false negative)."""
+    env = {a: False for a in set(_atoms(node))
+           if a not in universe and not is_plain(a)
+           and not _native_reachable(a, universe)}
+    return _sat_specialized(node, env)
+
+
 def conditional_dead_plain(expr, universe):
     """Dead plain atoms that are conditional rot, reported
     separately from the headline.
@@ -1648,9 +1760,7 @@ def conditional_dead_plain(expr, universe):
                 # Every component must be revival-satisfiable
                 # (dead plain atoms free to revive, other dead
                 # atoms False), else no global witness exists.
-                env = {a: False for a in set(_atoms(node))
-                       if a not in universe and not is_plain(a)}
-                if not _sat_specialized(node, env):
+                if not _revival_sat(node, universe):
                     return []
                 counted.extend(_conditional_ast(node, universe))
             order = list(dict.fromkeys(_atoms(ast)))
@@ -1729,7 +1839,301 @@ def _subst_const_fold(node, env):
     raise ValueError(kind)
 
 
-def _conditional_ast(ast, universe):
+
+class _Cnf:
+    """Tseitin CNF builder for the CEGIS witness search."""
+
+    def __init__(self):
+        self.clauses = []
+        self.next_var = 1
+        self.true_var = self.new_var()
+        self.clauses.append((self.true_var,))
+
+    def new_var(self):
+        v = self.next_var
+        self.next_var += 1
+        return v
+
+    def encode(self, node, atom_lit):
+        kind = node[0]
+        if kind == 'const':
+            return self.true_var if node[1] else -self.true_var
+        if kind == 'atom':
+            return atom_lit(node[1])
+        if kind == 'not':
+            return -self.encode(node[1], atom_lit)
+        if kind == 'without':
+            return self.encode(
+                ('and', node[1], ('not', node[2])), atom_lit)
+        if kind == 'implies':
+            return self.encode(
+                ('or', ('not', node[1]), node[2]), atom_lit)
+        if kind == 'unless':
+            return self.encode(
+                ('or', node[2], node[1]), atom_lit)
+        if kind == 'ite':
+            c = self.encode(node[1], atom_lit)
+            t = self.encode(node[2], atom_lit)
+            e = self.encode(node[3], atom_lit)
+            y = self.new_var()
+            self.clauses += [(-y, -c, t), (-y, c, e),
+                             (-c, -t, y), (c, -e, y)]
+            return y
+        if kind in ('and', 'or'):
+            lits = [self.encode(c, atom_lit) for c in node[1:]]
+            y = self.new_var()
+            if kind == 'and':
+                for lit in lits:
+                    self.clauses.append((-y, lit))
+                self.clauses.append(
+                    tuple([y] + [-lit for lit in lits]))
+            else:
+                for lit in lits:
+                    self.clauses.append((y, -lit))
+                self.clauses.append(tuple([-y] + lits))
+            return y
+        raise ValueError(kind)
+
+
+def _dpll(clauses, branch_vars=None, pref=None):
+    """Exact DPLL with unit propagation over occurrence
+    lists; returns a model dict {var: bool} or None.
+    Variables absent from the model are don't-cares
+    (callers read them as False, which is sound for the
+    blocking clauses built from the model: a don't-care
+    read as False only widens the set of scenarios the
+    counterexample blocks, and the clause literals are
+    chosen so every scenario it blocks really is
+    masked/inessential). Branching is restricted to
+    branch_vars when given: only definitional Tseitin
+    variables then remain unassigned, and evaluating
+    subformulas satisfies their clauses."""
+    clauses = [tuple(c) for c in clauses]
+    occ = {}
+    for i, clause in enumerate(clauses):
+        for lit in clause:
+            occ.setdefault(abs(lit), []).append(i)
+
+    def solve(assign, sat_cnt, unass_cnt, queue):
+        assign = dict(assign)
+        sat_cnt = list(sat_cnt)
+        unass_cnt = list(unass_cnt)
+        queue = list(queue)
+        while queue:
+            var = queue.pop()
+            bit = assign[var]
+            for i in occ.get(var, ()):
+                unass_cnt[i] -= 1
+                clause = clauses[i]
+                if any(abs(lit) == var and (lit > 0) == bit
+                       for lit in clause):
+                    sat_cnt[i] += 1
+                if sat_cnt[i] == 0:
+                    if unass_cnt[i] == 0:
+                        return None
+                    if unass_cnt[i] == 1:
+                        for lit in clause:
+                            if abs(lit) not in assign:
+                                assign[abs(lit)] = lit > 0
+                                queue.append(abs(lit))
+                                break
+        freq = {}
+        for i, clause in enumerate(clauses):
+            if sat_cnt[i]:
+                continue
+            for lit in clause:
+                if abs(lit) not in assign and (
+                        branch_vars is None
+                        or abs(lit) in branch_vars):
+                    freq[abs(lit)] = freq.get(abs(lit), 0) + 1
+        if not freq:
+            return assign
+        var = max(freq, key=lambda v: (freq[v], -v))
+        first = (pref or {}).get(var, True)
+        for bit in (first, not first):
+            assign[var] = bit
+            model = solve(assign, sat_cnt, unass_cnt, [var])
+            if model is not None:
+                return model
+            del assign[var]
+        return None
+
+    assign, queue = {}, []
+    for clause in clauses:
+        if len(clause) == 1:
+            lit = clause[0]
+            if assign.get(abs(lit), lit > 0) != (lit > 0):
+                return None
+            if abs(lit) not in assign:
+                assign[abs(lit)] = lit > 0
+                queue.append(abs(lit))
+        elif not clause:
+            return None
+    return solve(assign, [0] * len(clauses),
+                 [len(c) for c in clauses], queue)
+
+
+def _conditional_cegis(ast, universe, available, monotone,
+                       mixed, revival_atoms, scenario_atoms,
+                       all_atoms, candidates=None, roles=None,
+                       pref_hints=None):
+    """Exact witness search by counterexample-guided
+    blocking (r29 shared mixed guard explosion): a single
+    connected component with many mixed alternatives under
+    an available shared guard defeats exact guard-cut
+    (the guard is installable, so cutting it only gives a
+    counted superset) and made the variable search
+    enumerate 2^24 mixed assignments. SAT over scenario +
+    revival variables (reality False, revival True) with
+    blocking clauses from install-subset and essentiality
+    counterexamples: an install counterexample t blocks
+    every scenario agreeing on non-available atoms with
+    absent available atoms only where t installs them, a
+    single clause over scenario literals, shared across
+    candidates; an essentiality counterexample (trial
+    revival without the candidate plus installs satisfies
+    the entry) blocks likewise over scenario + revival
+    literals, per candidate. Same witness semantics as
+    the variable search: minimal revival set containing
+    the candidate, no install subset of absent available
+    alternatives satisfies the entry. Install
+    counterexamples are subset-minimised for stronger
+    blocking clauses, and one witness counts every
+    revival atom essential under it."""
+    scenario = set(scenario_atoms)
+    revival = set(revival_atoms)
+    cnf = _Cnf()
+    s_var = {a: cnf.new_var() for a in scenario_atoms}
+    r_var = {a: cnf.new_var() for a in revival_atoms}
+
+    def reality_lit(a):
+        return s_var[a] if a in scenario else -cnf.true_var
+
+    def revival_lit(a):
+        if a in scenario:
+            return s_var[a]
+        if a in revival:
+            return r_var[a]
+        return -cnf.true_var
+
+    base = [(-cnf.encode(ast, reality_lit),),
+            (cnf.encode(ast, revival_lit),)]
+    base += cnf.clauses
+    pref = {}
+    for a, v in s_var.items():
+        # Condition-role scenario atoms absent and other
+        # scenario atoms present is the usual witness
+        # shape; revival atoms absent except the candidate.
+        pref[v] = not (roles and roles.get(
+            a, [False, False, False])[2])
+    for v in r_var.values():
+        pref[v] = False
+    branch = set(s_var.values()) | set(r_var.values())
+    non_avail = [a for a in scenario_atoms
+                 if a not in available]
+    install_blocking = []
+    ess_blocking = {}
+    counted = set()
+    remaining = list(candidates if candidates is not None
+                     else revival_atoms)
+
+    def install_model(s_val, revived):
+        icnf = _Cnf()
+        t_var = {}
+
+        def lit(a):
+            if a in monotone:
+                return icnf.true_var
+            if a in mixed:
+                if s_val.get(a):
+                    return icnf.true_var
+                if a not in t_var:
+                    t_var[a] = icnf.new_var()
+                return t_var[a]
+            if a in scenario:
+                return (icnf.true_var if s_val[a]
+                        else -icnf.true_var)
+            if a in revived:
+                return icnf.true_var
+            return -icnf.true_var
+
+        clauses = icnf.clauses + [(icnf.encode(ast, lit),)]
+        imodel = _dpll(clauses, set(t_var.values()))
+        if imodel is None:
+            return None
+        t_val = {a: imodel.get(v, False)
+                 for a, v in t_var.items()}
+        for a in sorted(t_val):
+            if not t_val[a]:
+                continue
+            trial = clauses + [(-t_var[b],) for b in t_val
+                               if not t_val[b] or b == a]
+            if _dpll(trial, set(t_var.values())) is not None:
+                t_val[a] = False
+        return t_val
+
+    def blocking(s_val, t_val, extra=()):
+        clause = [-s_var[a] if s_val[a] else s_var[a]
+                  for a in non_avail]
+        clause += [s_var[a] for a, bit in t_val.items()
+                   if not bit]
+        clause.extend(extra)
+        return tuple(dict.fromkeys(clause))
+
+    while remaining:
+        cand = remaining[0]
+        for _round in range(100000):
+            cand_pref = dict(pref)
+            for a, bit in (pref_hints or {}).get(
+                    cand, {}).items():
+                if a in s_var:
+                    cand_pref[s_var[a]] = bit
+            model = _dpll(
+                base + install_blocking
+                + ess_blocking.get(cand, [])
+                + [(r_var[cand],)], branch, cand_pref)
+            if model is None:
+                remaining.remove(cand)
+                break
+            s_val = {a: model.get(s_var[a], False)
+                     for a in scenario_atoms}
+            r_set = {a for a in revival_atoms
+                     if model.get(r_var[a], False)}
+            t_val = install_model(s_val, frozenset())
+            if t_val is not None:
+                clause = blocking(s_val, t_val)
+                if not clause:
+                    return [a for a in revival_atoms
+                            if a in counted]
+                install_blocking.append(clause)
+                continue
+            # Witness for cand iff cand essential; the same
+            # witness counts every essential revival atom.
+            essential = []
+            for d in sorted(r_set):
+                if r_set == {d} or install_model(
+                        s_val, r_set - {d}) is None:
+                    essential.append(d)
+            if cand in essential:
+                counted.update(essential)
+                remaining = [a for a in remaining
+                             if a not in counted]
+                break
+            t_val = install_model(s_val, r_set - {cand})
+            extra = [-r_var[a] for a in r_set - {cand}]
+            extra += [r_var[a] for a in revival_atoms
+                      if a not in r_set and a != cand]
+            clause = blocking(s_val, t_val, extra)
+            if not clause:
+                remaining.remove(cand)
+                break
+            ess_blocking.setdefault(cand, []).append(clause)
+    return [a for a in revival_atoms if a in counted]
+
+
+def _conditional_ast(ast, universe,
+                     inherited_available=frozenset(),
+                     _guard_depth=0):
     all_atoms = list(dict.fromkeys(_atoms(ast)))
 
     def native_reachable(a):
@@ -1744,6 +2148,18 @@ def _conditional_ast(ast, universe):
     available = {a for a in all_atoms
                  if ((a in universe or native_reachable(a))
                      and roles.get(a, [False, False, False])[0])}
+    # r29 guard-cut inheritance: an atom available in the
+    # whole entry (positive outside-condition occurrence in
+    # a part the guard assignment folded away) stays an
+    # installable substitute inside a component even when
+    # its local occurrences are condition/negative only --
+    # recomputing _roles() locally erased that eligibility
+    # and counted dead atoms installing it would mask
+    # (false positive). Local monotone/mixed classification
+    # below still governs how it is installed.
+    available |= {a for a in inherited_available
+                  if a in all_atoms
+                  and (a in universe or native_reachable(a))}
     monotone = {a for a in available
                 if not roles.get(a, [False, False, False])[1] and not roles.get(a, [False, False, False])[2]}
     mixed = available - monotone
@@ -1775,26 +2191,43 @@ def _conditional_ast(ast, universe):
     # large component may remain; recursion on it is
     # strictly smaller and its own promotion/decomposition
     # decides it).
-    if len(revival_atoms) + len(mixed) >= 20:
+    if len(revival_atoms) + len(mixed) >= 20 \
+            and _guard_depth == 0:
         from itertools import combinations as _combos
         from itertools import product as _product
         ast_freq = {}
         for a in _atoms(ast):
             ast_freq[a] = ast_freq.get(a, 0) + 1
+        # r29: guard pool also includes available atoms
+        # (shared mixed guard): cutting an installable
+        # guard makes the plan counted set a superset of
+        # the truth (component install checks cannot
+        # install the folded guard), so those atoms are
+        # verified exactly by CEGIS below. Non-available
+        # guards are tried first (exact, no verification).
         guards = sorted(
             (a for a in scenario_atoms if a not in available),
             key=lambda a: (-ast_freq.get(a, 0), a))[:8]
+        guards += [a for a in sorted(
+            (a for a in scenario_atoms if a in available),
+            key=lambda a: (-ast_freq.get(a, 0), a))
+            if a not in guards][:8]
         hard = set(revival_atoms) | mixed
-        for size in range(1, min(4, len(guards)) + 1):
-            for subset in _combos(guards, size):
+        subsets = [subset
+                   for size in range(1, min(4, len(guards)) + 1)
+                   for subset in _combos(guards, size)]
+        subsets.sort(key=lambda subset: (
+            any(a in available for a in subset), len(subset)))
+        for subset in subsets:
+            if True:
                 plans = []
                 ok = True
                 for bits in _product((True, False),
-                                     repeat=size):
+                                     repeat=len(subset)):
                     spec = _subst_const_fold(
                         ast, dict(zip(subset, bits)))
                     if spec[0] == 'const':
-                        plans.append([])
+                        plans.append((bits, []))
                         continue
                     conjuncts = _flatten(spec, 'and')
                     parent = list(range(len(conjuncts)))
@@ -1826,23 +2259,43 @@ def _conditional_ast(ast, universe):
                             >= len(all_atoms):
                         ok = False
                         break
-                    plans.append(nodes)
+                    plans.append((bits, nodes))
                 if not ok:
                     continue
                 counted = []
-                for nodes in plans:
-                    if any(not _sat_specialized(
-                            n, {a: False
-                                for a in set(_atoms(n))
-                                if a not in universe
-                                and not is_plain(a)})
+                counted_hints = {}
+                for bits, nodes in plans:
+                    if any(not _revival_sat(n, universe)
                            for n in nodes):
                         continue
                     for n in nodes:
-                        counted.extend(
-                            _conditional_ast(n, universe))
-                return [a for a in all_atoms
-                        if a in set(counted)]
+                        for a in _conditional_ast(
+                                n, universe,
+                                inherited_available=available,
+                                _guard_depth=_guard_depth + 1):
+                            counted.append(a)
+                            counted_hints.setdefault(
+                                a, dict(zip(subset, bits)))
+                counted_set = [a for a in all_atoms
+                               if a in set(counted)]
+                if any(a in available for a in subset):
+                    counted_set = _conditional_cegis(
+                        ast, universe, available, monotone,
+                        mixed, revival_atoms, scenario_atoms,
+                        all_atoms,
+                        candidates=[a for a in counted_set
+                                    if a in revival_atoms],
+                        roles=roles,
+                        pref_hints=counted_hints)
+                return counted_set
+    if len(revival_atoms) + len(mixed) >= 20:
+        # Guard-cut did not decompose this entry (single
+        # connected component / available shared guard):
+        # exact CEGIS instead of 2^n variable search.
+        return _conditional_cegis(
+            ast, universe, available, monotone, mixed,
+            revival_atoms, scenario_atoms, all_atoms,
+            roles=roles)
     search_ast = _simplify(ast)
     # Monotone substitution (r22 masked explosion): monotone
     # alternatives are installed in every masked/trial check,
@@ -1967,7 +2420,6 @@ def _conditional_ast(ast, universe):
         means no completion is masked) rather than fixed by a
         completion that sets available scenario atoms absent."""
         env = {}
-        free = []
         for a in all_atoms:
             if a not in universe and is_plain(a):
                 env[a] = False
@@ -1976,14 +2428,12 @@ def _conditional_ast(ast, universe):
             elif a in mixed:
                 if assign.get(('s', a)):
                     env[a] = True
-                elif freq.get(a):
-                    free.append(a)
+                # absent mixed atoms stay free in env:
+                # the SAT decides install-or-not.
             elif ('s', a) in assign:
                 env[a] = assign[('s', a)]
             elif a in scenario_atoms:
-                if free_non_avail and freq.get(a):
-                    free.append(a)
-                else:
+                if not (free_non_avail and freq.get(a)):
                     env[a] = False
             else:
                 env[a] = False
@@ -2016,7 +2466,7 @@ def _conditional_ast(ast, universe):
             # in the scenario but installable) is not essential
             # even though trial revival alone is only unknown
             # under the partial scenario.
-            env, free = {}, []
+            env = {}
             for a in all_atoms:
                 if a not in universe and is_plain(a):
                     env[a] = a in trial
@@ -2032,12 +2482,11 @@ def _conditional_ast(ast, universe):
                     # are free to install or not.
                     if assign.get(('s', a)):
                         env[a] = True
-                    else:
-                        free.append(a)
+                    # absent mixed atoms stay free in env.
                 elif ('s', a) in assign:
                     env[a] = assign[('s', a)]
                 elif a in scenario_atoms:
-                    free.append(a)
+                    pass  # unassigned scenario atoms free
                 else:
                     env[a] = False
 

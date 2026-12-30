@@ -438,3 +438,31 @@ sets / 8 atoms, connected sets capped at 800, not
 uncapped), test_r28 assertions incl. timing. Census
 unchanged: genuine 733, strict 691, conditional 4.
 Tests 83.
+
+r29 (Gemini FAIL): three severe guard-cut/_ite_dnf
+regressions fixed (guard-cut components inherit the
+whole entry's available substitutes instead of local
+_roles() recompute erasing install eligibility;
+component revival-SAT keeps solver-native
+modalias/packageand atoms free instead of forcing
+False; _ite_dnf split invariant requires the flipped
+atom to occur in the dead branch group, so exact
+decision trees count). Shared mixed guard single
+connected component decides by available-guard cut
+plus exact CEGIS verification of the counted superset
+(shared install blocking clauses, subset-minimised
+counterexamples, guard-assignment preference hints);
+>16-candidate connected candidate sets record three
+and four atoms as well as five/six (800 per size);
+subset-stealing guard requires the both-polarity atom
+in every subset branch; rest_group_key keeps native
+atoms free and in the group key. Best-package
+selection uses full RPM EVR comparison (epoch +
+rpmvercmp; same selection as string comparison on
+every (name, arch) in the frame). python_flavor
+declarants_only is now the 254 flavor declarants
+carrying only flavor-named dead atoms, not a copy of
+declarants_any=262. Dead code removed (_eval, unused
+free lists, _can_be value parameter). Census
+unchanged: genuine 733, strict 691, conditional 4.
+Tests 84.

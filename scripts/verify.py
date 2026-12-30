@@ -173,7 +173,7 @@ ck('audit packageand framing', r['audits']['packageand'] == dict(
     dead_components_distinct=29, malformed_entries=0))
 ck('audit python flavor split', r['audits']['python_flavor'] == dict(
     distinct_atoms=380, occurrences=492, declarants_any=262,
-    declarants_only=262, genuine_declarants_flavor_deduped=603,
+    declarants_only=254, genuine_declarants_flavor_deduped=603,
     eligible_flavor_deduped=15073,
     genuine_declarants=733))
 ck('summary genuine_declarants 733',
@@ -239,7 +239,7 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 83/83','semantic root witness','r1-r28', '212/263', '262/733',
+                       'Tests 84/84','semantic root witness','r1-r29', '212/263', '262/733',
                        '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional',
                        'not claimed invariant'),
@@ -247,7 +247,7 @@ for doc, needles in {
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'semantic root witness', 'role-changing',
-                      '83 tests', 'r1--r28', '212 have every component',
+                      '84 tests', 'r1--r29', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -287,7 +287,7 @@ import io
 import unittest
 _suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
 _n_tests = _suite.countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 83)
+ck(f'live test count {_n_tests}', _n_tests == 84)
 _result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
 ck(f'unit tests run {_result.testsRun}/{_n_tests}',
    _result.testsRun == _n_tests and _result.wasSuccessful())
@@ -317,7 +317,12 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'r1--r25', 'r1-r25',
                   'Conditional rot (r25)', '82 tests', 'Tests 82',
                   'r1--r27', 'r1-r27', 'Conditional rot (r26)',
-                  'derived atom sets uncapped'):
+                  'derived atom sets uncapped',
+                  '83 tests', 'Tests 83', 'r1--r28', 'r1-r28',
+                  'Conditional rot (r28)',
+                  'connected candidate sets of five/six',
+                  'highest EVR string',
+                  'declarants_only=262'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
     for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)

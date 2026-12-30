@@ -8,7 +8,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
-from opensuse_weak_check import is_strict_token  # noqa: E402
+from opensuse_weak_check import evr_cmp, is_strict_token  # noqa: E402
 from weak_lib import (eval_expr, atom_kind, is_plain,  # noqa: E402
                       conditional_dead_plain, parts_of,
                       packageand_components)
@@ -1486,6 +1486,107 @@ class EvalTest(unittest.TestCase):
             f'{q}{i}' for i in range(13) for q in ('g', 'h', 'k')}
         self.assertEqual(conditional_dead_plain(
             f'({part} or {extras})', U2), ['dead1'])
+
+
+
+    def test_r29_guardcut_ite_subset_cand_evr(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z', 'w'}
+        n = 24
+        pairs = ' and '.join(f'(dead{i} or m{i})'
+                              for i in range(1, n + 1))
+        guards = ' and '.join(f'(not m{i} if bar)'
+                               for i in range(1, n + 1))
+        # Guard-cut local _roles() recompute erased an
+        # available substitute whose positive occurrence
+        # sat in the guard-folded part: installing a
+        # satisfies (dead1 unless a) and masks dead0/dead1
+        # (small analogue counts []), not ['dead0'].
+        expr = ('((((dead0 or (dead1 unless a)) if foo) and '
+                + ' and '.join(f'(dead{i} or m{i})'
+                               for i in range(2, n + 1))
+                + ') if not bar) and '
+                + ' and '.join(f'(not m{i} if bar)'
+                               for i in range(2, n + 1))
+                + ' and ((a and z) if bar)')
+        self.assertEqual(conditional_dead_plain(
+            expr, {'foo', 'bar', 'a', 'z'} |
+            {f'm{i}' for i in range(2, n + 1)}), [])
+        # Guard-cut component revival-SAT forced
+        # modalias/packageand False and discarded the
+        # witness assignment (false negative []).
+        self.assertEqual(conditional_dead_plain(
+            f'(((dead0 and modalias(pci:1234)) and {pairs})'
+            f' if not bar) and {guards}',
+            {'bar'} | {f'm{i}' for i in range(1, n + 1)}),
+            ['dead0'])
+        self.assertEqual(conditional_dead_plain(
+            f'(((dead0 and packageand(foo:baz)) and {pairs})'
+            f' if not bar) and {guards}',
+            {'bar', 'foo', 'baz'} |
+            {f'm{i}' for i in range(1, n + 1)}), ['dead0'])
+        # Shared mixed guard single connected component:
+        # bar is available (bar or x), so exact guard-cut
+        # cannot cut it; available-guard cut + CEGIS
+        # verification decides instead of 2^24 search.
+        start = time.monotonic()
+        self.assertEqual(conditional_dead_plain(
+            f'((((dead0 if foo) and {pairs}) if not bar)'
+            f' and {guards} and (bar or x))',
+            {'foo', 'bar', 'x'} |
+            {f'm{i}' for i in range(1, n + 1)}), ['dead0'])
+        self.assertLess(time.monotonic() - start, 5)
+        # _ite_dnf invariant: a condition atom absent from
+        # the dead branch group is not split evidence; the
+        # exact mutually exclusive decision tree counts.
+        self.assertEqual(conditional_dead_plain(
+            '((not foo and baz and dead1) or '
+            '(not foo and not baz and dead1) or '
+            '(foo and bar and x) or '
+            '(foo and not bar and y))', U), ['dead1'])
+        # Subset stealing: outside dead branch mentioning
+        # a both-polarity rest atom of one subset branch
+        # does not reject the genuine partition.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar) or (not foo and dead1) or '
+            '(baz and dead1 and bar) or '
+            '(not bar and dead2))', U), ['dead1', 'dead2'])
+        # >16 candidate atoms, three/four condition atoms
+        # (connected candidate sets of 3/4 recorded, not
+        # only 5/6): partitions beside bridging extras
+        # count, with timing asserted.
+        part3 = ('((a and x) or (not a and b and y) or '
+                 '(not b and c and z) or (not c and dead1))')
+        extras = ' or '.join(
+            f'((x and g{i} and not h{i}) or '
+            f'(not g{i} and not x and not k{i}))'
+            for i in range(20))
+        U3 = {'a', 'b', 'c', 'x', 'y', 'z'} | {
+            f'{q}{i}' for i in range(20)
+            for q in ('g', 'h', 'k')}
+        start = time.monotonic()
+        self.assertEqual(conditional_dead_plain(
+            f'({part3} or {extras})', U3), ['dead1'])
+        self.assertLess(time.monotonic() - start, 10)
+        part4 = ('((a and x) or (not a and b and y) or '
+                 '(not b and c and z) or '
+                 '(not c and d and w) or (not d and dead1))')
+        extras = ' or '.join(
+            f'((x and g{i} and not h{i}) or '
+            f'(not g{i} and not x and not k{i}))'
+            for i in range(16))
+        U4 = {'a', 'b', 'c', 'd', 'x', 'y', 'z', 'w'} | {
+            f'{q}{i}' for i in range(16)
+            for q in ('g', 'h', 'k')}
+        self.assertEqual(conditional_dead_plain(
+            f'({part4} or {extras})', U4), ['dead1'])
+        # RPM EVR comparison, not string comparison.
+        self.assertGreater(evr_cmp('0:1.10-1', '0:1.9-1'), 0)
+        self.assertGreater(evr_cmp('1:1.0-1', '0:9.9-9'), 0)
+        self.assertLess(evr_cmp('0:1.0~rc1-1', '0:1.0-1'), 0)
+        self.assertLess(evr_cmp('0:1.0-2', '0:1.0-10'), 0)
+        self.assertGreater(evr_cmp('0:1.0^git1-1',
+                                   '0:1.0-1'), 0)
+        self.assertEqual(evr_cmp('0:1.0-1', '0:1.0-1'), 0)
 
 
     def test_r11_is_strict_fail_closed(self):

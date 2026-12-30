@@ -43,6 +43,102 @@ def is_strict_token(tok):
                                    'if', 'else', 'unless', 'not'))
 
 
+
+def _rpmvercmp(a, b):
+    """RPM version comparison (rpmvercmp): alphanumeric
+    segments, numeric segments compare numerically and
+    sort after alpha, ~ sorts before everything including
+    end-of-string, ^ sorts after end-of-string."""
+    if a == b:
+        return 0
+    ia = ib = 0
+    while ia < len(a) or ib < len(b):
+        while ia < len(a) and not a[ia].isalnum() \
+                and a[ia] not in '~^':
+            ia += 1
+        while ib < len(b) and not b[ib].isalnum() \
+                and b[ib] not in '~^':
+            ib += 1
+        ca = a[ia] if ia < len(a) else ''
+        cb = b[ib] if ib < len(b) else ''
+        if ca == '~' or cb == '~':
+            if ca != '~':
+                return 1
+            if cb != '~':
+                return -1
+            ia += 1
+            ib += 1
+            continue
+        if ca == '^' or cb == '^':
+            if not ca:
+                return -1
+            if not cb:
+                return 1
+            if ca != '^':
+                return 1
+            if cb != '^':
+                return -1
+            ia += 1
+            ib += 1
+            continue
+        if not ca or not cb:
+            break
+        if ca.isdigit():
+            ja = ia
+            while ja < len(a) and a[ja].isdigit():
+                ja += 1
+            jb = ib
+            while jb < len(b) and b[jb].isdigit():
+                jb += 1
+            if jb == ib:
+                return 1  # numeric segment sorts after alpha
+            sa = a[ia:ja].lstrip('0')
+            sb = b[ib:jb].lstrip('0')
+            if len(sa) != len(sb):
+                return 1 if len(sa) > len(sb) else -1
+            if sa != sb:
+                return 1 if sa > sb else -1
+            ia, ib = ja, jb
+        else:
+            ja = ia
+            while ja < len(a) and a[ja].isalpha():
+                ja += 1
+            jb = ib
+            while jb < len(b) and b[jb].isalpha():
+                jb += 1
+            if jb == ib:
+                return -1
+            if a[ia:ja] != b[ib:jb]:
+                return 1 if a[ia:ja] > b[ib:jb] else -1
+            ia, ib = ja, jb
+    if ia < len(a):
+        return 1
+    if ib < len(b):
+        return -1
+    return 0
+
+
+def evr_cmp(e1, e2):
+    """Compare epoch:version-release strings by RPM EVR
+    rules (r29: best-package selection previously used
+    plain string comparison, which orders e.g. 1.9 after
+    1.10 and mishandles ~; on the frozen frame the two
+    selections agree for every (name, arch), so the
+    census is unchanged)."""
+    def parse(e):
+        epoch, _, rest = e.partition(':')
+        if not rest:
+            epoch, rest = '0', e
+        ver, _, rel = rest.rpartition('-')
+        if not ver:
+            ver, rel = rest, ''
+        return int(epoch or 0), ver, rel
+    a, b = parse(e1), parse(e2)
+    if a[0] != b[0]:
+        return 1 if a[0] > b[0] else -1
+    return _rpmvercmp(a[1], b[1]) or _rpmvercmp(a[2], b[2])
+
+
 def load(raw_dir):
     pkgs = []
     for repo in ['oss', 'nonoss']:
@@ -86,7 +182,8 @@ def analyze(raw_dir):
     best = {}
     for p in pkgs:
         k = (p['name'], p['arch'])
-        if k not in best or p['evr'] > best[k]['evr']:
+        if k not in best or evr_cmp(p['evr'],
+                                    best[k]['evr']) > 0:
             best[k] = p
     elig = [p for p in best.values() if any(p[f] for f in FIELDS)]
 
@@ -391,7 +488,16 @@ def analyze(raw_dir):
         distinct_atoms=len(flavor_atoms),
         occurrences=sum(genuine_atoms[a] for a in flavor_atoms),
         declarants_any=len(flavor_decl),
-        declarants_only=len(flavor_decl),
+        # r29 caliber: declarants_only was set equal to
+        # declarants_any (a tautology, unlike every other
+        # category audit). It now counts flavor declarants
+        # whose dead plain atoms are all flavor-named
+        # (python313-/python314-), the subset explained by
+        # the flavor split alone.
+        declarants_only=sum(
+            1 for _n, ats in flavor_decl
+            if ats and all(re.match(r'python31[34]-', a)
+                           for a in ats)),
         genuine_declarants_flavor_deduped=len({
             re.sub(r'python31[34]', 'python3XX', n)
             for n, _ats in genuine_decl_atoms}),
