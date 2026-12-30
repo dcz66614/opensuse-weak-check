@@ -1690,7 +1690,7 @@ class EvalTest(unittest.TestCase):
             self.assertIn(
                 'Superseded historical rules (not operative)',
                 text)
-            self.assertIn('Conditional rot (r33)', text)
+            self.assertIn('Conditional rot (r34)', text)
 
     def test_r32_subset_minimal_revival_cap_blocking(self):
         import weak_lib
@@ -1761,19 +1761,19 @@ class EvalTest(unittest.TestCase):
         self.assertIn('if added == 0:', src)
         self.assertIn('exact_sets = []', src)
         self.assertIn('revival_cap=set(revival_atoms)', src)
-        # (7) Taxonomy/docs are current at r33, with the
+        # (7) Taxonomy/docs are current at r34, with the
         # greedy-shrink and revival-promotion rules marked
         # superseded, not operative.
         for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md',
                     'README.md'):
             text = open(os.path.join(ROOT, doc)).read()
-            self.assertIn('Conditional rot (r33)', text)
+            self.assertIn('Conditional rot (r34)', text)
             self.assertIn('subset-minimal', text)
             self.assertIn('revival', text)
             self.assertIn(
                 'Superseded historical rules (not operative)',
                 text)
-            self.assertNotIn('Conditional rot (r32)', text)
+            self.assertNotIn('Conditional rot (r33)', text)
 
     def test_r33_inherited_revival_cegis_disjoint_flavor(self):
         import weak_lib
@@ -1857,6 +1857,34 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(
             summary['audits']['python_flavor']
             ['genuine_declarants_flavor_deduped'], 603)
+
+    def test_r34_paper_underscore_and_prompt_list(self):
+        # Gemini r33 REVISE (1): unescaped underscore in
+        # paper.tex breaks LaTeX; guard every occurrence.
+        import re as _re
+        paper = open(os.path.join(ROOT, 'paper.tex')).read()
+        self.assertIsNone(_re.search(r'(?<!\\)_', paper))
+        self.assertIn('inherited\\_revival', paper)
+        # (2) Attachment list honesty: the 10 files sent
+        # to Gemini (BRIEF inline only, 10-attachment cap)
+        # must all exist in the repo root/src/tests/scripts
+        # layout the pack is flattened from.
+        for rel in ('EXTERNAL_AUDIT.json', 'RESULTS.md',
+                    'TAXONOMY_AUDIT.md', 'paper.tex',
+                    'summary.json', 'src/opensuse_weak_check.py',
+                    'src/weak_lib.py', 'tests/test_cli.py',
+                    'scripts/verify.py', 'BRIEF.md'):
+            self.assertTrue(os.path.exists(
+                os.path.join(ROOT, rel)), rel)
+        # Coverage depth: inherited_revival negative --
+        # cap without inheritance must not count dead0.
+        import weak_lib
+        ast = weak_lib._nnf(weak_lib._Parser(
+            parts_of('(dead1 unless dead0)')).parse())
+        self.assertEqual(weak_lib._conditional_ast(
+            ast, set(), revival_cap={'dead0', 'dead1'}),
+            ['dead1'])
+
 
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',

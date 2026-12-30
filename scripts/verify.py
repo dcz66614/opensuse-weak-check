@@ -239,7 +239,7 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 87/87','semantic root witness','r1-r33', '212/263', '262/733',
+                       'Tests 88/88','semantic root witness','r1-r34', '212/263', '262/733',
                        '603/15,074', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional',
                        'not claimed invariant'),
@@ -247,7 +247,7 @@ for doc, needles in {
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'semantic root witness', 'role-changing',
-                      '87 tests', 'r1--r33', '212 have every component',
+                      '88 tests', 'r1--r34', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -287,7 +287,7 @@ import io
 import unittest
 _suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
 _n_tests = _suite.countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 87)
+ck(f'live test count {_n_tests}', _n_tests == 88)
 _result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
 ck(f'unit tests run {_result.testsRun}/{_n_tests}',
    _result.testsRun == _n_tests and _result.wasSuccessful())
@@ -327,7 +327,8 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'Conditional rot (r29)',
                   'subset stealing requires a both-polarity outside atom, and six-condition-atom',
                   '85 tests', 'Tests 85', 'r1--r31', 'r1-r31',
-                  'Conditional rot (r31)', '86 tests', 'Tests 86', 'r1--r32', 'r1-r32', 'Conditional rot (r32)', '15,073'):
+                  'Conditional rot (r31)', '86 tests', 'Tests 86', 'r1--r32', 'r1-r32', 'Conditional rot (r32)', '15,073',
+                  '87 tests', 'Tests 87', 'r1--r33', 'r1-r33', 'Conditional rot (r33)'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
     for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)
@@ -362,6 +363,18 @@ for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md', 'README.md',
        'revival_cap' in _text or 'revival\\_cap' in _text)
     ck(f'{doc} r33 greedy superseded',
        'greedy single-deletion' in _text)
+
+# r34: paper.tex must compile -- no unescaped underscore
+# in text mode (Gemini r33 REVISE: inherited_revival).
+import re as _re
+_paper = open(os.path.join(ROOT, 'paper.tex')).read()
+ck('paper.tex no unescaped underscore',
+   _re.search(r'(?<!\\)_', _paper) is None)
+ck('paper.tex escaped inherited_revival',
+   'inherited\\_revival' in _paper)
+for doc in ('BRIEF.md', 'README.md', 'TAXONOMY_AUDIT.md'):
+    ck(f'{doc} Conditional rot (r34)',
+       'Conditional rot (r34)' in open(os.path.join(ROOT, doc)).read())
 
 failed = [n for n, ok in checks if not ok]
 print(f"verify {len(checks) - len(failed)}/{len(checks)}")

@@ -523,3 +523,15 @@ Python flavor dedup key is (flavor-normalised name, arch):
 eligible deduped 15,073 -> 15,074, genuine deduped 603 unchanged.
 Tests 87/87. Census unchanged: genuine 733/15,746, strict 691,
 conditional 4, union 737, pilot 4/36, main 7/240, F 1,173.
+
+## r34
+Gemini r33 REVISE: paper.tex superseded sentence had an
+unescaped underscore (inherited_revival) breaking LaTeX;
+escaped, with verify + test_r34 guards against any
+unescaped underscore in paper.tex. Prompt attachment list
+now states 10 attachments sent (BRIEF.md inline only,
+10-attachment cap) instead of listing 11. Negative
+inherited_revival coverage added (cap without inheritance
+does not count the condition-only atom). Tests 88/88.
+Census unchanged: genuine 733/15,746, strict 691,
+conditional 4, union 737, pilot 4/36, main 7/240, F 1,173.
