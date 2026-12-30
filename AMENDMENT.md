@@ -466,3 +466,24 @@ declarants_any=262. Dead code removed (_eval, unused
 free lists, _can_be value parameter). Census
 unchanged: genuine 733, strict 691, conditional 4.
 Tests 84.
+
+r31 (Gemini r30 FAIL): CEGIS shrinks model revival sets
+to a minimal set before counting/blocking (negative
+revival atoms no longer make non-minimal atoms
+essential) and round exhaustion fails closed instead
+of restarting the same candidate; guard-cut component
+availability is capped at the whole entry's so folding
+cannot promote pure condition atoms to installable
+(counted-superset invariant restored); _ite_dnf
+invariant split evidence requires the live cube to be
+contained in the dead-group union, so exact decision
+trees sharing a secondary variable count;
+partition subsets are tried largest first (subset size
+primary); connected candidate sets are recorded once
+per earliest seed so cross-seed duplicates do not
+consume the 800/32,000 caps; BRIEF/TAXONOMY historical
+rules reconciled with superseded rules marked not
+operative; test_r31 and verify assertions anchored to
+each fix. Census unchanged: genuine 733/15,746,
+strict 691, conditional 4, union 737, pilot 4/36,
+main 7/240, F 1,173. Tests 85, verify 745/745.

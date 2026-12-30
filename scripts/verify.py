@@ -239,7 +239,7 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 84/84','semantic root witness','r1-r29', '212/263', '262/733',
+                       'Tests 85/85','semantic root witness','r1-r31', '212/263', '262/733',
                        '603/15,073', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional',
                        'not claimed invariant'),
@@ -247,7 +247,7 @@ for doc, needles in {
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'semantic root witness', 'role-changing',
-                      '84 tests', 'r1--r29', '212 have every component',
+                      '85 tests', 'r1--r31', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -287,7 +287,7 @@ import io
 import unittest
 _suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
 _n_tests = _suite.countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 84)
+ck(f'live test count {_n_tests}', _n_tests == 85)
 _result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
 ck(f'unit tests run {_result.testsRun}/{_n_tests}',
    _result.testsRun == _n_tests and _result.wasSuccessful())
@@ -322,10 +322,32 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'Conditional rot (r28)',
                   'connected candidate sets of five/six',
                   'highest EVR string',
-                  'declarants_only=262'):
+                  'declarants_only=262',
+                  '84 tests', 'Tests 84', 'r1--r29', 'r1-r29',
+                  'Conditional rot (r29)',
+                  'subset stealing requires a both-polarity outside atom, and six-condition-atom'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
     for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)
+
+# r31: each fix anchored in source and docs.
+_src = open(os.path.join(ROOT, 'src/weak_lib.py')).read()
+for _needle in ('_CEGIS_MAX_ROUNDS = 100000',
+                'CEGIS round limit exhausted',
+                'Shrink to a minimal revival set',
+                'available_cap=available',
+                'union_covers(\n                            group_cubes, [cube])',
+                '_connected_candidate_sets',
+                'each set is recorded once, by its',
+                '-len(sub),'):
+    ck(f'r31 source contains {_needle[:40]!r}', _needle in _src)
+for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md', 'README.md',
+            'RESULTS.md', 'paper.tex'):
+    _text = open(os.path.join(ROOT, doc)).read()
+    ck(f'{doc} r31 superseded marked',
+       'Superseded historical rules (not operative)' in _text)
+    ck(f'{doc} r31 CEGIS shrink stated',
+       'shrinks' in _text and 'minimal' in _text)
 
 failed = [n for n, ok in checks if not ok]
 print(f"verify {len(checks) - len(failed)}/{len(checks)}")

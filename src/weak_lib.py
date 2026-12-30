@@ -1184,7 +1184,22 @@ def _ite_dnf_impl(node, universe=frozenset()):
                             any(a in c for c in group_cubes)
                             and union_covers(
                                 group_cubes, flipped_cubes))
-                    if invariant[a]:
+                    # r31: invariance alone is not split
+                    # evidence -- an exact decision tree
+                    # whose dead leaves split on a secondary
+                    # variable the live leaves also mention
+                    # ((not foo baz dead1) / (not foo not-baz
+                    # dead1) / (foo baz x) / (foo not-baz y))
+                    # has a group union invariant under
+                    # flipping baz, yet no live cube is
+                    # reachable by installing baz from a dead
+                    # leaf. The distributive-split hijack's
+                    # live cube is contained in the dead
+                    # group union ((foo bar x) inside the
+                    # foo union of the split dead leaves);
+                    # require that containment.
+                    if invariant[a] and union_covers(
+                            group_cubes, [cube]):
                         return None
                     if has_pos_context and not all(
                             a in c for c in group_cubes) \
@@ -1192,6 +1207,58 @@ def _ite_dnf_impl(node, universe=frozenset()):
                                              [cube]):
                         return None
     return cond, rests
+
+def _connected_candidate_sets(adj, cand_sorted, cap=800,
+                              call_cap=32000):
+    """Connected candidate atom sets of three to six atoms
+    in the co-mention graph, low-degree atoms first
+    (bridging extras hang off high-degree rest atoms),
+    capped at `cap` recorded sets per size and `call_cap`
+    grow() calls. r31: each set is recorded once, by its
+    earliest seed in seed order -- later seeds exclude all
+    earlier seeds, so cross-seed duplicates no longer
+    consume the per-size cap or the call cap (a dense
+    clique re-recorded the same sets from every seed and
+    starved later seeds)."""
+    recorded = set()
+    recorded_by_size = {}
+    calls = [0]
+
+    def _full():
+        return all(recorded_by_size.get(k, 0) >= cap
+                   for k in (3, 4, 5, 6))
+
+    def grow(current, frontier, excluded):
+        calls[0] += 1
+        if calls[0] > call_cap or _full():
+            return
+        if len(current) >= 3:
+            fs = frozenset(current)
+            if fs not in recorded and \
+                    recorded_by_size.get(len(current), 0) < cap:
+                recorded.add(fs)
+                recorded_by_size[len(current)] = \
+                    recorded_by_size.get(len(current), 0) + 1
+            if len(current) == 6:
+                return
+        for a in sorted(frontier,
+                        key=lambda x: (len(adj[x]), x)):
+            grow(current | {a},
+                 (frontier | adj[a]) - current - {a} - excluded,
+                 excluded)
+            excluded = excluded | {a}
+            if calls[0] > call_cap or _full():
+                return
+
+    seed_order = sorted(cand_sorted,
+                        key=lambda x: (len(adj[x]), x))
+    earlier = set()
+    for seed in seed_order:
+        grow({seed}, set(adj[seed]) - earlier, set(earlier))
+        earlier.add(seed)
+        if calls[0] > call_cap or _full():
+            break
+    return recorded
 
 def _roles(node, polarity=True, in_cond=False, acc=None,
            universe=frozenset()):
@@ -1378,45 +1445,8 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                 # graph was missed (its condition set is a
                 # connected 3/4 set, never tried). Per-size
                 # caps keep 3/4 sets from starving 5/6.
-                recorded = set()
-                recorded_by_size = {}
-                calls = [0]
-
-                def _full():
-                    return all(
-                        recorded_by_size.get(k, 0) >= 800
-                        for k in (3, 4, 5, 6))
-
-                def grow(current, frontier, excluded):
-                    calls[0] += 1
-                    if calls[0] > 32000 or _full():
-                        return
-                    if len(current) >= 3:
-                        if recorded_by_size.get(
-                                len(current), 0) < 800:
-                            recorded.add(frozenset(current))
-                            recorded_by_size[len(current)] = \
-                                recorded_by_size.get(
-                                    len(current), 0) + 1
-                        if len(current) == 6:
-                            return
-                    for a in sorted(
-                            frontier,
-                            key=lambda x: (len(adj[x]), x)):
-                        grow(current | {a},
-                             (frontier | adj[a]) - current
-                             - {a} - excluded,
-                             excluded)
-                        excluded = excluded | {a}
-                        if calls[0] > 32000 or _full():
-                            return
-
-                for seed in sorted(
-                        cand_sorted,
-                        key=lambda x: (len(adj[x]), x)):
-                    grow({seed}, set(adj[seed]), set())
-                    if calls[0] > 32000 or _full():
-                        break
+                recorded = _connected_candidate_sets(
+                    adj, cand_sorted)
                 cand_atom_sets += [set(a) for a in recorded]
             subset_aset = {tuple(range(len(branches))): 99}
             for aset in cand_atom_sets:
@@ -1448,21 +1478,25 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
         # a later condition atom into an installable
         # alternative that masks the dead leaf. The full
         # partition subset is larger, so it is tried first.
-        # r29: within largest-first, subsets derived from
-        # larger candidate atom sets first -- a partition's
-        # condition set is larger than the size-1/2 sets
-        # generating thousands of extra-branch subsets past
-        # 16 candidates, and finding the partition first
-        # lets handled-branch skipping prune the rest.
+        # r31: subset size is the primary key, as
+        # largest-first requires -- the r29 key put
+        # dead-containing and larger-candidate-set subsets
+        # before larger subsets, so a smaller dead subset
+        # could steal branches from a larger partition
+        # ((a not-x) / (not-a b not-y) / (not-b z) /
+        # (not-z dead1): the size-2 z-partition stole the
+        # not-b branch from the size-3 a/b partition,
+        # turning a/b into installable alternatives and
+        # z into an observed condition).
+        # Within one size, more both-polarity candidate
+        # condition atoms first (a same-size subset with
+        # fewer condition atoms can steal branches from
+        # the fuller partition), then dead-containing,
+        # then larger candidate atom set.
         _aset_sizes = locals().get('subset_aset', {})
         _dead_branch = [
             any(a not in universe and is_plain(a)
                 for a in _atoms(b)) for b in branches]
-        subsets = sorted(
-            dict.fromkeys(subsets),
-            key=lambda sub: (
-                -any(_dead_branch[i] for i in sub),
-                -_aset_sizes.get(sub, 0), -len(sub)))
         pol_all = {}
         for b in branches:
             for c in _branch_conjuncts(b):
@@ -1471,6 +1505,16 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                         pol_all.setdefault(a, set()).add(pp)
         both_pol = {a for a, ps in pol_all.items()
                     if len(ps) == 2}
+        _branch_cond = [both_pol & set(_atoms(b))
+                        for b in branches]
+        subsets = sorted(
+            dict.fromkeys(subsets),
+            key=lambda sub: (
+                -len(sub),
+                -len(set().union(
+                    *[_branch_cond[i] for i in sub])),
+                -any(_dead_branch[i] for i in sub),
+                -_aset_sizes.get(sub, 0)))
         for idxs in subsets:
             if any(handled[i] for i in idxs):
                 continue
@@ -1973,6 +2017,9 @@ def _dpll(clauses, branch_vars=None, pref=None):
                  [len(c) for c in clauses], queue)
 
 
+_CEGIS_MAX_ROUNDS = 100000
+
+
 def _conditional_cegis(ast, universe, available, monotone,
                        mixed, revival_atoms, scenario_atoms,
                        all_atoms, candidates=None, roles=None,
@@ -2080,9 +2127,23 @@ def _conditional_cegis(ast, universe, available, monotone,
         clause.extend(extra)
         return tuple(dict.fromkeys(clause))
 
+    seen_clauses = set()
+
+    def add_blocking(scope, clauses, clause):
+        # Progress guarantee (r31): every round must add a
+        # blocking clause not seen before in its scope
+        # (install clauses are shared, essentiality clauses
+        # are per candidate); a repeat means the same
+        # counterexample would recur forever.
+        if (scope, clause) in seen_clauses:
+            raise RuntimeError(
+                'CEGIS blocking made no progress')
+        seen_clauses.add((scope, clause))
+        clauses.append(clause)
+
     while remaining:
         cand = remaining[0]
-        for _round in range(100000):
+        for _round in range(_CEGIS_MAX_ROUNDS):
             cand_pref = dict(pref)
             for a, bit in (pref_hints or {}).get(
                     cand, {}).items():
@@ -2105,34 +2166,72 @@ def _conditional_cegis(ast, universe, available, monotone,
                 if not clause:
                     return [a for a in revival_atoms
                             if a in counted]
-                install_blocking.append(clause)
+                add_blocking('install', install_blocking, clause)
                 continue
-            # Witness for cand iff cand essential; the same
-            # witness counts every essential revival atom.
-            essential = []
-            for d in sorted(r_set):
-                if r_set == {d} or install_model(
-                        s_val, r_set - {d}) is None:
-                    essential.append(d)
-            if cand in essential:
-                counted.update(essential)
+            # Shrink to a minimal revival set before judging
+            # essentiality (r31): single-atom deletion from
+            # a bloated model set counts atoms that are in
+            # no minimal set -- a negative revival atom
+            # forced True in the trial blocks the smaller
+            # subset that would suffice without the
+            # candidate ((dead0 and (dead1 or baz) and
+            # (not dead1 or dead2)) if foo counted dead2
+            # from {dead0, dead1, dead2}, although the only
+            # minimal set is {dead0}). Shrink keeping cand
+            # (deleting other atoms while trial revival
+            # plus installs still satisfies, to a fixpoint
+            # as in record()), then cand counts iff it is
+            # essential in the shrunk set, and the shrunk
+            # set's atoms all count.
+            shrunk = set(r_set)
+            changed = True
+            while changed:
+                changed = False
+                for a in sorted(shrunk - {cand}):
+                    if install_model(
+                            s_val, shrunk - {a}) is not None:
+                        shrunk = shrunk - {a}
+                        changed = True
+            t_val = install_model(s_val, shrunk - {cand})
+            if t_val is None:
+                counted.update(shrunk)
                 remaining = [a for a in remaining
                              if a not in counted]
                 break
-            t_val = install_model(s_val, r_set - {cand})
-            extra = [-r_var[a] for a in r_set - {cand}]
-            extra += [r_var[a] for a in revival_atoms
-                      if a not in r_set and a != cand]
-            clause = blocking(s_val, t_val, extra)
-            if not clause:
-                remaining.remove(cand)
-                break
-            ess_blocking.setdefault(cand, []).append(clause)
+            # Block the exact shrunk set (cand inessential
+            # there) and the exact bloated model set (not
+            # minimal, since shrunk-cand plus installs
+            # already suffices): the shrunk clause alone
+            # does not block the generating model, whose
+            # extra revival atoms satisfy it.
+            for exact in (shrunk, r_set):
+                extra = [-r_var[a] for a in exact - {cand}]
+                extra += [r_var[a] for a in revival_atoms
+                          if a not in exact and a != cand]
+                clause = blocking(s_val, t_val, extra)
+                if not clause:
+                    remaining.remove(cand)
+                    break
+                if (cand, clause) not in seen_clauses:
+                    add_blocking(
+                        cand,
+                        ess_blocking.setdefault(cand, []),
+                        clause)
+            else:
+                continue
+            break
+        else:
+            # Fail closed (r31): exhausting the inner round
+            # cap must not restart the same candidate in
+            # the outer loop forever.
+            raise RuntimeError(
+                'CEGIS round limit exhausted for %r' % (cand,))
     return [a for a in revival_atoms if a in counted]
 
 
 def _conditional_ast(ast, universe,
                      inherited_available=frozenset(),
+                     available_cap=None,
                      _guard_depth=0):
     all_atoms = list(dict.fromkeys(_atoms(ast)))
 
@@ -2160,6 +2259,21 @@ def _conditional_ast(ast, universe,
     available |= {a for a in inherited_available
                   if a in all_atoms
                   and (a in universe or native_reachable(a))}
+    if available_cap is not None:
+        # r31 guard-cut cap: _subst_const_fold can turn a
+        # pure condition atom into a positive
+        # outside-condition atom inside a component
+        # (((dead1 and not g) unless a) folds to a under
+        # g), and the local _roles() recompute then
+        # promoted it to an installable substitute,
+        # masking dead atoms in the component (false
+        # negative) and breaking the counted-superset
+        # invariant CEGIS verification relies on.
+        # Availability is a whole-entry property: a
+        # component's available set is capped at the
+        # whole entry's, so folding can only remove
+        # install options, never invent them.
+        available &= set(available_cap)
     monotone = {a for a in available
                 if not roles.get(a, [False, False, False])[1] and not roles.get(a, [False, False, False])[2]}
     mixed = available - monotone
@@ -2272,6 +2386,7 @@ def _conditional_ast(ast, universe,
                         for a in _conditional_ast(
                                 n, universe,
                                 inherited_available=available,
+                                available_cap=available,
                                 _guard_depth=_guard_depth + 1):
                             counted.append(a)
                             counted_hints.setdefault(

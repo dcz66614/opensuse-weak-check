@@ -1589,6 +1589,109 @@ class EvalTest(unittest.TestCase):
         self.assertEqual(evr_cmp('0:1.0-1', '0:1.0-1'), 0)
 
 
+    def test_r31_cegis_guardcut_ite_roles_grow_docs(self):
+        import itertools
+        import weak_lib
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z', 'w',
+             'a', 'b'}
+        # (1) CEGIS shrink to a minimal revival set: single
+        # deletion from the bloated model set
+        # {dead0, dead1, dead2} counted dead2 (the negative
+        # dead1 forced True blocks {dead2} plus installing
+        # baz), although the only minimal set is {dead0}.
+        expr = ('((dead0 and (dead1 or baz) and '
+                '(not dead1 or dead2)) if foo)')
+        U2 = {'foo', 'baz'}
+        ast = weak_lib._nnf(
+            weak_lib._Parser(parts_of(expr)).parse())
+        roles = weak_lib._roles(ast, universe=U2)
+        all_atoms = list(dict.fromkeys(weak_lib._atoms(ast)))
+        avail = {a for a in all_atoms
+                 if a in U2 and roles[a][0]}
+        mono = {a for a in avail
+                if not roles[a][1] and not roles[a][2]}
+        rev = [a for a in all_atoms
+               if a not in U2 and is_plain(a) and roles[a][0]]
+        self.assertEqual(weak_lib._conditional_cegis(
+            ast, U2, avail, mono, avail - mono, rev,
+            ['baz', 'foo'], all_atoms, roles=roles), ['dead0'])
+        self.assertEqual(
+            conditional_dead_plain(expr, U2), ['dead0'])
+        # (2) CEGIS round exhaustion fails closed instead
+        # of restarting the same candidate forever.
+        old_cap = weak_lib._CEGIS_MAX_ROUNDS
+        weak_lib._CEGIS_MAX_ROUNDS = 0
+        try:
+            with self.assertRaises(RuntimeError):
+                weak_lib._conditional_cegis(
+                    ast, U2, avail, mono, avail - mono, rev,
+                    ['baz', 'foo'], all_atoms, roles=roles)
+        finally:
+            weak_lib._CEGIS_MAX_ROUNDS = old_cap
+        # (3) Guard-cut folding must not promote a pure
+        # condition atom to installable: ((dead1 and not g)
+        # unless a) folds to a under g, and the component
+        # masked dead0 (small analogue counts it).
+        n = 24
+        pairs = ' and '.join(f'(dead{i} or m{i})'
+                              for i in range(1, n + 1))
+        guards = ' and '.join(f'(not m{i} if g)'
+                               for i in range(1, n + 1))
+        expr = (f'((((dead0 or ((dead1 and not g) unless a))'
+                f' if foo) and {pairs}) if g) and {guards}')
+        self.assertEqual(conditional_dead_plain(
+            expr, {'foo', 'g', 'a'} |
+            {f'm{i}' for i in range(1, n + 1)}),
+            [f'dead{i}' for i in range(n + 1)])
+        # (4) Exact decision tree whose dead/live branches
+        # share the secondary variable baz counts; the
+        # distributive-split hijack still does not.
+        self.assertEqual(conditional_dead_plain(
+            '((not foo and baz and dead1) or '
+            '(not foo and not baz and dead1) or '
+            '(foo and baz and x) or '
+            '(foo and not baz and y))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and baz and dead1) or '
+            '(foo and not baz and dead1) or '
+            '(not foo and baz and x) or '
+            '(not foo and not baz and y))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and dead1) or '
+            '(foo and not bar and dead1) or '
+            '(foo and bar and x) or (not foo and y))', U),
+            [])
+        # (5) Partition subsets largest first: the size-3
+        # a/b partition is handled before the size-2
+        # z-partition, so a/b are observed conditions and
+        # z stays an installable alternative.
+        ast = weak_lib._nnf(weak_lib._Parser(parts_of(
+            '((a and not x) or (not a and b and not y) or '
+            '(not b and z) or (not z and dead1))')).parse())
+        roles = weak_lib._roles(ast, universe=U)
+        self.assertEqual(roles['a'], [False, False, True])
+        self.assertEqual(roles['b'], [False, False, True])
+        self.assertEqual(roles['z'], [True, True, False])
+        # (6) Connected candidate sets are recorded once:
+        # cross-seed duplicates do not consume the caps,
+        # so every triple of a 14-clique is recorded.
+        pool = [f'g{i}' for i in range(14)]
+        adj = {a: set(pool) - {a} for a in pool}
+        recorded = weak_lib._connected_candidate_sets(
+            adj, pool)
+        self.assertEqual(
+            {s for s in recorded if len(s) == 3},
+            {frozenset(s) for s in
+             itertools.combinations(pool, 3)})
+        # (7) Historical rules are marked superseded, not
+        # operative, in BRIEF.md and TAXONOMY_AUDIT.md.
+        for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md'):
+            text = open(os.path.join(ROOT, doc)).read()
+            self.assertIn(
+                'Superseded historical rules (not operative)',
+                text)
+            self.assertIn('Conditional rot (r31)', text)
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):
