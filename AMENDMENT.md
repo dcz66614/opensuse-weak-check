@@ -388,3 +388,21 @@ and the _roles candidate scan, docs patterns/sphinx units
 python313/314-sphinx x22 occurrences across 19 declarants
 each). Census unchanged: genuine 733, strict 691,
 conditional 4. Tests 80.
+
+r26 (Gemini FAIL): component decomposition taken from the
+NNF AST, not the simplified AST (a disjoint conjunct no
+longer turns an observed unless-condition into a monotone
+installable alternative), shared-guard explosion fixed
+(coverage branches only on mentioned atoms with memoised
+cube sets, guard indexed by mentioned atom, branch
+condition cube cross product capped), distributive-split
+guard generalised to three-way and compound same-rest
+splits (cube-union invariance / overlapping-group
+containment, rest normalised by simplification, subset
+partitions rejected when an outside branch mentions a
+dead plain rest atom), >16-candidate partition subsets
+(candidate atom sets derived from branch mention sets,
+largest subsets first), without branch rhs negated in
+NNF and flattened into condition/rest conjuncts, docs
+synced. Census unchanged: genuine 733, strict 691,
+conditional 4. Tests 81.

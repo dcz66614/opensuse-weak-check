@@ -131,7 +131,7 @@ are not claimed invariant, and role-changing rewrites differ
 by design: \texttt{(dead unless foo)} counts
 while the same truth function written \texttt{(foo or dead)}
 masks, because condition-only atoms are observed scenario
-variables, not installable targets. Partition-DNF subsets of a wider OR count in any association/order when no outside branch mentions a condition atom; the DeMorgan OR-writing of a negated-without condition is role-changing and masks. Witness sets are recorded per scenario (no global subset suppression), counted-union early-stop bounds coexisting witnesses, shared-condition OR branches group by condition cube (strictly nested cubes are ordinary DNF), wider ORs over 12 branches use targeted partition subsets including connected components, mixed-role alternatives positive-only in the masked AST are promoted to monotone to a fixed point, without keeps its target role in the AST, and negated-without complementary disjunctions are recognised. \texttt{!=} is not an RPM
+variables, not installable targets. Partition-DNF subsets of a wider OR count in any association/order when no outside branch mentions a condition atom; the DeMorgan OR-writing of a negated-without condition is role-changing and masks. Witness sets are recorded per scenario (no global subset suppression), counted-union early-stop bounds coexisting witnesses, shared-condition OR branches group by condition cube (strictly nested cubes are ordinary DNF), wider ORs over 12 branches use targeted partition subsets including connected components, mixed-role alternatives positive-only in the masked AST are promoted to monotone to a fixed point, without keeps its target role in the AST, negated-without complementary disjunctions are recognised, atom-disjoint AND components are decided from the NNF AST (decomposition cannot turn an observed unless-condition into an installable alternative), distributive-split same-rest branches (three-way and compound splits included) do not hijack an installable atom as a condition, partition subsets are tried largest first with candidate atom sets derived from branch mention sets (no 16-candidate cap), and a compound without branch rhs is negated in NNF with the negated rhs flattened into condition/rest conjuncts. \texttt{!=} is not an RPM
 dependency comparator and fails closed as comparator residue
 (zero entry occurrences in this frame). Conditional rot is
 counted separately and never folded into the preregistered
@@ -292,9 +292,9 @@ headline; \texttt{scripts/run\_main.py} regenerates
 raw hashes, every headline/taxonomy/entry/hard/conditional count,
 summary consistency, external-audit numbers, and document numbers,
 and runs the unit test suite itself (not only a test count);
-\texttt{tests/test\_cli.py} (80 tests, including a synthetic
+\texttt{tests/test\_cli.py} (81 tests, including a synthetic
 end-to-end CLI test) covers operator semantics including the
-r1--r25 regressions (exact wide-expression SAT, comparator
+r1--r26 regressions (exact wide-expression SAT, comparator
 truncation/empty-RHS/residue leaks, capability suffixes, single
 live atom, chained-comparator residue, conditional sat guard and
 semantic root-witness conditional masking (monotone

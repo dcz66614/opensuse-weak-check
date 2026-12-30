@@ -1277,6 +1277,79 @@ class EvalTest(unittest.TestCase):
             f'({without_part} or {extras2})', U2), ['dead1'])
 
 
+    def test_r26_component_guard_split_cand_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z',
+             'a', 'b', 'c', 'd'}
+        # Component decomposition role regression: a
+        # disjoint conjunct must not turn the observed
+        # unless-condition into a monotone alternative.
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 unless foo) and baz)', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 unless foo) and ((dead2 or bar) and '
+            '(not bar or baz)))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((not (foo without dead1)) and baz)', U),
+            ['dead1'])
+        # Split-cube bypasses: three-way split and compound
+        # split beside the live x branch do not hijack bar;
+        # the genuine shared-condition grouping and the
+        # decision tree with a live leaf still count.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and bar and dead1) '
+            'or (foo and not bar and baz and dead1) or '
+            '(foo and not bar and not baz and dead1) or '
+            '(not foo and not bar and y) or '
+            '(not foo and bar and z))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and bar and dead1) '
+            'or (foo and baz and dead1) or '
+            '(foo and not bar and not baz and qux) or '
+            '(not foo and y))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and dead1) or '
+            '(foo and not bar and dead1) or '
+            '(not foo and baz))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (not foo and baz and '
+            'dead1) or (foo and not bar and y) or '
+            '(not foo and not baz and z))', U), ['dead1'])
+        # Without-NNF flatten: the negated rhs conjunction
+        # splits into condition and rest conjuncts.
+        self.assertEqual(conditional_dead_plain(
+            '(((foo and dead1) without (bar or dead2)) or '
+            '(foo and bar and x) or (not foo and z))', U),
+            ['dead1'])
+        # >16 candidate atoms: a four-condition-atom
+        # decision chain in a >12-branch OR whose extras
+        # bridge via the shared rest atom x and carry 13
+        # further candidate atoms still counts (derived
+        # atom sets, largest subsets first).
+        part = ('((a and x) or (not a and b and y) or '
+                '(not b and c and z) or (not c and d and qux) '
+                'or (not d and dead1))')
+        extras = ' or '.join(
+            f'((x and e{i} and not y{i}) or '
+            f'(not e{i} and not x and not z{i}))'
+            for i in range(13))
+        U2 = U | {f'{q}{i}' for i in range(13)
+                  for q in ('e', 'y', 'z')}
+        self.assertEqual(conditional_dead_plain(
+            f'({part} or {extras})', U2), ['dead1'])
+        # Shared-guard explosion: 40 same-rest condition
+        # atoms beside a live branch decide quickly (the
+        # guard is indexed, coverage branches only on
+        # mentioned atoms).
+        branches = []
+        for i in range(40):
+            branches.append(f'(e{i} and dead1)')
+            branches.append(f'(not e{i} and dead1)')
+        branches.append('(e0 and x)')
+        U3 = U | {f'e{i}' for i in range(40)}
+        self.assertEqual(conditional_dead_plain(
+            '(' + ' or '.join(branches) + ')', U3), [])
+
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):
