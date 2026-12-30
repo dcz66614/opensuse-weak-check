@@ -537,6 +537,11 @@ def _sat_specialized(node, env):
         n = _simplify(n)
         if n[0] == 'const':
             return n[1]
+        if n[0] == 'or':
+            # r27: SAT of a disjunction is SAT of any
+            # disjunct; branching over atoms shared across
+            # independent disjuncts enumerated their product.
+            return any(solve(c) for c in n[1:])
         if n[0] == 'and':
             # Component decomposition over conjuncts.
             children = list(n[1:])
@@ -1122,6 +1127,32 @@ def _ite_dnf(node):
                     if other_key != key and union_covers(
                             group_cubes, [cube]):
                         return None
+        # Cross-variable split (r27): group cubes split on
+        # an extra atom baz ((foo not-bar baz dead) /
+        # (foo not-bar not-baz dead)) collapse to the union
+        # cube foo-not-bar; a different-rest cube foo-bar
+        # (live rest) differs only by flipping bar to
+        # positive, so bar is installable and reaches the
+        # live branch -- hijack, not condition. The dual
+        # (group foo-bar split on baz, live foo-not-bar)
+        # keeps bar a condition: installing bar cannot
+        # reach a not-bar branch.
+        common = dict(group_cubes[0])
+        for c in group_cubes[1:]:
+            common = {a: v for a, v in common.items()
+                      if c.get(a) == v}
+        if any(len(c) > len(common) for c in group_cubes) \
+                and union_covers(group_cubes, [common]):
+            for a, v in common.items():
+                if v:
+                    continue
+                for other_key, cube in diff_by_atom.get(a, []):
+                    if other_key == key or cube.get(a) is not True:
+                        continue
+                    if all(cube.get(k) == val
+                           for k, val in common.items()
+                           if k != a):
+                        return None
     return cond, rests
 
 def _roles(node, polarity=True, in_cond=False, acc=None,
@@ -1261,6 +1292,8 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             # sizes 1-2 beyond that.
             atom_sets = {frozenset(m) for m in mention_sets if m}
             for _ in range(2):
+                if len(atom_sets) > 200:
+                    break
                 grown = set(atom_sets)
                 sets_list = list(atom_sets)
                 for i in range(len(sets_list)):
@@ -1336,11 +1369,17 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             # r25 bridge) do not.
             rest_atoms = {a for rest in rests for c in rest
                           for a in _atoms(c)}
-            if any(a in rest_atoms and a not in universe
-                   and is_plain(a)
+            if any(any(a in rest_atoms and a not in universe
+                       and is_plain(a) for a in _atoms(b))
+                   and (cond & set(_atoms(b))
+                        or len(rest_atoms & set(_atoms(b))) >= 2)
                    for i, b in enumerate(branches)
-                   if i not in idxs
-                   for a in _atoms(b)):
+                   if i not in idxs):
+                # r27: only an outside branch sharing a
+                # condition atom can be the hidden split
+                # branch; ((foo bar) / (not-foo dead1) /
+                # (baz dead1)) is a genuine partition plus
+                # an unrelated dead branch and must count.
                 continue
             for a in cond:
                 _roles(('atom', a), True, True, acc,
@@ -1461,6 +1500,10 @@ def _simplify(node):
                         and any(d in children for d in c[1:]))]
     if len(children) == 1:
         return children[0]
+    # r27 commutative rest: canonical child order, so
+    # (dead1 or dead2) and (dead2 or dead1) rests compare
+    # equal in the split-cube guard.
+    children.sort(key=repr)
     return (kind, *children)
 
 
@@ -1932,7 +1975,49 @@ def _conditional_ast(ast, universe):
             return
         var = variables[i]
         bits = (False, True) if var[0] == 'r' else (True, False)
+        # Unit propagation (r27 mixed single-component
+        # explosion): a bit making reality True or revival
+        # False can never witness, and a revival bit whose
+        # reality/revival/installed three-valued outcomes
+        # match the other bit is irrelevant here (minimal
+        # sets take False). Without this, a shared-guard
+        # mixed component enumerated revival subsets
+        # although each dead atom was forced by its pair.
+        # Absence prune (r27): if the variable's atom no
+        # longer occurs in the AST specialized by the
+        # current assignment (its pair already satisfied
+        # by a present mixed atom), truth and install
+        # checks are independent of it; one bit suffices.
+        spec_env = {}
+        for (kind_v, a), bit_v in assign.items():
+            spec_env[a] = bit_v
+        for a in all_atoms:
+            if a not in universe and not native_reachable(a) \
+                    and a not in revival_atoms:
+                spec_env.setdefault(a, False)
+        def _subst_env(node):
+            if node[0] == 'atom':
+                return (('const', spec_env[node[1]])
+                        if node[1] in spec_env else node)
+            if node[0] == 'const':
+                return node
+            return (node[0], *[_subst_env(c)
+                               for c in node[1:]])
+        absent = var[0] == 'r' and var[1] not in _atoms(
+            _simplify(_subst_env(search_ast)))
+        viable = []
         for bit in bits:
+            assign[var] = bit
+            reality, revival, installed = envs3()
+            outcome = (_eval3(search_ast, reality),
+                       _eval3(search_ast, revival),
+                       _eval3(search_ast, installed))
+            del assign[var]
+            if outcome[0] is not True and outcome[1] is not False:
+                viable.append((bit, outcome))
+        if absent and viable:
+            viable = viable[:1]
+        for bit, _outcome in viable:
             assign[var] = bit
             search(i + 1)
             del assign[var]

@@ -406,3 +406,14 @@ largest subsets first), without branch rhs negated in
 NNF and flattened into condition/rest conjuncts, docs
 synced. Census unchanged: genuine 733, strict 691,
 conditional 4. Tests 81.
+
+r27 (Gemini FAIL): subset-stealing guard narrowed (outside
+dead branch sharing no condition atom and at most one rest
+atom no longer rejects a genuine partition), mixed
+single-component shared-guard explosion fixed (unit
+propagation, revival absence prune, OR-disjunct SAT),
+cross-variable split and commutative-rest split guards,
+>12-branch candidate truncation disclosed (derived atom
+sets uncapped, exhaustive size-3/4 combinations only up
+to 16 candidates), docs synced. Census unchanged:
+genuine 733, strict 691, conditional 4. Tests 82.

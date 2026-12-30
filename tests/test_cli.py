@@ -1350,6 +1350,37 @@ class EvalTest(unittest.TestCase):
             '(' + ' or '.join(branches) + ')', U3), [])
 
 
+    def test_r27_subset_mixed_split_cand(self):
+        U = {'foo', 'bar', 'baz', 'x', 'y'}
+        # Subset-stealing guard false negative: an outside
+        # dead branch sharing no condition atom does not
+        # reject the genuine partition.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar) or (not foo and dead1) or '
+            '(baz and dead1))', U), ['dead1'])
+        # Cross-variable split and commutative rest do not
+        # hijack bar; the dual split keeps bar a condition.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and not bar and '
+            'baz and dead1) or (foo and not bar and not baz '
+            'and dead1) or (not foo and y))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and baz and dead1) or (foo and '
+            'bar and not baz and dead1) or (foo and not bar '
+            'and x) or (not foo and y))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and (dead1 or '
+            'dead2)) or (not foo and (dead2 or dead1)) or '
+            '(not foo and y))', U), [])
+        # Mixed single-component shared guard: 24 pairs
+        # decide by unit propagation, not subset search.
+        expr = ('(((dead0 if foo) and ' + ' and '.join(
+            f'(dead{i} or m)' for i in range(1, 25)) +
+            ') if not bar) and (not m if bar)')
+        self.assertEqual(conditional_dead_plain(
+            expr, {'foo', 'bar', 'm'}), ['dead0'])
+
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

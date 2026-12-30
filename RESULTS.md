@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r26 review corrections
+NO-GO 2/36, which explicitly required this). r1-r27 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -108,7 +108,7 @@ distributive-split same-rest branches (three-way and
 compound splits included) do not hijack an installable
 atom as a condition, partition subsets are tried largest
 first with candidate atom sets derived from branch
-mention sets (no 16-candidate cap), and a compound
+mention sets (derived atom sets uncapped; exhaustive size-3/4 combinations only up to 16 candidates, sizes 1-2 beyond, r27), and a compound
 without branch rhs is negated in NNF with the negated
 rhs flattened into condition/rest conjuncts. Modalias must be
 well-formed `modalias(<nonempty>)`; empty/truncated forms are
@@ -178,7 +178,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 81/81 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 82/82 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
