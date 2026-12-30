@@ -2,7 +2,7 @@
 
 Date: 2026-12-29. Free models only, no Codex. Preregistered in
 PROTOCOL.md before downloading metadata (fresh pilot after P195 Fedora
-NO-GO 2/36, which explicitly required this). r1-r32 review corrections
+NO-GO 2/36, which explicitly required this). r1-r33 review corrections
 applied (see AMENDMENT.md): rich-dependency semantics, conditional
 rot reported separately, Packman external-repo audit, per-field
 rates, modalias/packageand taxonomy split, masked/version-marker
@@ -116,7 +116,7 @@ not solver-native reachable and do not mask. Modalias atoms
 are excluded from the genuine headline, but a modalias trigger is
 solver-native reachable for conditional rot; a packageand trigger
 is reachable only when every component is live (below); dead
-file/soname/namespace triggers are not reachable. Multi-mixed single-component entries decide by specialized SAT and guard-cut decomposition, dead-rest split groups (within-branch compound splits and live-conjunct rest variants included) do not hijack a condition atom while fully expanded decision trees repeating live rests still count, subset stealing requires the both-polarity atom in every subset branch, a condition atom absent from the dead branch group is not split evidence, invariant split evidence requires the live cube to be contained in the dead-group union so exact decision trees sharing a secondary variable count, partition subsets are tried largest first (subset size primary), connected candidate sets of three to six atoms are tried past 16 candidates each recorded once (cross-seed duplicates do not consume the 800/32,000 caps), guard-cut components inherit the whole entry's available substitutes and keep solver-native modalias/packageand atoms free in revival checks without promoting pure condition atoms to installable or condition-only dead atoms to revival candidates (component availability and revival eligibility capped at the whole entry's, available_cap and revival_cap, plan revival-satisfiability capped likewise), an available shared guard is cut with exact CEGIS verification of the counted superset, CEGIS and record shrink revival sets to subset-minimal sets by SAT before counting/blocking (greedy deletion kept jointly-inessential atoms), essentiality blocking must add a new clause each round or fail closed, and CEGIS round exhaustion fails closed (r32). Superseded historical rules (not operative): the r28 subset-stealing rule requiring only a both-polarity outside atom, r28 six-condition-atom-only connected sets, pre-r31 CEGIS single-deletion essentiality, pre-r31 subset ordering before subset size, and pre-r31 invariant rejection without containment, pre-r32 greedy single-deletion revival shrink, and pre-r32 guard-cut revival promotion.
+file/soname/namespace triggers are not reachable. Multi-mixed single-component entries decide by specialized SAT and guard-cut decomposition, dead-rest split groups (within-branch compound splits and live-conjunct rest variants included) do not hijack a condition atom while fully expanded decision trees repeating live rests still count, subset stealing requires the both-polarity atom in every subset branch, a condition atom absent from the dead branch group is not split evidence, invariant split evidence requires the live cube to be contained in the dead-group union so exact decision trees sharing a secondary variable count, partition subsets are tried largest first (subset size primary), connected candidate sets of three to six atoms are tried past 16 candidates each recorded once (cross-seed duplicates do not consume the 800/32,000 caps), guard-cut components inherit the whole entry's available substitutes and revival eligibility (inherited_revival; flat n-ary and/or nodes keep every child in roles/nnf/cond-cubes) and keep solver-native modalias/packageand atoms free in revival checks without promoting pure condition atoms to installable or condition-only dead atoms to revival candidates (component availability and revival eligibility capped at the whole entry's, available_cap, revival_cap and inherited_revival, plan revival-satisfiability capped likewise), an available shared guard is cut with exact CEGIS verification of the counted superset, CEGIS and record shrink revival sets to subset-minimal sets by SAT before counting/blocking (greedy deletion kept jointly-inessential atoms), essentiality blocking must add a new clause each round or fail closed, and CEGIS round exhaustion fails closed (r33). Superseded historical rules (not operative): the r28 subset-stealing rule requiring only a both-polarity outside atom, r28 six-condition-atom-only connected sets, pre-r31 CEGIS single-deletion essentiality, pre-r31 subset ordering before subset size, and pre-r31 invariant rejection without containment, pre-r32 greedy single-deletion revival shrink, and pre-r32 guard-cut revival promotion, and pre-r33 guard-cut revival erasure without inherited_revival.
 
 ## Result
 - **Pilot genuine-F 4/36 (11.1%, Wilson 95% 4.4-25.3%) — gate >=3/36 GO.**
@@ -178,7 +178,7 @@ triggers (below), not genuine rot: Supplements genuine-strict is
 only 10/6,565 declarants.
 
 ## Controls / taxonomy / context
-Tests 86/86 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
+Tests 87/87 PASS (tests/test_cli.py, incl. synthetic end-to-end CLI),
 including r1/r2 regressions for if-direction, unless/unless-else,
 versioned rich (spaced and unspaced), soname `(64bit)`, conditional
 masking, and modalias/packageand kinds.
@@ -228,7 +228,7 @@ occurrences of those atoms; the same missing flavor target is
 counted once per flavor declarant. Deduping flavor in declarant
 names gives 603 distinct genuine declarant names vs 733
 declarants, on a likewise deduped eligible denominator of
-15,073 vs 15,746: a deduped rate of 603/15,073 (4.0%) against
+15,074 vs 15,746: a deduped rate of 603/15,074 (4.0%) against
 the headline 733/15,746 (4.7%), so the declarant rate
 double-counts flavor pairs; pilot/main flavor
 cases (cupy/hist, dataclasses/rasterio) are the same phenomenon

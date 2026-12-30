@@ -507,3 +507,19 @@ superseded; test_r32 and verify assertions anchored to
 each fix. Census unchanged: genuine 733/15,746,
 strict 691, conditional 4, union 737, pilot 4/36,
 main 7/240, F 1,173. Tests 86, verify 786/786.
+
+## r33
+Guard-cut inherited_revival (symmetric to inherited_available):
+folding could erase whole-entry revival eligibility inside a
+component; root cause was flat n-ary and/or nodes from
+disjoint/guard-cut decomposition losing children past the
+second in _roles/_nnf/_cond_cubes (k=24 form counted only
+dead0..dead2 before, all 27 atoms after; DPLL also returned
+bogus models when only Tseitin variables remained in
+unsatisfied clauses). Component revival set now inherits the whole
+entry's, still bounded by revival_cap. CEGIS-entry, disjoint-AND
+and essentiality tests are behavioural (spies), not source-only.
+Python flavor dedup key is (flavor-normalised name, arch):
+eligible deduped 15,073 -> 15,074, genuine deduped 603 unchanged.
+Tests 87/87. Census unchanged: genuine 733/15,746, strict 691,
+conditional 4, union 737, pilot 4/36, main 7/240, F 1,173.

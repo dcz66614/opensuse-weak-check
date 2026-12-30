@@ -1690,7 +1690,7 @@ class EvalTest(unittest.TestCase):
             self.assertIn(
                 'Superseded historical rules (not operative)',
                 text)
-            self.assertIn('Conditional rot (r32)', text)
+            self.assertIn('Conditional rot (r33)', text)
 
     def test_r32_subset_minimal_revival_cap_blocking(self):
         import weak_lib
@@ -1761,19 +1761,102 @@ class EvalTest(unittest.TestCase):
         self.assertIn('if added == 0:', src)
         self.assertIn('exact_sets = []', src)
         self.assertIn('revival_cap=set(revival_atoms)', src)
-        # (7) Taxonomy/docs are current at r32, with the
+        # (7) Taxonomy/docs are current at r33, with the
         # greedy-shrink and revival-promotion rules marked
         # superseded, not operative.
         for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md',
                     'README.md'):
             text = open(os.path.join(ROOT, doc)).read()
-            self.assertIn('Conditional rot (r32)', text)
+            self.assertIn('Conditional rot (r33)', text)
             self.assertIn('subset-minimal', text)
             self.assertIn('revival', text)
             self.assertIn(
                 'Superseded historical rules (not operative)',
                 text)
-            self.assertNotIn('Conditional rot (r31)', text)
+            self.assertNotIn('Conditional rot (r32)', text)
+
+    def test_r33_inherited_revival_cegis_disjoint_flavor(self):
+        import weak_lib
+        # (1) inherited_revival: component (dead1 unless
+        # dead0) alone has dead0 condition-only, so local
+        # roles drop it; with whole-entry inheritance it
+        # is a revival candidate and counts. Without
+        # inheritance only dead1 counts.
+        ast = weak_lib._nnf(weak_lib._Parser(
+            parts_of('(dead1 unless dead0)')).parse())
+        self.assertEqual(
+            weak_lib._conditional_ast(ast, set()), ['dead1'])
+        self.assertEqual(weak_lib._conditional_ast(
+            ast, set(), revival_cap={'dead0', 'dead1'},
+            inherited_revival={'dead0', 'dead1'}),
+            ['dead1', 'dead0'])
+        # k=24 guard-cut form: before r33 only
+        # dead0..dead2 counted (pair atoms leaked);
+        # now every pair atom counts too.
+        n = 24
+        pairs = ' and '.join(f'(dead{i} or m{i})'
+                              for i in range(3, n + 3))
+        guards = ' and '.join(f'(not m{i} if g)'
+                               for i in range(3, n + 3))
+        core = ('((dead0 or bar) and ((dead1 unless dead0) '
+                'or (dead2 if foo)))')
+        self.assertEqual(conditional_dead_plain(
+            f'(({core} and {pairs}) and {guards})',
+            {'bar', 'foo', 'g'} |
+            {f'm{i}' for i in range(3, n + 3)}),
+            [f'dead{i}' for i in range(n + 3)])
+        # (2) CEGIS is actually entered (spy), not just
+        # named: shared available guard m, 24 pairs.
+        calls = []
+        orig = weak_lib._conditional_cegis
+        def spy(*a, **k):
+            calls.append(k.get('candidates'))
+            return orig(*a, **k)
+        weak_lib._conditional_cegis = spy
+        try:
+            expr = ('(((dead0 if foo) and ' + ' and '.join(
+                f'(dead{i} or m)' for i in range(1, 25)) +
+                ') if not bar) and (not m if bar)')
+            self.assertEqual(conditional_dead_plain(
+                expr, {'foo', 'bar', 'm'}), ['dead0'])
+        finally:
+            weak_lib._conditional_cegis = orig
+        self.assertTrue(calls)
+        # Essentiality blocking behaviourally: dead2 is
+        # in no minimal revival set and is blocked, not
+        # counted (subset-minimal shrink spy fires).
+        shrink_calls = []
+        orig_shrink = weak_lib._subset_minimal_revival
+        def shrink_spy(*a, **k):
+            shrink_calls.append(1)
+            return orig_shrink(*a, **k)
+        weak_lib._subset_minimal_revival = shrink_spy
+        try:
+            self.assertEqual(conditional_dead_plain(
+                '((dead0 and ((not dead1 and not dead2) '
+                'or (dead1 and dead2))) if foo)',
+                {'foo'}), ['dead0'])
+        finally:
+            weak_lib._subset_minimal_revival = orig_shrink
+        self.assertTrue(shrink_calls)
+        # (3) Disjoint AND components behaviourally count
+        # the union (no early eval exit: entry is
+        # satisfiable in reality, both components count).
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 if foo) and (dead2 if bar))',
+            {'foo', 'bar'}), ['dead1', 'dead2'])
+        # (4) Flavor dedup key is (normalised name, arch):
+        # summary eligible deduped is 15,074 (name-only
+        # dedup gave 15,073 by collapsing arches).
+        import json as _json
+        summary = _json.load(open(os.path.join(
+            ROOT, 'summary.json')))
+        self.assertEqual(
+            summary['audits']['python_flavor']
+            ['eligible_flavor_deduped'], 15074)
+        self.assertEqual(
+            summary['audits']['python_flavor']
+            ['genuine_declarants_flavor_deduped'], 603)
 
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',

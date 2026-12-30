@@ -680,8 +680,11 @@ def _nnf(node, neg=False):
     if kind == 'not':
         return _nnf(node[1], not neg)
     if kind in ('and', 'or'):
+        # r33: n-ary flat nodes (disjoint/guard-cut
+        # component construction, _simplify) must not
+        # drop children past the second.
         op = kind if not neg else ('or' if kind == 'and' else 'and')
-        return (op, _nnf(node[1], neg), _nnf(node[2], neg))
+        return (op, *[_nnf(c, neg) for c in node[1:]])
     if kind == 'without':  # lhs without rhs == lhs and not rhs
         if not neg:
             return ('without', _nnf(node[1]), _nnf(node[2]))
@@ -755,17 +758,20 @@ def _cond_cubes_impl(node, neg=False):
         return _cond_cubes(node[1], not neg)
     if kind in ('and', 'or'):
         op = kind if not neg else ('or' if kind == 'and' else 'and')
-        a, b = _cond_cubes(node[1], neg), _cond_cubes(node[2], neg)
-        if a is None or b is None:
+        parts = [_cond_cubes(c, neg) for c in node[1:]]
+        if any(x is None for x in parts):
             return None
         if op == 'or':
-            cubes = a + b
+            cubes = [c for part in parts for c in part]
         else:
-            cubes = []
-            for ca in a:
-                for cb in b:
-                    if all(ca.get(k, v) == v for k, v in cb.items()):
-                        cubes.append({**ca, **cb})
+            cubes = [{}]
+            for part in parts:
+                cubes = [{**ca, **cb} for ca in cubes
+                         for cb in part
+                         if all(ca.get(k, v) == v
+                                for k, v in cb.items())]
+                if len(cubes) > 64:
+                    return None
         return cubes if cubes and len(cubes) <= 64 else None
     if kind == 'without':  # lhs and not rhs; neg: lhs -> rhs
         if neg:
@@ -1582,8 +1588,13 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
             if not handled[i]:
                 _roles(b, polarity, in_cond, acc, universe)
     elif kind in ('and', 'or'):
-        _roles(node[1], polarity, in_cond, acc, universe)
-        _roles(node[2], polarity, in_cond, acc, universe)
+        # r33: flat n-ary nodes from disjoint/guard-cut
+        # decomposition -- binary-only traversal dropped
+        # every child past the second, erasing negative/
+        # condition roles (mixed atoms became monotone,
+        # guard atoms vanished) and leaking witnesses.
+        for child in node[1:]:
+            _roles(child, polarity, in_cond, acc, universe)
     elif kind == 'without':
         _roles(node[1], polarity, in_cond, acc, universe)
         _roles(node[2], not polarity, in_cond, acc, universe)
@@ -1829,6 +1840,10 @@ def conditional_dead_plain(expr, universe):
                 if not _revival_sat(node, universe,
                                     revival_cap):
                     return []
+                # No inherited_revival here: disjoint AND
+                # components share no atom, so a revival
+                # candidate from another component cannot
+                # witness this one (r33 r23 regression).
                 counted.extend(_conditional_ast(
                     node, universe, revival_cap=revival_cap))
             order = list(dict.fromkeys(_atoms(ast)))
@@ -2015,7 +2030,25 @@ def _dpll(clauses, branch_vars=None, pref=None):
                         or abs(lit) in branch_vars):
                     freq[abs(lit)] = freq.get(abs(lit), 0) + 1
         if not freq:
-            return assign
+            # r33: no branch variable left in an unsatisfied
+            # clause does not mean satisfied -- Tseitin
+            # variables outside branch_vars can still be
+            # unassigned in unsatisfied clauses (flat
+            # n-ary AND encoding exposed this: CEGIS
+            # returned bogus models / [] for a satisfiable
+            # witness). Branch on those variables too;
+            # only return when every clause is satisfied.
+            if all(sat_cnt):
+                return assign
+            for i, clause in enumerate(clauses):
+                if sat_cnt[i]:
+                    continue
+                for lit in clause:
+                    if abs(lit) not in assign:
+                        freq[abs(lit)] = \
+                            freq.get(abs(lit), 0) + 1
+            if not freq:
+                return None
         var = max(freq, key=lambda v: (freq[v], -v))
         first = (pref or {}).get(var, True)
         for bit in (first, not first):
@@ -2373,6 +2406,7 @@ def _conditional_ast(ast, universe,
                      inherited_available=frozenset(),
                      available_cap=None,
                      revival_cap=None,
+                     inherited_revival=frozenset(),
                      _guard_depth=0):
     all_atoms = list(dict.fromkeys(_atoms(ast)))
 
@@ -2421,6 +2455,29 @@ def _conditional_ast(ast, universe,
     revival_atoms = [a for a in all_atoms
                      if a not in universe and is_plain(a)
                      and roles.get(a, [False, False, False])[0]]
+    # r33 inherited_revival (symmetric to r29
+    # inherited_available): revival eligibility is a
+    # whole-entry property in both directions. Folding
+    # can remove the positive outside-condition
+    # occurrence that made a dead atom revival-eligible
+    # in the whole entry, leaving it condition/negative
+    # only inside a component whose witness revives it
+    # (e.g. (y unless dead0) after (dead0 or bar) folds
+    # away under bar); recomputing _roles() locally then
+    # dropped it from the component revival set, a
+    # false negative that also breaks the counted-
+    # superset invariant CEGIS verification relies on
+    # (candidates are drawn from the counted set).
+    # Inherited atoms stay revival candidates in the
+    # component; revival_cap below still bounds them
+    # at the whole entry's set, so folding can neither
+    # invent nor erase revival eligibility.
+    for a in all_atoms:
+        if a in inherited_revival and a not in revival_atoms \
+                and a not in universe and is_plain(a):
+            revival_atoms.append(a)
+    revival_atoms = [a for a in all_atoms
+                     if a in set(revival_atoms)]
     if revival_cap is not None:
         # r32 guard-cut revival_cap: _subst_const_fold can
         # turn a pure condition dead atom into a positive
@@ -2547,6 +2604,8 @@ def _conditional_ast(ast, universe,
                                 inherited_available=available,
                                 available_cap=available,
                                 revival_cap=set(revival_atoms),
+                                inherited_revival=set(
+                                    revival_atoms),
                                 _guard_depth=_guard_depth + 1):
                             counted.append(a)
                             counted_hints.setdefault(

@@ -498,11 +498,21 @@ def analyze(raw_dir):
             1 for _n, ats in flavor_decl
             if ats and all(re.match(r'python31[34]-', a)
                            for a in ats)),
+        # r33: dedup key is (flavor-normalised name, arch),
+        # matching the declarant unit (name, arch) of the
+        # headline -- name-only dedup also collapsed the
+        # same name on different arches, understating both
+        # sides; normalisation is prefix-only, so a
+        # python313 substring elsewhere in a name is not
+        # rewritten.
         genuine_declarants_flavor_deduped=len({
-            re.sub(r'python31[34]', 'python3XX', n)
-            for n, _ats in genuine_decl_atoms}),
+            (re.sub(r'^python31[34]-', 'python3XX-',
+                    p['name']), p['arch'])
+            for p, (_de, g, _s, _c) in zip(elig, census_rows)
+            if g}),
         eligible_flavor_deduped=len({
-            re.sub(r'python31[34]', 'python3XX', p['name'])
+            (re.sub(r'^python31[34]-', 'python3XX-',
+                    p['name']), p['arch'])
             for p in elig}),
         genuine_declarants=len(genuine_decl_atoms))
     # Confirmed-rot subset, not a sensitivity subtraction (r4).

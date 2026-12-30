@@ -174,7 +174,7 @@ ck('audit packageand framing', r['audits']['packageand'] == dict(
 ck('audit python flavor split', r['audits']['python_flavor'] == dict(
     distinct_atoms=380, occurrences=492, declarants_any=262,
     declarants_only=254, genuine_declarants_flavor_deduped=603,
-    eligible_flavor_deduped=15073,
+    eligible_flavor_deduped=15074,
     genuine_declarants=733))
 ck('summary genuine_declarants 733',
    s['genuine_declarants'] == r['genuine_declarants']
@@ -239,15 +239,15 @@ for doc, needles in {
                        'pantheon-sideload', 'suse-prime',
                        'directly Recommends nvidia_driver',
                        'solver-native reachable for conditional rot',
-                       'Tests 86/86','semantic root witness','r1-r32', '212/263', '262/733',
-                       '603/15,073', 'python3%{_pyalt}',
+                       'Tests 87/87','semantic root witness','r1-r33', '212/263', '262/733',
+                       '603/15,074', 'python3%{_pyalt}',
                        'deduped 603', 'upper bound on unintentional',
                        'not claimed invariant'),
         'paper.tex': ('408/3,144', '54/6,565', '8,015',
                       'this-is-only-for-build-envs', 'kinit', 'cluster',
                       '4 Suggests and 4 Recommends', 'pantheon-sideload',
                       'semantic root witness', 'role-changing',
-                      '86 tests', 'r1--r32', '212 have every component',
+                      '87 tests', 'r1--r33', '212 have every component',
                       '262/733', 'deduped'),
         'BRIEF.md': ('4 Suggests', '4 Recommends',
                      'all 4\nname-reachable', 'exactly 3 version-reachable',
@@ -287,7 +287,7 @@ import io
 import unittest
 _suite = unittest.TestLoader().discover(os.path.join(ROOT, 'tests'))
 _n_tests = _suite.countTestCases()
-ck(f'live test count {_n_tests}', _n_tests == 86)
+ck(f'live test count {_n_tests}', _n_tests == 87)
 _result = unittest.TextTestRunner(stream=io.StringIO()).run(_suite)
 ck(f'unit tests run {_result.testsRun}/{_n_tests}',
    _result.testsRun == _n_tests and _result.wasSuccessful())
@@ -327,12 +327,12 @@ for doc in ('RESULTS.md', 'BRIEF.md', 'README.md', 'paper.tex',
                   'Conditional rot (r29)',
                   'subset stealing requires a both-polarity outside atom, and six-condition-atom',
                   '85 tests', 'Tests 85', 'r1--r31', 'r1-r31',
-                  'Conditional rot (r31)'):
+                  'Conditional rot (r31)', '86 tests', 'Tests 86', 'r1--r32', 'r1-r32', 'Conditional rot (r32)', '15,073'):
         ck(f'{doc} no stale r10 {stale!r}', stale not in text)
     for needle in ('212', '51', '262/733', '603'):
         ck(f'{doc} contains r10 {needle}', needle in text)
 
-# r32: each fix anchored in source and docs.
+# r33: each fix anchored in source and docs.
 _src = open(os.path.join(ROOT, 'src/weak_lib.py')).read()
 for _needle in ('_CEGIS_MAX_ROUNDS = 100000',
                 'CEGIS round limit exhausted',
@@ -341,6 +341,8 @@ for _needle in ('_CEGIS_MAX_ROUNDS = 100000',
                 'available_cap=available',
                 'revival_cap=set(revival_atoms)',
                 'revival_cap=revival_cap',
+                'inherited_revival',
+                'inherited_revival=set(',
                 'CEGIS essentiality blocking made ',
                 'if added == 0:',
                 'exact_sets = []',
@@ -348,17 +350,17 @@ for _needle in ('_CEGIS_MAX_ROUNDS = 100000',
                 '_connected_candidate_sets',
                 'each set is recorded once, by its',
                 '-len(sub),'):
-    ck(f'r32 source contains {_needle[:40]!r}', _needle in _src)
+    ck(f'r33 source contains {_needle[:40]!r}', _needle in _src)
 for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md', 'README.md',
             'RESULTS.md', 'paper.tex'):
     _text = open(os.path.join(ROOT, doc)).read()
-    ck(f'{doc} r32 superseded marked',
+    ck(f'{doc} r33 superseded marked',
        'Superseded historical rules (not operative)' in _text)
-    ck(f'{doc} r32 subset-minimal stated',
+    ck(f'{doc} r33 subset-minimal stated',
        'subset-minimal' in _text)
-    ck(f'{doc} r32 revival_cap stated',
+    ck(f'{doc} r33 revival_cap stated',
        'revival_cap' in _text or 'revival\\_cap' in _text)
-    ck(f'{doc} r32 greedy superseded',
+    ck(f'{doc} r33 greedy superseded',
        'greedy single-deletion' in _text)
 
 failed = [n for n, ok in checks if not ok]
