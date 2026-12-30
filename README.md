@@ -39,7 +39,7 @@ See RESULTS.md, TAXONOMY_AUDIT.md, PROTOCOL.md, BRIEF.md,
 EXTERNAL_AUDIT.json.
 Pre-review staging, not a passed release.
 
-Conditional rot (r21) is a semantic root witness: minimal
+Conditional rot (r22) is a semantic root witness: minimal
 dead-plain revival, entry false in reality and under every
 installation subset of available alternatives (live/native
 atoms with a positive outside-condition occurrence, even if

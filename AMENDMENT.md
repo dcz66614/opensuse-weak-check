@@ -346,3 +346,13 @@ subsets for wider ORs over 12 branches, negated-without
 comp_or complementary disjunctions of literal conjunctions.
 Census unchanged: genuine 733, strict 691, conditional 4.
 Tests 76.
+
+r22 (Gemini FAIL): trial_suffices fixes mixed alternatives
+present in the scenario (cannot uninstall), early return
+only when every revived atom counted in that scenario,
+monotone substitution masked AST (dead pairs covered by
+monotone alternatives vanish; masked explosion), >12-branch
+partition subsets per candidate atom/pair (extras with own
+both-polarity atoms no longer poison the targeted subset),
+negated-without literal forms. Census unchanged: genuine
+733, strict 691, conditional 4. Tests 77.

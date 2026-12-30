@@ -1029,6 +1029,52 @@ class EvalTest(unittest.TestCase):
             '(((not foo or bar) and dead1) or (foo and baz) '
             'or (not bar and qux))', U), ['dead1'])
 
+    def test_r22_trial_mixed_early_return_masked_ite_neg_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'm'}
+        # Trial mixed installed: a mixed alternative present in
+        # the scenario cannot be uninstalled by trial_suffices;
+        # random expressions vs brute-force semantic definition
+        # (3,000 cases, seed 22) agree.
+        self.assertEqual(conditional_dead_plain(
+            '(((dead1 or m) and (dead2 if m)) if foo)', U),
+            ['dead1', 'dead2'])
+        # Early return: revival fully assigned does not prune
+        # other available-scenario minimal sets.
+        self.assertEqual(conditional_dead_plain(
+            '(((dead1 if bar) and ((dead1 and dead2) if not bar)) '
+            'or (not qux and baz))', U), ['dead1', 'dead2'])
+        # Masked explosion, monotone substitution: dead pairs
+        # covered by monotone alternatives vanish from the
+        # masked AST; only the conditional witness counts.
+        n = 24
+        live = {f'live{i}' for i in range(n)}
+        self.assertEqual(conditional_dead_plain(
+            '((dead0 if foo) and ' + ' and '.join(
+                f'(dead{i+1} or live{i})' for i in range(n)) + ')',
+            U | live), ['dead0'])
+        # _ite_dnf >12 branches: extras with their own
+        # both-polarity atoms do not poison the targeted
+        # partition subset (per-candidate-atom subsets).
+        extras = ' or '.join(
+            f'((x{i} and not y{i}) or (not x{i} and not z{i}))'
+            for i in range(6))
+        U2 = U | {f'{p}{i}' for i in range(6) for p in 'xyz'}
+        self.assertEqual(conditional_dead_plain(
+            f'((foo and dead1) or (not foo and baz) or {extras})',
+            U2), ['dead1'])
+        # Negated-without literal forms count; the DeMorgan
+        # OR-writing remains role-changing and masks.
+        for expr in ('not (foo without dead1)',
+                     'not ((foo and bar) without dead1)',
+                     '(dead1 if not (foo without bar))',
+                     '(((not foo or bar) and dead1) or '
+                     '((foo and not bar) and qux))'):
+            self.assertEqual(conditional_dead_plain(expr, U),
+                             ['dead1'], expr)
+        self.assertEqual(conditional_dead_plain(
+            'not ((foo without bar) and not dead1)', U), [])
+
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

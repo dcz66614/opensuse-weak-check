@@ -853,6 +853,25 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                 if cand & set(_atoms(b)))
             if 1 < len(mention) < len(branches):
                 subsets.append(mention)
+            # r22: extras carrying their own both-polarity atoms
+            # poisoned the all-candidate mention subset (the
+            # partition branches plus every extra mentioning any
+            # candidate), so a >12-branch partition was missed
+            # and its condition atom leaked as installable.
+            # Try per-candidate-atom and per-pair mention
+            # subsets: a partition's branches are exactly those
+            # mentioning its condition atom(s) when extras do
+            # not mention them (outside-mention guard below
+            # still rejects hijacks).
+            cand_sorted = sorted(cand)
+            for size in (1, 2):
+                for atoms in combinations(cand_sorted, size):
+                    sub = tuple(
+                        i for i, b in enumerate(branches)
+                        if set(atoms) & set(_atoms(b)))
+                    if 1 < len(sub) < len(branches) \
+                            and sub not in subsets:
+                        subsets.append(sub)
         for idxs in subsets:
             if any(handled[i] for i in idxs):
                 continue
@@ -1050,6 +1069,25 @@ def conditional_dead_plain(expr, universe):
     scenario_atoms = [a for a in all_atoms
                       if a in universe or native_reachable(a)]
     search_ast = _simplify(ast)
+    # Monotone substitution (r22 masked explosion): monotone
+    # alternatives are installed in every masked/trial check,
+    # so substitute them True and simplify once. Dead atoms
+    # covered only by a monotone alternative ((dead_i or
+    # live_i) conjuncts) vanish from the masked AST; without
+    # this the search enumerated revival subsets of masked
+    # pairs because the all-installed state still mentioned
+    # an unassigned condition atom and never pruned.
+    def _subst_true(node, atoms):
+        if node[0] == 'atom':
+            return ('const', True) if node[1] in atoms else node
+        if node[0] == 'const':
+            return node
+        return (node[0], *[_subst_true(c, atoms)
+                           for c in node[1:]])
+    masked_ast = _simplify(_subst_true(search_ast, monotone))
+    masked_freq = {}
+    for a in _atoms(masked_ast):
+        masked_freq[a] = masked_freq.get(a, 0) + 1
     freq = {}
     for a in _atoms(search_ast):
         freq[a] = freq.get(a, 0) + 1
@@ -1063,7 +1101,8 @@ def conditional_dead_plain(expr, universe):
     # any witness and are never in a minimal revival set;
     # branching on them exploded the search when no witness
     # covered them (coverage early-stop never fired).
-    revival_atoms = [a for a in revival_atoms if freq.get(a)]
+    revival_atoms = [a for a in revival_atoms
+                     if freq.get(a) and masked_freq.get(a)]
     # Atoms simplified away (tautology/factored conjuncts, r17)
     # cannot affect the witness: never branch on them, even
     # though _roles marked them condition atoms.
@@ -1139,7 +1178,7 @@ def conditional_dead_plain(expr, universe):
                 env[a] = False
 
         def sat(i):
-            v = _eval3(search_ast, env)
+            v = _eval3(masked_ast, env)
             if v is not None:
                 return v
             if i == len(free):
@@ -1186,7 +1225,17 @@ def conditional_dead_plain(expr, universe):
                 elif a in monotone:
                     env[a] = True
                 elif a in mixed:
-                    free.append(a)
+                    # r22: a mixed alternative already present
+                    # in the scenario cannot be uninstalled;
+                    # freeing it let trial_suffices shrink away
+                    # a dead atom essential only because the
+                    # mixed atom is present (trial mixed
+                    # installed). Absent/unassigned mixed atoms
+                    # are free to install or not.
+                    if assign.get(('s', a)):
+                        env[a] = True
+                    else:
+                        free.append(a)
                 elif ('s', a) in assign:
                     env[a] = assign[('s', a)]
                 elif a in scenario_atoms:
@@ -1195,7 +1244,7 @@ def conditional_dead_plain(expr, universe):
                     env[a] = False
 
             def sat(i):
-                v = _eval3(search_ast, env)
+                v = _eval3(masked_ast, env)
                 if v is not None:
                     return v
                 if i == len(free):
@@ -1221,6 +1270,7 @@ def conditional_dead_plain(expr, universe):
                     shrunk = trial
                     changed = True
         counted.update(shrunk)
+        return shrunk
 
     all_inst_cache = {}
 
@@ -1276,7 +1326,7 @@ def conditional_dead_plain(expr, universe):
             # Substitute + simplify, not just three-valued eval:
             # (live and True) or (not live and True) is True for
             # every observed live, which _eval3 leaves unknown.
-            masked_all = _simplify(subst(search_ast)) == \
+            masked_all = _simplify(subst(masked_ast)) == \
                 ('const', True)
             all_inst_cache[cache_key] = masked_all
         if masked_all:
@@ -1323,9 +1373,16 @@ def conditional_dead_plain(expr, universe):
             if all(('s', a) in assign for a in non_avail):
                 masked = install_sat(free_non_avail=False)
                 if not masked:
-                    if true_revived - counted:
-                        record(true_revived)
-                    if revival_assigned == len(revival_atoms):
+                    shrunk = record(true_revived) \
+                        if true_revived - counted else true_revived
+                    # r22 early return: returning with revival
+                    # fully assigned pruned other available-
+                    # scenario completions whose per-scenario
+                    # minimal set counts atoms this scenario's
+                    # shrink dropped. Return only when every
+                    # revived atom was counted here.
+                    if revival_assigned == len(revival_atoms) \
+                            and shrunk == true_revived:
                         return
                 # Masked under installable-unassigned-mixed is
                 # not exact while available scenario atoms are
@@ -1342,9 +1399,10 @@ def conditional_dead_plain(expr, universe):
                          for a in avail_scen):
                     return
             elif not install_sat(free_non_avail=True):
-                if true_revived - counted:
-                    record(true_revived)
-                if revival_assigned == len(revival_atoms):
+                shrunk = record(true_revived) \
+                    if true_revived - counted else true_revived
+                if revival_assigned == len(revival_atoms) \
+                        and shrunk == true_revived:
                     return
         if i == len(variables):
             return
