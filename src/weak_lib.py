@@ -1706,16 +1706,25 @@ def _native_reachable(a, universe):
     return False
 
 
-def _revival_sat(node, universe):
+def _revival_sat(node, universe, revival_cap=None):
     """Node satisfiable with dead plain atoms free to revive
     and solver-native atoms free; other dead atoms False.
     r29: modalias/packageand were forced False here, so a
     guard-cut component ((dead0 and modalias(...)) if not
     bar) was judged revival-unsatisfiable and its witness
-    assignment discarded (false negative)."""
+    assignment discarded (false negative). r32: when
+    revival_cap is given, only capped dead plain atoms may
+    revive -- a condition-only dead atom of the whole
+    entry ((not bar unless dead0) folding to dead0 under
+    bar) is not a revival candidate, so a guard-cut plan
+    needing its revival is not a witness plan."""
     env = {a: False for a in set(_atoms(node))
-           if a not in universe and not is_plain(a)
-           and not _native_reachable(a, universe)}
+           if a not in universe
+           and ((not is_plain(a)
+                 and not _native_reachable(a, universe))
+                or (revival_cap is not None
+                    and is_plain(a)
+                    and a not in revival_cap))}
     return _sat_specialized(node, env)
 
 
@@ -1798,15 +1807,30 @@ def conditional_dead_plain(expr, universe):
         for i, c in enumerate(conjuncts):
             comps.setdefault(find(i), []).append(c)
         if len(comps) > 1:
+            # Revival eligibility is a whole-entry property
+            # (r32 revival_cap): a dead plain atom that is
+            # condition/negative-only in the whole entry is
+            # not a revival candidate in any component, and
+            # a component satisfiable only by reviving it
+            # blocks every global witness.
+            whole_roles = _roles(ast, universe=universe)
+            revival_cap = {
+                a for a in dict.fromkeys(_atoms(ast))
+                if a not in universe and is_plain(a)
+                and whole_roles.get(
+                    a, [False, False, False])[0]}
             counted = []
             for comp in comps.values():
                 node = comp[0] if len(comp) == 1 else ('and', *comp)
                 # Every component must be revival-satisfiable
-                # (dead plain atoms free to revive, other dead
-                # atoms False), else no global witness exists.
-                if not _revival_sat(node, universe):
+                # (capped dead plain atoms free to revive,
+                # other dead atoms False), else no global
+                # witness exists.
+                if not _revival_sat(node, universe,
+                                    revival_cap):
                     return []
-                counted.extend(_conditional_ast(node, universe))
+                counted.extend(_conditional_ast(
+                    node, universe, revival_cap=revival_cap))
             order = list(dict.fromkeys(_atoms(ast)))
             return [a for a in order if a in set(counted)]
     return _conditional_ast(ast, universe)
@@ -2020,6 +2044,82 @@ def _dpll(clauses, branch_vars=None, pref=None):
 _CEGIS_MAX_ROUNDS = 100000
 
 
+def _subset_minimal_revival(ast, subset_atoms, fixed,
+                            free_atoms):
+    """Subset-minimal subset of subset_atoms whose revival
+    (subset atoms True, other subset atoms False, fixed
+    atoms as given, free_atoms free to install/observe,
+    everything else False) satisfies ast, or None if even
+    the full set does not satisfy it (r32).
+
+    Greedy single-atom deletion is not subset-minimal:
+    ((dead0 and ((not dead1 and not dead2) or
+    (dead1 and dead2))) if foo) has the unique minimal
+    revival set {dead0}, but deleting either dead1 or
+    dead2 alone from {dead0, dead1, dead2} breaks the
+    entry, so a deletion fixpoint kept and counted all
+    three. Instead SAT-search for a satisfying proper
+    subset of the current set (subset-inclusion variables
+    plus free install/scenario variables) and repeat;
+    each round strictly shrinks the set, so at most
+    len(subset_atoms) + 1 solves, and the result has no
+    satisfying proper subset -- every atom in it is
+    essential under this scenario/install semantics."""
+    subset_set = set(subset_atoms)
+    current = set(subset_atoms)
+    first = True
+    while True:
+        cnf = _Cnf()
+        sub_var = {a: cnf.new_var() for a in current}
+        free_var = {}
+
+        def lit(a):
+            if a in subset_set:
+                return (sub_var[a] if a in current
+                        else -cnf.true_var)
+            if a in fixed:
+                return (cnf.true_var if fixed[a]
+                        else -cnf.true_var)
+            if a in free_atoms:
+                if a not in free_var:
+                    free_var[a] = cnf.new_var()
+                return free_var[a]
+            return -cnf.true_var
+
+        clauses = cnf.clauses + [(cnf.encode(ast, lit),)]
+        if first:
+            first = False
+            # First round also decides whether the full
+            # set satisfies at all.
+            model = _dpll(
+                clauses,
+                set(sub_var.values()) | set(free_var.values()),
+                {**{v: False for v in sub_var.values()},
+                 **{v: True for v in free_var.values()}})
+            if model is None:
+                return None
+            current = {a for a in current
+                       if model.get(sub_var[a], False)}
+            if not current:
+                return current
+            continue
+        if not current:
+            return current
+        # A satisfying proper subset must exclude at
+        # least one atom of the current set.
+        clauses.append(tuple(-sub_var[a]
+                             for a in sorted(current)))
+        model = _dpll(
+            clauses,
+            set(sub_var.values()) | set(free_var.values()),
+            {**{v: False for v in sub_var.values()},
+             **{v: True for v in free_var.values()}})
+        if model is None:
+            return current
+        current = {a for a in current
+                   if model.get(sub_var[a], False)}
+
+
 def _conditional_cegis(ast, universe, available, monotone,
                        mixed, revival_atoms, scenario_atoms,
                        all_atoms, candidates=None, roles=None,
@@ -2168,43 +2268,77 @@ def _conditional_cegis(ast, universe, available, monotone,
                             if a in counted]
                 add_blocking('install', install_blocking, clause)
                 continue
-            # Shrink to a minimal revival set before judging
-            # essentiality (r31): single-atom deletion from
-            # a bloated model set counts atoms that are in
+            # Shrink to a subset-minimal revival set before
+            # judging essentiality (r31, subset-minimal by
+            # SAT at r32): single-atom deletion from a
+            # bloated model set counts atoms that are in
             # no minimal set -- a negative revival atom
             # forced True in the trial blocks the smaller
             # subset that would suffice without the
             # candidate ((dead0 and (dead1 or baz) and
             # (not dead1 or dead2)) if foo counted dead2
             # from {dead0, dead1, dead2}, although the only
-            # minimal set is {dead0}). Shrink keeping cand
-            # (deleting other atoms while trial revival
-            # plus installs still satisfies, to a fixpoint
-            # as in record()), then cand counts iff it is
-            # essential in the shrunk set, and the shrunk
-            # set's atoms all count.
-            shrunk = set(r_set)
-            changed = True
-            while changed:
-                changed = False
-                for a in sorted(shrunk - {cand}):
-                    if install_model(
-                            s_val, shrunk - {a}) is not None:
-                        shrunk = shrunk - {a}
-                        changed = True
+            # minimal set is {dead0}), and even a deletion
+            # fixpoint keeps jointly-inessential atoms
+            # ((dead0 and ((not dead1 and not dead2) or
+            # (dead1 and dead2))) if foo counted all
+            # three). The subset SAT need not keep cand:
+            # a subset-minimal set without cand is itself
+            # the essentiality counterexample, and a
+            # subset-minimal set with cand counts all its
+            # atoms (each is essential in it).
+            fixed = {a: s_val[a] for a in scenario_atoms
+                     if a not in mixed or s_val.get(a)}
+            for a in monotone:
+                fixed[a] = True
+            shrunk = _subset_minimal_revival(
+                ast, sorted(r_set), fixed,
+                {a for a in mixed if not s_val.get(a)})
+            if shrunk is None:
+                # The model revival set plus installs does
+                # not satisfy the entry (monotone installs
+                # break it): no witness from this model,
+                # and no install counterexample to block
+                # with. Fail closed rather than count or
+                # loop on the same model.
+                raise RuntimeError(
+                    'CEGIS model revival set does not '
+                    'satisfy with installs')
             t_val = install_model(s_val, shrunk - {cand})
-            if t_val is None:
+            if t_val is None and cand in shrunk:
                 counted.update(shrunk)
                 remaining = [a for a in remaining
                              if a not in counted]
                 break
+            if t_val is None:
+                # Subset-minimal set without cand, yet
+                # installs alone (trial = shrunk) do not
+                # satisfy: contradicts subset-minimality
+                # under the same install semantics.
+                raise RuntimeError(
+                    'CEGIS subset-minimal set does not '
+                    'satisfy with installs')
             # Block the exact shrunk set (cand inessential
             # there) and the exact bloated model set (not
             # minimal, since shrunk-cand plus installs
             # already suffices): the shrunk clause alone
             # does not block the generating model, whose
-            # extra revival atoms satisfy it.
+            # extra revival atoms satisfy it. Progress
+            # (r32): the shrunk clause may repeat an
+            # earlier round's (a different bloated model
+            # shrinking to the same set), so dedup alone
+            # is not a progress guarantee -- at least one
+            # new essentiality clause must be added this
+            # round (the exact model-set clause is
+            # falsified by the generating model, so it
+            # cannot already be present), else fail
+            # closed instead of recurring forever.
+            exact_sets = []
             for exact in (shrunk, r_set):
+                if exact not in exact_sets:
+                    exact_sets.append(exact)
+            added = 0
+            for exact in exact_sets:
                 extra = [-r_var[a] for a in exact - {cand}]
                 extra += [r_var[a] for a in revival_atoms
                           if a not in exact and a != cand]
@@ -2212,12 +2346,18 @@ def _conditional_cegis(ast, universe, available, monotone,
                 if not clause:
                     remaining.remove(cand)
                     break
-                if (cand, clause) not in seen_clauses:
-                    add_blocking(
-                        cand,
-                        ess_blocking.setdefault(cand, []),
-                        clause)
+                if (cand, clause) in seen_clauses:
+                    continue
+                add_blocking(
+                    cand,
+                    ess_blocking.setdefault(cand, []),
+                    clause)
+                added += 1
             else:
+                if added == 0:
+                    raise RuntimeError(
+                        'CEGIS essentiality blocking made '
+                        'no progress')
                 continue
             break
         else:
@@ -2232,6 +2372,7 @@ def _conditional_cegis(ast, universe, available, monotone,
 def _conditional_ast(ast, universe,
                      inherited_available=frozenset(),
                      available_cap=None,
+                     revival_cap=None,
                      _guard_depth=0):
     all_atoms = list(dict.fromkeys(_atoms(ast)))
 
@@ -2280,6 +2421,22 @@ def _conditional_ast(ast, universe,
     revival_atoms = [a for a in all_atoms
                      if a not in universe and is_plain(a)
                      and roles.get(a, [False, False, False])[0]]
+    if revival_cap is not None:
+        # r32 guard-cut revival_cap: _subst_const_fold can
+        # turn a pure condition dead atom into a positive
+        # outside-condition atom inside a component
+        # ((not bar unless dead0) folds to dead0 under
+        # bar), and the local _roles() recompute then
+        # promoted it to a revival candidate, counting it
+        # (and, via the plan revival-satisfiability check,
+        # its sibling components) although the whole entry
+        # has no witness reviving it. Revival eligibility
+        # is a whole-entry property, like availability:
+        # a component's revival set is capped at the whole
+        # entry's, so folding can only remove revival
+        # candidates, never invent them.
+        revival_atoms = [a for a in revival_atoms
+                         if a in revival_cap]
     if not revival_atoms:
         return []
     scenario_atoms = [a for a in all_atoms
@@ -2379,7 +2536,9 @@ def _conditional_ast(ast, universe,
                 counted = []
                 counted_hints = {}
                 for bits, nodes in plans:
-                    if any(not _revival_sat(n, universe)
+                    if any(not _revival_sat(
+                            n, universe,
+                            revival_cap=set(revival_atoms))
                            for n in nodes):
                         continue
                     for n in nodes:
@@ -2387,6 +2546,7 @@ def _conditional_ast(ast, universe,
                                 n, universe,
                                 inherited_available=available,
                                 available_cap=available,
+                                revival_cap=set(revival_atoms),
                                 _guard_depth=_guard_depth + 1):
                             counted.append(a)
                             counted_hints.setdefault(
@@ -2558,64 +2718,57 @@ def _conditional_ast(ast, universe,
         return _sat_specialized(masked_ast, env)
 
     def record(true_revived):
-        # Per-scenario minimal record (r21): shrink to a
-        # fixpoint under this scenario (revival atoms occur
-        # negatively too, so one greedy pass can leave an atom
-        # that later drops made inessential), then count the
-        # shrunk set's atoms directly. No global subset
-        # suppression: minimality is per scenario -- {dead1}
-        # minimal under not-bar must not suppress
-        # {dead1, dead2} minimal under bar, which is the only
-        # witness counting dead2. Sound under a partial
-        # scenario: reality False / revival True are
-        # three-valued robust, a kept atom's trial is not
-        # True so some completion makes it essential, and the
-        # install check that gated this record explored a
-        # superset of that completion's install options.
-        def trial_suffices(trial):
-            # Trial revival plus installable alternatives:
-            # monotone alternatives installed, mixed ones free
-            # to install, unassigned scenario atoms free. A
-            # dead atom covered by an installable alternative
-            # ((deadpkg or foo) and dead2) if bar, foo absent
-            # in the scenario but installable) is not essential
-            # even though trial revival alone is only unknown
-            # under the partial scenario.
-            env = {}
-            for a in all_atoms:
-                if a not in universe and is_plain(a):
-                    env[a] = a in trial
-                elif a in monotone:
-                    env[a] = True
-                elif a in mixed:
-                    # r22: a mixed alternative already present
-                    # in the scenario cannot be uninstalled;
-                    # freeing it let trial_suffices shrink away
-                    # a dead atom essential only because the
-                    # mixed atom is present (trial mixed
-                    # installed). Absent/unassigned mixed atoms
-                    # are free to install or not.
-                    if assign.get(('s', a)):
-                        env[a] = True
-                    # absent mixed atoms stay free in env.
-                elif ('s', a) in assign:
-                    env[a] = assign[('s', a)]
-                elif a in scenario_atoms:
-                    pass  # unassigned scenario atoms free
+        # Per-scenario subset-minimal record (r21, subset-
+        # minimal by SAT at r32): shrink true_revived to a
+        # subset-minimal set under this scenario (trial
+        # revival plus installable alternatives: monotone
+        # installed, mixed free to install unless already
+        # present in the scenario -- a present mixed atom
+        # cannot be uninstalled, r22 -- unassigned scenario
+        # atoms free), then count the shrunk set's atoms
+        # directly. Greedy single-atom deletion to a
+        # fixpoint is not subset-minimal: ((dead0 and
+        # ((not dead1 and not dead2) or (dead1 and dead2)))
+        # if foo) counted all three although the only
+        # minimal set is {dead0}. No global subset
+        # suppression: minimality is per scenario --
+        # {dead1} minimal under not-bar must not suppress
+        # {dead1, dead2} minimal under bar, which is the
+        # only witness counting dead2. Sound under a
+        # partial scenario: reality False / revival True
+        # are three-valued robust, no proper subset of the
+        # shrunk set satisfies under any completion of the
+        # free atoms plus installs, so some completion
+        # makes each kept atom essential, and the install
+        # check that gated this record explored a superset
+        # of that completion's install options.
+        fixed = {}
+        free_atoms = set()
+        for a in all_atoms:
+            if a not in universe and is_plain(a):
+                continue  # subset atoms / other dead: False
+            elif a in monotone:
+                fixed[a] = True
+            elif a in mixed:
+                if assign.get(('s', a)):
+                    fixed[a] = True
                 else:
-                    env[a] = False
-
-            return _sat_specialized(masked_ast, env)
-
-        shrunk = set(true_revived)
-        changed = True
-        while changed:
-            changed = False
-            for a in sorted(shrunk, key=lambda x: freq.get(x, 0)):
-                trial = shrunk - {a}
-                if trial and trial_suffices(trial):
-                    shrunk = trial
-                    changed = True
+                    free_atoms.add(a)
+            elif ('s', a) in assign:
+                fixed[a] = assign[('s', a)]
+            elif a in scenario_atoms:
+                free_atoms.add(a)
+            else:
+                fixed[a] = False
+        shrunk = _subset_minimal_revival(
+            masked_ast, sorted(true_revived), fixed,
+            free_atoms)
+        if shrunk is None:
+            # True-revived plus installs/free completions
+            # does not satisfy the masked entry: count
+            # nothing from this node rather than the
+            # unshrunk set.
+            return set()
         counted.update(shrunk)
         return shrunk
 

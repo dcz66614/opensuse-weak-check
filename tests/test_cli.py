@@ -1690,7 +1690,90 @@ class EvalTest(unittest.TestCase):
             self.assertIn(
                 'Superseded historical rules (not operative)',
                 text)
-            self.assertIn('Conditional rot (r31)', text)
+            self.assertIn('Conditional rot (r32)', text)
+
+    def test_r32_subset_minimal_revival_cap_blocking(self):
+        import weak_lib
+        # (1) Subset-minimal revival by SAT, in both the
+        # variable-search record() and CEGIS: greedy
+        # single-atom deletion kept all three atoms
+        # (deleting either dead1 or dead2 alone breaks
+        # the entry), although the only minimal revival
+        # set is {dead0}.
+        expr = ('((dead0 and ((not dead1 and not dead2) '
+                'or (dead1 and dead2))) if foo)')
+        self.assertEqual(
+            conditional_dead_plain(expr, {'foo'}), ['dead0'])
+        n = 24
+        pairs = ' and '.join(f'(dead{i} or m{i})'
+                              for i in range(10, 10 + n))
+        self.assertEqual(conditional_dead_plain(
+            f'({expr} and {pairs})',
+            {'foo'} | {f'm{i}' for i in range(10, 10 + n)}),
+            ['dead0'])
+        # Direct subset SAT: no satisfying proper subset
+        # of the result, and None when the full set does
+        # not satisfy.
+        ast = weak_lib._nnf(
+            weak_lib._Parser(parts_of(expr)).parse())
+        self.assertEqual(
+            weak_lib._subset_minimal_revival(
+                ast, ['dead0', 'dead1', 'dead2'],
+                {'foo': True}, set()),
+            {'dead0'})
+        self.assertIsNone(
+            weak_lib._subset_minimal_revival(
+                ast, ['dead1', 'dead2'], {'foo': True},
+                set()))
+        # (2) Guard-cut revival_cap: (not bar unless
+        # dead0) folds to dead0 under bar, promoting the
+        # condition-only dead0 to a revival candidate in
+        # the component (and validating the bar plan for
+        # its siblings); the whole entry has no witness.
+        # Small analogue and 24-mixed guard-cut form both
+        # count nothing.
+        for k in (3, 24):
+            pairs = ' and '.join(f'(dead{i} or m{i})'
+                                  for i in range(1, k + 1))
+            guards = ' and '.join(f'(not m{i} if bar)'
+                                   for i in range(1, k + 1))
+            self.assertEqual(conditional_dead_plain(
+                f'(((not bar unless dead0) and {pairs}) '
+                f'and {guards})',
+                {'bar'} | {f'm{i}'
+                           for i in range(1, k + 1)}), [])
+        # Whole-entry revival cap also governs disjoint
+        # AND components: the first component is
+        # satisfiable only by reviving condition-only
+        # dead0, so dead1 has no global witness.
+        self.assertEqual(conditional_dead_plain(
+            '((bar and (not bar unless dead0)) and '
+            '(dead1 if foo))', {'foo', 'bar'}), [])
+        # (3) Essentiality blocking progress: dedup of a
+        # repeated shrunk clause is not itself progress;
+        # a round adding no new clause fails closed, and
+        # exact shrunk/model sets are deduped before
+        # blocking.
+        src = open(os.path.join(
+            ROOT, 'src/weak_lib.py')).read()
+        self.assertIn(
+            'CEGIS essentiality blocking made ', src)
+        self.assertIn('if added == 0:', src)
+        self.assertIn('exact_sets = []', src)
+        self.assertIn('revival_cap=set(revival_atoms)', src)
+        # (7) Taxonomy/docs are current at r32, with the
+        # greedy-shrink and revival-promotion rules marked
+        # superseded, not operative.
+        for doc in ('BRIEF.md', 'TAXONOMY_AUDIT.md',
+                    'README.md'):
+            text = open(os.path.join(ROOT, doc)).read()
+            self.assertIn('Conditional rot (r32)', text)
+            self.assertIn('subset-minimal', text)
+            self.assertIn('revival', text)
+            self.assertIn(
+                'Superseded historical rules (not operative)',
+                text)
+            self.assertNotIn('Conditional rot (r31)', text)
 
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',

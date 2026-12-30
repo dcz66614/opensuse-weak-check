@@ -487,3 +487,23 @@ operative; test_r31 and verify assertions anchored to
 each fix. Census unchanged: genuine 733/15,746,
 strict 691, conditional 4, union 737, pilot 4/36,
 main 7/240, F 1,173. Tests 85, verify 745/745.
+
+r32 (Gemini r31 FAIL): CEGIS and record shrink revival
+sets to subset-minimal sets by SAT (_subset_minimal_
+revival: proper-subset SAT rounds), not greedy
+single-atom deletion -- ((dead0 and ((not dead1 and
+not dead2) or (dead1 and dead2))) if foo) counted all
+three although the only minimal set is {dead0};
+guard-cut revival_cap caps component revival
+eligibility at the whole entry's (and plan revival-
+satisfiability likewise), so (not bar unless dead0)
+plus 24 mixed pairs no longer promotes condition-only
+dead0 under bar; essentiality blocking dedups exact
+shrunk/model sets and must add a new clause each round
+or fail closed (repeated-clause dedup is not progress);
+BRIEF/TAXONOMY/README/RESULTS/paper updated to r32
+with greedy-shrink and revival-promotion rules marked
+superseded; test_r32 and verify assertions anchored to
+each fix. Census unchanged: genuine 733/15,746,
+strict 691, conditional 4, union 737, pilot 4/36,
+main 7/240, F 1,173. Tests 86, verify 786/786.
