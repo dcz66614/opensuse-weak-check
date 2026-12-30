@@ -1136,6 +1136,72 @@ class EvalTest(unittest.TestCase):
             self.assertEqual(conditional_dead_plain(expr, U),
                              want, expr)
 
+    def test_r24_mixed_spec_ite_equal_length_3d_without(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z',
+             'a', 'b', 'c'}
+        n = 24
+        live = {f'm{i}' for i in range(n)}
+        # Mixed explosion, branch specialization + mutual
+        # subset: mixed atoms assigned before revival, and
+        # install/trial subset checks decompose into
+        # independent components instead of enumerating
+        # subsets of 24 mutually-masking mixed pairs.
+        self.assertEqual(conditional_dead_plain(
+            '((dead0 if foo) and ' + ' and '.join(
+                f'((dead{i+1} or m{i}) and '
+                f'((not m{i} or baz) if bar))'
+                for i in range(n)) + ')', U | live), ['dead0'])
+        self.assertEqual(conditional_dead_plain(
+            '((dead0 if foo) and ' + ' and '.join(
+                f'((dead{i+1} or m{i}) and '
+                f'(not m{i} or not m{(i + 1) % n}) and '
+                f'(m{i} or m{(i + 1) % n} or baz))'
+                for i in range(n)) + ')', U | live), [])
+        # _ite_dnf equal-length bypass: padding the nested
+        # dead branch cube to equal length with a tautology
+        # conjunct does not hijack bar as a condition atom;
+        # cube-set union inclusion still rejects it, while
+        # identical shared-condition cubes group.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or '
+            '(foo and (bar or not bar) and dead1) or '
+            '(not foo and not bar and y) or (not foo and z))',
+            U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and dead1) or (foo and dead2) '
+            'or (not foo and baz))', U), ['dead1', 'dead2'])
+        # 3D graph: three-condition-atom partition in a
+        # >12-branch OR with bridging extras still counts.
+        branches = []
+        for av in (1, 0):
+            for bv in (1, 0):
+                for cv in (1, 0):
+                    lits = [('a' if av else 'not a'),
+                            ('b' if bv else 'not b'),
+                            ('c' if cv else 'not c')]
+                    rest = 'dead1' if (av, bv, cv) == (1, 1, 1) \
+                        else 'x'
+                    branches.append(
+                        '(' + ' and '.join(lits + [rest]) + ')')
+        part = '(' + ' or '.join(branches) + ')'
+        extras = ' or '.join(
+            f'((x{i} and not y{i}) or (not x{i} and not z{i}))'
+            for i in range(6))
+        U2 = U | {f'{q}{i}' for i in range(6) for q in 'xyz'}
+        self.assertEqual(conditional_dead_plain(
+            f'({part} or {extras})', U2), ['dead1'])
+        # Without-flatten: branch ((foo and dead) without
+        # bar) is foo and not bar and dead, a partition
+        # branch; plain without target still does not count.
+        self.assertEqual(conditional_dead_plain(
+            '(((foo and dead1) without bar) or '
+            '(not foo and baz))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((dead1 without foo) or (foo and baz))', U),
+            ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '(foo without dead1)', U), [])
+
     def test_r11_is_strict_fail_closed(self):
         for tok in ('deadpkg', 'deadpkg >= 1.0', 'deadpkg=1.0',
                     'python314-cupy'):

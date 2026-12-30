@@ -514,6 +514,77 @@ def _can_be(node, universe, value, extra_live=frozenset()):
     return search(0)
 
 
+def _sat_specialized(node, env):
+    """Exact SAT of node under partial env (atoms absent from
+    env free), by branch specialization + component
+    decomposition (r24 mixed explosion): substitute env and
+    simplify first -- a mixed atom whose negative occurrences
+    sit in branches the current assignment satisfies becomes
+    positive-only in the specialized AST and its dead pair
+    vanishes -- then split top-level AND conjuncts into
+    atom-connected components and solve each independently
+    (mutual-subset checks over many independent mixed pairs
+    no longer enumerate the product of subsets), branching
+    on the most frequent remaining atom."""
+    def subst(n):
+        if n[0] == 'atom':
+            return (('const', env[n[1]]) if n[1] in env else n)
+        if n[0] == 'const':
+            return n
+        return (n[0], *[subst(c) for c in n[1:]])
+
+    def solve(n):
+        n = _simplify(n)
+        if n[0] == 'const':
+            return n[1]
+        if n[0] == 'and':
+            # Component decomposition over conjuncts.
+            children = list(n[1:])
+            parent = list(range(len(children)))
+
+            def find(v):
+                while parent[v] != v:
+                    parent[v] = parent[parent[v]]
+                    v = parent[v]
+                return v
+
+            seen = {}
+            for i, c in enumerate(children):
+                for a in set(_atoms(c)):
+                    if a in seen:
+                        parent[find(i)] = find(seen[a])
+                    else:
+                        seen[a] = i
+            comps = {}
+            for i, c in enumerate(children):
+                comps.setdefault(find(i), []).append(c)
+            if len(comps) > 1:
+                return all(solve(c[0] if len(c) == 1
+                                 else ('and', *c))
+                           for c in comps.values())
+        freq = {}
+        for a in _atoms(n):
+            freq[a] = freq.get(a, 0) + 1
+        if not freq:
+            return False
+        a = max(freq, key=lambda x: (freq[x], x))
+        for bit in (True, False):
+            sub = _simplify(subst_atom(n, a, bit))
+            if solve(sub):
+                return True
+        return False
+
+    def subst_atom(n, atom, bit):
+        if n[0] == 'atom':
+            return ('const', bit) if n[1] == atom else n
+        if n[0] == 'const':
+            return n
+        return (n[0], *[subst_atom(c, atom, bit)
+                        for c in n[1:]])
+
+    return solve(subst(node))
+
+
 def _has_comparator_residue(parts):
     return any(_is_comparator_like(tok) for tok in parts)
 
@@ -755,7 +826,27 @@ def _ite_dnf(node):
     branches = _flatten(node, 'or')
     if len(branches) < 2:
         return None
-    conj = [_flatten(b, 'and') for b in branches]
+
+    def branch_conjuncts(b):
+        # Without-flatten (r24): a branch written
+        # ((foo and dead) without bar) is the conjunction
+        # foo and dead and not bar; flattening only 'and'
+        # left the without node as a single conjunct whose
+        # cubes mention rest atoms, so the branch was
+        # misclassified (condition missed / rest hijacked).
+        # Expand without in positive branch position into
+        # lhs conjuncts plus negated rhs. (Negated without
+        # at the root is handled by _nnf, not here.)
+        if b[0] == 'and':
+            out = []
+            for c in b[1:]:
+                out.extend(branch_conjuncts(c))
+            return out
+        if b[0] == 'without':
+            return branch_conjuncts(b[1]) + [('not', b[2])]
+        return [b]
+
+    conj = [branch_conjuncts(b) for b in branches]
 
     def dnf_cubes(c):
         """Cubes of a literal-only condition conjunct (r23:
@@ -855,6 +946,33 @@ def _ite_dnf(node):
                     if len(ci) < len(cj) and all(
                             cj.get(a) == p for a, p in ci.items()):
                         return None
+    # Equal-length bypass (r24): padding the shorter cube
+    # to equal length -- (foo and (bar or not bar) and dead)
+    # beside (foo and bar and x) -- evaded the per-cube
+    # length check while bar still masks dead. Compare
+    # branch cube-set unions as assignment sets: if one
+    # branch's union strictly contains another's, the
+    # contained branch is ordinary DNF (its extra condition
+    # literals are installable alternatives), not a
+    # decision-tree leaf. Identical unions (shared
+    # condition) and merely overlapping unions still group.
+    def union_covers(cubes_big, cubes_small):
+        for cj in cubes_small:
+            sub = []
+            for ci in cubes_big:
+                if all(ci.get(a, p) == p for a, p in cj.items()):
+                    sub.append({k: v for k, v in ci.items()
+                                if k not in cj})
+            if not covered(sub, [a for a in sorted(cond)
+                                 if a not in cj]):
+                return False
+        return True
+
+    for i, cubes_i in enumerate(branch_cubes):
+        for j, cubes_j in enumerate(branch_cubes):
+            if i != j and union_covers(cubes_i, cubes_j) \
+                    and not union_covers(cubes_j, cubes_i):
+                return None
     return cond, rests
 
 def _roles(node, polarity=True, in_cond=False, acc=None,
@@ -967,14 +1085,38 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                         and sub not in subsets:
                     subsets.append(sub)
             cand_sorted = sorted(cand)
-            for size in (1, 2):
+            # r24 3D graph: a three-condition-atom partition
+            # in a >12-branch OR whose extras bridge the
+            # branch-candidate graph (extras mentioning a
+            # candidate atom join the partition's component)
+            # was missed by per-atom/per-pair mention subsets
+            # and by whole components. Try triple mention
+            # subsets, unions of whole components, and
+            # branches whose candidate mention is contained
+            # in a candidate set (the partition branches
+            # mention only its condition atoms; extras
+            # mentioning other candidates fall outside).
+            for size in (1, 2, 3):
                 for atoms in combinations(cand_sorted, size):
-                    sub = tuple(
-                        i for i, b in enumerate(branches)
-                        if set(atoms) & set(_atoms(b)))
-                    if 1 < len(sub) < len(branches) \
-                            and sub not in subsets:
-                        subsets.append(sub)
+                    aset = set(atoms)
+                    for sub in (
+                            tuple(i for i, b in enumerate(branches)
+                                  if aset & set(_atoms(b))),
+                            tuple(i for i in range(len(branches))
+                                  if mention_sets[i]
+                                  and mention_sets[i] <= aset)):
+                        if 1 < len(sub) < len(branches) \
+                                and sub not in subsets:
+                            subsets.append(sub)
+            comp_list = [tuple(sorted(c)) for c in comps.values()]
+            if len(comp_list) <= 10:
+                for r in range(2, len(comp_list) + 1):
+                    for combo in combinations(comp_list, r):
+                        sub = tuple(sorted(
+                            i for c in combo for i in c))
+                        if 1 < len(sub) < len(branches) \
+                                and sub not in subsets:
+                            subsets.append(sub)
         for idxs in subsets:
             if any(handled[i] for i in idxs):
                 continue
@@ -1250,9 +1392,18 @@ def conditional_dead_plain(expr, universe):
     # Non-available scenario first: fixing the trigger makes
     # revival False prune at the first dead atom of a wide AND
     # branch instead of enumerating revival subsets (r15).
+    # Branch specialization (r24 mixed explosion): mixed
+    # available scenario atoms are assigned before revival
+    # branching, so a mixed atom present in the scenario is
+    # fixed installed (and absent ones are known absent)
+    # when revival subsets are explored; branching revival
+    # first enumerated subsets of mixed-masked pairs whose
+    # masking depended on the unassigned mixed atom.
     variables = ([('s', a) for a in non_avail]
+                 + [('s', a) for a in avail_scen if a in mixed]
                  + [('r', a) for a in revival_atoms]
-                 + [('s', a) for a in avail_scen])
+                 + [('s', a) for a in avail_scen
+                    if a not in mixed])
     counted = set()
     assign = {}
 
@@ -1312,22 +1463,9 @@ def conditional_dead_plain(expr, universe):
             else:
                 env[a] = False
 
-        def sat(i):
-            v = _eval3(masked_ast, env)
-            if v is not None:
-                return v
-            if i == len(free):
-                return False
-            a = free[i]
-            for bit in (True, False):
-                env[a] = bit
-                if sat(i + 1):
-                    del env[a]
-                    return True
-                del env[a]
-            return False
-
-        return sat(0)
+        # r24: specialized component SAT, not free-atom
+        # subset enumeration (mixed mutual-subset explosion).
+        return _sat_specialized(masked_ast, env)
 
     def record(true_revived):
         # Per-scenario minimal record (r21): shrink to a
@@ -1378,22 +1516,7 @@ def conditional_dead_plain(expr, universe):
                 else:
                     env[a] = False
 
-            def sat(i):
-                v = _eval3(masked_ast, env)
-                if v is not None:
-                    return v
-                if i == len(free):
-                    return False
-                a = free[i]
-                for bit in (True, False):
-                    env[a] = bit
-                    if sat(i + 1):
-                        del env[a]
-                        return True
-                    del env[a]
-                return False
-
-            return sat(0)
+            return _sat_specialized(masked_ast, env)
 
         shrunk = set(true_revived)
         changed = True

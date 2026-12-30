@@ -366,3 +366,13 @@ role; not (cond without dead) counts), docs wording
 (target, not condition, in without-position). Census
 unchanged: genuine 733, strict 691, conditional 4.
 Tests 78.
+
+r24 (Gemini FAIL): mixed explosion branch specialization
+(mixed available scenario atoms assigned before revival;
+install/trial subset checks use specialized component SAT,
+not free-atom subset enumeration), _ite_dnf equal-length
+bypass (branch cube-set union inclusion guard) and 3D
+graph >12-branch subsets (triple mention, component
+unions, mention-contained subsets), without-flatten
+branch conjunct expansion. Census unchanged: genuine
+733, strict 691, conditional 4. Tests 79.
