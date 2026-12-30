@@ -417,3 +417,24 @@ cross-variable split and commutative-rest split guards,
 sets uncapped, exhaustive size-3/4 combinations only up
 to 16 candidates), docs synced. Census unchanged:
 genuine 733, strict 691, conditional 4. Tests 82.
+
+r28 (Gemini FAIL): multi-mixed single-component explosion
+fixed (eval_expr satisfiability by specialized SAT, not
+free-atom backtracking; guard-cut decomposition fixing
+non-available guard atoms into strictly smaller components
+for large revival+mixed problems), _ite_dnf distributive-
+split guard generalised to dead-rest groups (grouped by
+dead atom set, within-branch compound splits and
+live-conjunct rest variants included, multi-flip install
+reachability) with the common-guard false negatives fixed
+(fully expanded decision trees repeating live rests and
+dead rests split with no live positive common literal
+still count), subset-stealing guard requires a
+both-polarity outside atom (dual-atom single-polarity
+outside branches count), >16-candidate six-condition-atom
+partitions tried as connected candidate atom sets, docs
+caps corrected (mention-union derived sets capped at 200
+sets / 8 atoms, connected sets capped at 800, not
+uncapped), test_r28 assertions incl. timing. Census
+unchanged: genuine 733, strict 691, conditional 4.
+Tests 83.

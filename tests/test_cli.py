@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1379,6 +1380,112 @@ class EvalTest(unittest.TestCase):
             ') if not bar) and (not m if bar)')
         self.assertEqual(conditional_dead_plain(
             expr, {'foo', 'bar', 'm'}), ['dead0'])
+
+
+    def test_r28_multi_mixed_ite_subset_cand(self):
+        U = {'foo', 'bar', 'baz', 'qux', 'x', 'y', 'z', 'w'}
+        n = 24
+        # Multi-mixed single-component explosion: 24 distinct
+        # mixed atoms under a shared guard decide by
+        # specialized SAT + guard-cut decomposition, not
+        # 2^24 subset search (timing asserted).
+        expr = ('(((dead0 if foo) and ' + ' and '.join(
+            f'(dead{i} or m{i})' for i in range(1, n + 1)) +
+            ') if not bar) and ' + ' and '.join(
+            f'(not m{i} if bar)' for i in range(1, n + 1)))
+        start = time.monotonic()
+        self.assertEqual(conditional_dead_plain(
+            expr, {'foo', 'bar'} |
+            {f'm{i}' for i in range(1, n + 1)}), ['dead0'])
+        self.assertLess(time.monotonic() - start, 5)
+        # Distinct guards per pair: every dead_i is essential
+        # (installing m_i breaks its own guard clause).
+        expr = ('(((dead0 if foo) and ' + ' and '.join(
+            f'(dead{i} or m{i})' for i in range(1, n + 1)) +
+            ') if not bar) and ' + ' and '.join(
+            f'(not m{i} if bar{i})' for i in range(1, n + 1)))
+        self.assertEqual(conditional_dead_plain(
+            expr, {'foo', 'bar'} |
+            {f'm{i}' for i in range(1, n + 1)} |
+            {f'bar{i}' for i in range(1, n + 1)}),
+            [f'dead{i}' for i in range(n + 1)])
+        # Shared mixed atom linking every pair.
+        expr = ('(((dead0 if foo) and ' + ' and '.join(
+            f'((dead{i} or m{i}) and (not m{i} or m))'
+            for i in range(1, n + 1)) +
+            ') if not bar) and (not m if bar)')
+        start = time.monotonic()
+        self.assertEqual(conditional_dead_plain(
+            expr, {'foo', 'bar', 'm'} |
+            {f'm{i}' for i in range(1, n + 1)}), ['dead0'])
+        self.assertLess(time.monotonic() - start, 5)
+        # _ite_dnf counterexamples: split written inside one
+        # branch as a compound condition, overlap group with
+        # a gated live branch, and rests differing only in a
+        # live conjunct do not hijack the condition atom.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and not bar and (baz or not baz) and '
+            'dead1) or (foo and bar and x) or '
+            '(not foo and y))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and (bar or not bar) and not baz and '
+            'dead1) or (foo and baz and x) or '
+            '(not foo and y))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and not qux and dead1) or '
+            '(foo and baz and not qux and dead1) or '
+            '(foo and bar and baz and qux and x) or '
+            '(foo and not bar and not baz and z) or '
+            '(foo and qux and w) or (not foo and y))', U), [])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and x) or (foo and not bar and '
+            'baz and dead1 and z) or (foo and not bar and '
+            'not baz and dead1) or (not foo and y))', U), [])
+        # Common-guard false negatives: a fully expanded
+        # decision tree repeating live rests, and a dead
+        # rest split with no live positive common literal
+        # (expanded else branch), both still count.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar and baz and x) or '
+            '(foo and bar and not baz and x) or '
+            '(foo and not bar and baz and dead1) or '
+            '(foo and not bar and not baz and z) or '
+            '(not foo and bar and baz and y) or '
+            '(not foo and bar and not baz and y) or '
+            '(not foo and not bar and baz and y) or '
+            '(not foo and not bar and not baz and y))', U),
+            ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((not bar and baz and dead1) or '
+            '(not bar and not baz and dead1) or '
+            '(bar and x))', U), ['dead1'])
+        # Subset stealing dual-atom: an outside dead branch
+        # sharing two single-polarity rest atoms does not
+        # reject the genuine partition.
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar) or (not foo and dead1) or '
+            '(baz and dead1 and bar))', U), ['dead1'])
+        self.assertEqual(conditional_dead_plain(
+            '((foo and bar) or '
+            '(not foo and (dead1 or dead2)) or '
+            '(baz and dead1 and dead2))', U), ['dead1', 'dead2'])
+        # >16 candidate atoms, six condition atoms: a
+        # six-atom decision chain in a >12-branch OR whose
+        # extras carry 13 further candidate atoms counts
+        # (connected candidate atom sets).
+        part = ('((a and x) or (not a and b and y) or '
+                '(not b and c and z) or (not c and d and w) '
+                'or (not d and e and v) or '
+                '(not e and f and u) or (not f and dead1))')
+        extras = ' or '.join(
+            f'((x and g{i} and not h{i}) or '
+            f'(not g{i} and not x and not k{i}))'
+            for i in range(13))
+        U2 = {'a', 'b', 'c', 'd', 'e', 'f', 'x', 'y', 'z',
+              'w', 'v', 'u'} | {
+            f'{q}{i}' for i in range(13) for q in ('g', 'h', 'k')}
+        self.assertEqual(conditional_dead_plain(
+            f'({part} or {extras})', U2), ['dead1'])
 
 
     def test_r11_is_strict_fail_closed(self):

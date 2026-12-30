@@ -488,31 +488,21 @@ def _eval3(node, env):
 
 
 def _can_be(node, universe, value, extra_live=frozenset()):
-    """Exact satisfiability by backtracking with three-valued
-    pruning; dead atoms are forced False. No atom-count guard:
-    expressions of any width are decided exactly."""
+    """Exact satisfiability; dead atoms are forced False.
+    No atom-count guard: expressions of any width are
+    decided exactly. r28: decided by the specialized SAT
+    (branch specialization, component decomposition,
+    pure-literal elimination, OR-disjunct SAT), not naive
+    free-atom backtracking -- many distinct mixed atoms
+    under a shared guard made backtracking enumerate
+    2^24 assignments in eval_expr before conditional
+    search even started."""
     atoms = list(dict.fromkeys(_atoms(node)))
     env = {a: False for a in atoms
            if a not in universe and a not in extra_live}
-    free = [a for a in atoms if a not in env]
-
-    def search(i):
-        v = _eval3(node, env)
-        if v is not None:
-            return v == value
-        if i == len(free):
-            return False
-        a = free[i]
-        for bit in (True, False):
-            env[a] = bit
-            if search(i + 1):
-                del env[a]
-                return True
-            del env[a]
-        return False
-
-    return search(0)
-
+    if not value:
+        node = ('not', node)
+    return _sat_specialized(node, env)
 
 def _sat_specialized(node, env):
     """Exact SAT of node under partial env (atoms absent from
@@ -849,7 +839,7 @@ def _branch_conjuncts(b):
     return [b]
 
 
-def _ite_dnf(node):
+def _ite_dnf(node, universe=frozenset()):
     """Partition-DNF writing of a (possibly nested/compound)
     ite, else None (r17, generalised r21). Returns
     (condition_atoms, rests): rests[i] is branch i's
@@ -1054,104 +1044,110 @@ def _ite_dnf(node):
                     and union_covers(cubes_i, cubes_j) \
                     and not union_covers(cubes_j, cubes_i):
                 return None
-    # Distributive-split bypass (r25, generalised r26):
-    # splitting a padded branch by distributivity -- (foo
-    # and (bar or not bar) and dead1) into (foo and bar and
-    # dead1) or (foo and not bar and dead1) beside (foo and
-    # bar and x) -- made every cube equal-length and
-    # pairwise non-nested, so bar was hijacked as a
-    # condition atom although installing bar reaches the
-    # live x branch and masks dead1. r26 bypasses split
-    # three ways ((foo bar dead1) / (foo not-bar baz dead1)
-    # / (foo not-bar not-baz dead1) beside (foo bar x): no
-    # same-rest pair differs in exactly the hijacked atom
-    # with the live cube equal to one of them) and compound
-    # ((foo bar dead1) / (foo baz dead1) beside (foo bar
-    # x): the dead rest's cube union foo-and-(bar-or-baz)
-    # strictly contains the live cube). General signature,
-    # by same-rest group (rest normalised by simplification,
-    # so a tautology conjunct in one split branch cannot
-    # disguise the shared rest): (i) the group's cube union
-    # is invariant under flipping a condition atom a (a
-    # does not condition that rest at all) while a
-    # different-rest branch cube mentioning a is compatible
-    # with the group (installing a reaches it); or (ii) two
-    # group cubes overlap and a different-rest cube is
-    # contained in the group union mentioning an atom not
-    # present in every group cube. A genuine shared-
-    # condition grouping has no such different-rest branch,
-    # and a decision tree's same-rest cubes are disjoint
-    # with no invariant atom reaching a live leaf.
-    rest_key = [repr(_simplify(('and', *rest)))
-                for rest in rests]
+    # Distributive-split bypass (r25-r27, generalised r28):
+    # splitting a padded dead branch by distributivity --
+    # (foo and (bar or not bar) and dead1) into (foo bar
+    # dead1) / (foo not-bar dead1) beside (foo bar x), three-
+    # way and compound splits, cross-variable splits, and
+    # the same split written inside one branch as a compound
+    # condition ((foo not-bar (baz or not baz) dead1) beside
+    # (foo bar x)) -- hijacked bar as a condition atom
+    # although installing it reaches the live branch and
+    # masks dead1. r28 signature, by dead-rest group: rests
+    # are grouped by their dead plain atom set when the rest
+    # is unsatisfiable without reviving those atoms (so
+    # (dead1 and z) / (dead1 and w) group, (dead1 or z) does
+    # not), a group with at least two distinct cubes and a
+    # live positive common literal (the present context)
+    # does not normalise when a different-rest cube is
+    # reachable from a group cube by installing condition
+    # atoms only (flipping False to True, never uninstalling
+    # a present atom, several flips allowed) and at least
+    # one flipped atom is split evidence: common-negative
+    # in the group, group-union invariant under flipping it,
+    # or the reached cube is contained in the group union
+    # mentioning an atom absent from some group cube
+    # (compound split). Only dead-rest groups are guarded:
+    # a fully expanded decision tree repeats live rests
+    # under many leaves, and guarding those rejected the
+    # partition and masked the dead leaf (r28 common-guard
+    # false negative); a dead rest split with no live
+    # positive common literal ((not bar baz dead) /
+    # (not bar not-baz dead) / (bar x)) is the expanded
+    # else branch of a genuine ite and still counts.
+    def rest_group_key(rest):
+        dead = {a for c in rest for a in _atoms(c)
+                if a not in universe and is_plain(a)}
+        if not dead:
+            return None
+        env = {a: False for c in rest for a in _atoms(c)
+               if a not in universe}
+        if _sat_specialized(('and', *rest), env):
+            return None
+        return frozenset(dead)
+
+    group_keys = [rest_group_key(rest) for rest in rests]
     groups = {}
-    for i, key in enumerate(rest_key):
-        groups.setdefault(key, []).append(i)
-    # Different-rest cubes indexed by mentioned atom, so the
-    # guard is linear in branches, not cubic (r26 shared-
-    # guard explosion).
-    diff_by_atom = {}
-    for i, cubes in enumerate(branch_cubes):
-        for cube in cubes:
-            for a in cube:
-                diff_by_atom.setdefault(a, []).append(
-                    (rest_key[i], cube))
+    for i, key in enumerate(group_keys):
+        if key is not None:
+            groups.setdefault(key, []).append(i)
     for key, idxs in groups.items():
-        if len(idxs) < 2:
-            continue
         group_cubes = [dict(c) for c in
                        {tuple(sorted(c.items()))
                         for i in idxs for c in branch_cubes[i]}]
-        group_atoms = {a for c in group_cubes for a in c}
-        for a in group_atoms:
-            flipped = [{**c, a: not c[a]} if a in c else c
-                       for c in group_cubes]
-            if not union_covers(group_cubes, flipped):
-                continue
-            for other_key, cube in diff_by_atom.get(a, []):
-                if other_key == key:
-                    continue
-                if any(all(c.get(k, v) == v
-                           for k, v in cube.items())
-                       for c in group_cubes):
-                    return None
-        overlap = any(
-            all(ci.get(k, v) == v for k, v in cj.items())
-            for n, ci in enumerate(group_cubes)
-            for cj in group_cubes[n + 1:])
-        if overlap:
-            for a in group_atoms:
-                if all(a in c for c in group_cubes):
-                    continue
-                for other_key, cube in diff_by_atom.get(a, []):
-                    if other_key != key and union_covers(
-                            group_cubes, [cube]):
-                        return None
-        # Cross-variable split (r27): group cubes split on
-        # an extra atom baz ((foo not-bar baz dead) /
-        # (foo not-bar not-baz dead)) collapse to the union
-        # cube foo-not-bar; a different-rest cube foo-bar
-        # (live rest) differs only by flipping bar to
-        # positive, so bar is installable and reaches the
-        # live branch -- hijack, not condition. The dual
-        # (group foo-bar split on baz, live foo-not-bar)
-        # keeps bar a condition: installing bar cannot
-        # reach a not-bar branch.
+        if len(idxs) < 2 and len(group_cubes) < 2:
+            continue
         common = dict(group_cubes[0])
         for c in group_cubes[1:]:
             common = {a: v for a, v in common.items()
                       if c.get(a) == v}
-        if any(len(c) > len(common) for c in group_cubes) \
-                and union_covers(group_cubes, [common]):
-            for a, v in common.items():
-                if v:
+        # Positive context may sit in the rest, not the
+        # cube: a subset partition omitting the not-foo
+        # branch makes foo a common positive rest literal
+        # of the dead group, and the split is still a
+        # hijack (r28 subset stealing).
+        pos_context = None
+        for i in idxs:
+            lits = {lit[0] for lit in
+                    (_literal(c) for c in
+                     _branch_conjuncts(branches[i]))
+                    if lit and lit[1]}
+            lits |= {a for cube in branch_cubes[i]
+                     for a, v in cube.items() if v}
+            pos_context = lits if pos_context is None \
+                else pos_context & lits
+        has_pos_context = any(a in universe
+                              for a in pos_context)
+        diff_cubes = [cube for i, cubes in
+                      enumerate(branch_cubes)
+                      if i not in idxs for cube in cubes]
+        invariant = {}
+        for g in group_cubes:
+            for cube in diff_cubes:
+                if any(g.get(a) is True and not v
+                       for a, v in cube.items()):
                     continue
-                for other_key, cube in diff_by_atom.get(a, []):
-                    if other_key == key or cube.get(a) is not True:
-                        continue
-                    if all(cube.get(k) == val
-                           for k, val in common.items()
-                           if k != a):
+                flipped = [a for a, v in cube.items()
+                           if v and g.get(a) is not True]
+                if not flipped:
+                    continue
+                for a in flipped:
+                    if has_pos_context and all(
+                            c.get(a) is False
+                            for c in group_cubes):
+                        return None
+                    if a not in invariant:
+                        flipped_cubes = [
+                            {**c, a: not c[a]} if a in c else c
+                            for c in group_cubes]
+                        invariant[a] = union_covers(
+                            group_cubes, flipped_cubes)
+                    if invariant[a]:
+                        return None
+                    if has_pos_context and not all(
+                            a in c for c in group_cubes) \
+                            and union_covers(group_cubes,
+                                             [cube]):
                         return None
     return cond, rests
 
@@ -1313,6 +1309,57 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                               for atoms in combinations(
                                   cand_sorted, size)]
             cand_atom_sets += [set(a) for a in atom_sets]
+            if len(cand_sorted) > 16:
+                # r28 >16 candidates, six condition atoms: a
+                # six-atom decision chain (a / a-b / b-c /
+                # c-d / d-e / e-f / f branches) beside extras
+                # carrying 13 further candidate atoms was
+                # missed -- exhaustive combinations stop at
+                # size 2 past 16 candidates and mention-set
+                # union growth (capped at 200 sets, 8 atoms)
+                # does not reach the six-atom set. A
+                # partition's condition atoms are linked
+                # branch to branch, so also try connected
+                # candidate atom sets of five and six atoms
+                # in the co-mention graph, low-degree atoms
+                # first (bridging extras hang off high-degree
+                # rest atoms), capped at 800 recorded sets.
+                adj = {a: set() for a in cand_sorted}
+                for m in mention_sets:
+                    for a in m:
+                        adj[a] |= m - {a}
+                recorded = set()
+                calls = [0]
+
+                def grow(current, frontier, excluded):
+                    calls[0] += 1
+                    if calls[0] > 8000 \
+                            or len(recorded) >= 800:
+                        return
+                    if len(current) >= 5:
+                        recorded.add(frozenset(current))
+                        if len(current) == 6:
+                            return
+                    for a in sorted(
+                            frontier,
+                            key=lambda x: (len(adj[x]), x)):
+                        grow(current | {a},
+                             (frontier | adj[a]) - current
+                             - {a} - excluded,
+                             excluded)
+                        excluded = excluded | {a}
+                        if calls[0] > 8000 \
+                                or len(recorded) >= 800:
+                            return
+
+                for seed in sorted(
+                        cand_sorted,
+                        key=lambda x: (len(adj[x]), x)):
+                    grow({seed}, set(adj[seed]), set())
+                    if calls[0] > 8000 \
+                            or len(recorded) >= 800:
+                        break
+                cand_atom_sets += [set(a) for a in recorded]
             for aset in cand_atom_sets:
                 for sub in (
                         tuple(i for i in range(len(branches))
@@ -1342,13 +1389,22 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
         # partition subset is larger, so it is tried first.
         subsets = sorted(dict.fromkeys(subsets),
                          key=len, reverse=True)
+        both_pol = set()
+        pol_all = {}
+        for b in branches:
+            for c in _branch_conjuncts(b):
+                for cube in _cond_cubes(c) or []:
+                    for a, pp in cube.items():
+                        pol_all.setdefault(a, set()).add(pp)
+        both_pol = {a for a, ps in pol_all.items()
+                    if len(ps) == 2}
         for idxs in subsets:
             if any(handled[i] for i in idxs):
                 continue
             sub = branches[idxs[0]]
             for i in idxs[1:]:
                 sub = ('or', sub, branches[i])
-            part = _ite_dnf(sub)
+            part = _ite_dnf(sub, universe)
             if not part:
                 continue
             cond, rests = part
@@ -1357,29 +1413,29 @@ def _roles(node, polarity=True, in_cond=False, acc=None,
                    if i not in idxs
                    for a in _atoms(b)):
                 continue
-            # r26 split-cube subset stealing: a subset
-            # partition whose dead rest also occurs in an
-            # outside branch ((foo bar x) / (foo bar dead1)
-            # / (foo not-bar not-baz qux) accepted as a
-            # bar-partition, leaving (foo baz dead1) outside)
-            # hides the split dead group across the subset
-            # boundary and hijacks bar. An outside branch
-            # mentioning a dead plain rest atom rejects the
-            # subset; extras sharing a live rest atom (the
-            # r25 bridge) do not.
+            # r26 split-cube subset stealing, narrowed r27
+            # and r28: a subset partition whose dead rest
+            # also occurs in an outside branch ((foo bar x)
+            # / (foo bar dead1) / (foo not-bar not-baz qux)
+            # accepted as a bar-partition, leaving (foo baz
+            # dead1) outside) hides the split dead group
+            # across the subset boundary and hijacks bar.
+            # The hidden split branch mentions a condition
+            # atom of the wider partition, so it mentions a
+            # both-polarity atom of the full OR (foo, baz);
+            # a genuine partition plus an unrelated outside
+            # dead branch shares only single-polarity atoms
+            # with it, however many rest atoms it shares
+            # ((foo bar) / (not-foo dead1) / (baz dead1 bar)
+            # and ((foo bar) / (not-foo (dead1 or dead2)) /
+            # (baz dead1 dead2)) both count, r28 dual-atom).
             rest_atoms = {a for rest in rests for c in rest
                           for a in _atoms(c)}
             if any(any(a in rest_atoms and a not in universe
                        and is_plain(a) for a in _atoms(b))
-                   and (cond & set(_atoms(b))
-                        or len(rest_atoms & set(_atoms(b))) >= 2)
+                   and both_pol & set(_atoms(b))
                    for i, b in enumerate(branches)
                    if i not in idxs):
-                # r27: only an outside branch sharing a
-                # condition atom can be the hidden split
-                # branch; ((foo bar) / (not-foo dead1) /
-                # (baz dead1)) is a genuine partition plus
-                # an unrelated dead branch and must count.
                 continue
             for a in cond:
                 _roles(('atom', a), True, True, acc,
@@ -1602,6 +1658,77 @@ def conditional_dead_plain(expr, universe):
     return _conditional_ast(ast, universe)
 
 
+def _subst_const_fold(node, env):
+    """Substitute env atoms as constants and fold, preserving
+    node kinds (r28 guard-cut decomposition): unlike
+    _simplify, implies/unless/ite/without keep their roles,
+    so an observed condition in a component does not become
+    an installable alternative (r26 component regression)."""
+    kind = node[0]
+    if kind == 'atom':
+        return ('const', env[node[1]]) if node[1] in env else node
+    if kind == 'const':
+        return node
+    if kind == 'not':
+        child = _subst_const_fold(node[1], env)
+        if child[0] == 'const':
+            return ('const', not child[1])
+        return ('not', child)
+    if kind in ('and', 'or'):
+        children = [_subst_const_fold(c, env) for c in node[1:]]
+        absorbing = kind == 'and'
+        if ('const', not absorbing) in children:
+            return ('const', not absorbing)
+        children = [c for c in children
+                    if c != ('const', absorbing)]
+        if not children:
+            return ('const', absorbing)
+        return children[0] if len(children) == 1 \
+            else (kind, *children)
+    if kind == 'without':
+        lhs = _subst_const_fold(node[1], env)
+        rhs = _subst_const_fold(node[2], env)
+        if lhs == ('const', False) or rhs == ('const', True):
+            return ('const', False)
+        if lhs == ('const', True):
+            return _subst_const_fold(('not', rhs), {})
+        if rhs == ('const', False):
+            return lhs
+        return ('without', lhs, rhs)
+    if kind == 'implies':
+        cond = _subst_const_fold(node[1], env)
+        branch = _subst_const_fold(node[2], env)
+        if cond == ('const', False) or branch == ('const', True):
+            return ('const', True)
+        if cond == ('const', True):
+            return branch
+        if branch == ('const', False):
+            return _subst_const_fold(('not', cond), {})
+        return ('implies', cond, branch)
+    if kind == 'unless':
+        branch = _subst_const_fold(node[1], env)
+        cond = _subst_const_fold(node[2], env)
+        if branch == ('const', True) or cond == ('const', True):
+            return ('const', True)
+        if cond == ('const', False):
+            return branch
+        if branch == ('const', False):
+            return cond
+        return ('unless', branch, cond)
+    if kind == 'ite':
+        cond = _subst_const_fold(node[1], env)
+        then = _subst_const_fold(node[2], env)
+        otherwise = _subst_const_fold(node[3], env)
+        if cond == ('const', True):
+            return then
+        if cond == ('const', False):
+            return otherwise
+        if then == otherwise:
+            return then
+        return ('ite', cond, then, otherwise)
+    raise ValueError(kind)
+
+
 def _conditional_ast(ast, universe):
     all_atoms = list(dict.fromkeys(_atoms(ast)))
 
@@ -1627,6 +1754,95 @@ def _conditional_ast(ast, universe):
         return []
     scenario_atoms = [a for a in all_atoms
                       if a in universe or native_reachable(a)]
+    # Guard-cut decomposition (r28 multi-mixed explosion):
+    # many distinct mixed alternatives in one component
+    # under a shared guard -- (((dead0 if foo) and
+    # and_i (dead_i or m_i)) if not bar) and
+    # and_i (not m_i if bar) -- made the variable search
+    # enumerate 2^24 mixed assignments although fixing the
+    # non-available guard atoms (foo, bar) disconnects the
+    # entry into atom-disjoint components decided locally,
+    # as in the r25 AND-component decomposition. Guard
+    # atoms are observed scenario variables an installation
+    # subset cannot change, so per guard assignment the
+    # components are independent: counted atoms union over
+    # assignments and components, an assignment contributes
+    # only when every component is revival-satisfiable.
+    # Only for large problems (revival + mixed >= 20), guard
+    # subsets of up to four of the eight most frequent
+    # non-available atoms, and only when every assignment
+    # decomposes into strictly smaller components (one
+    # large component may remain; recursion on it is
+    # strictly smaller and its own promotion/decomposition
+    # decides it).
+    if len(revival_atoms) + len(mixed) >= 20:
+        from itertools import combinations as _combos
+        from itertools import product as _product
+        ast_freq = {}
+        for a in _atoms(ast):
+            ast_freq[a] = ast_freq.get(a, 0) + 1
+        guards = sorted(
+            (a for a in scenario_atoms if a not in available),
+            key=lambda a: (-ast_freq.get(a, 0), a))[:8]
+        hard = set(revival_atoms) | mixed
+        for size in range(1, min(4, len(guards)) + 1):
+            for subset in _combos(guards, size):
+                plans = []
+                ok = True
+                for bits in _product((True, False),
+                                     repeat=size):
+                    spec = _subst_const_fold(
+                        ast, dict(zip(subset, bits)))
+                    if spec[0] == 'const':
+                        plans.append([])
+                        continue
+                    conjuncts = _flatten(spec, 'and')
+                    parent = list(range(len(conjuncts)))
+
+                    def find(v):
+                        while parent[v] != v:
+                            parent[v] = parent[parent[v]]
+                            v = parent[v]
+                        return v
+
+                    seen = {}
+                    for i, c in enumerate(conjuncts):
+                        for a in set(_atoms(c)):
+                            if a in seen:
+                                parent[find(i)] = find(seen[a])
+                            else:
+                                seen[a] = i
+                    comps = {}
+                    for i, c in enumerate(conjuncts):
+                        comps.setdefault(find(i), []).append(c)
+                    nodes = [c[0] if len(c) == 1
+                             else ('and', *c)
+                             for c in comps.values()]
+                    if max(
+                            len(hard & set(_atoms(n)))
+                            for n in nodes) >= len(hard) \
+                            or max(len(set(_atoms(n)))
+                                   for n in nodes) \
+                            >= len(all_atoms):
+                        ok = False
+                        break
+                    plans.append(nodes)
+                if not ok:
+                    continue
+                counted = []
+                for nodes in plans:
+                    if any(not _sat_specialized(
+                            n, {a: False
+                                for a in set(_atoms(n))
+                                if a not in universe
+                                and not is_plain(a)})
+                           for n in nodes):
+                        continue
+                    for n in nodes:
+                        counted.extend(
+                            _conditional_ast(n, universe))
+                return [a for a in all_atoms
+                        if a in set(counted)]
     search_ast = _simplify(ast)
     # Monotone substitution (r22 masked explosion): monotone
     # alternatives are installed in every masked/trial check,
@@ -2003,7 +2219,7 @@ def _conditional_ast(ast, universe):
                 return node
             return (node[0], *[_subst_env(c)
                                for c in node[1:]])
-        absent = var[0] == 'r' and var[1] not in _atoms(
+        absent = var[1] not in _atoms(
             _simplify(_subst_env(search_ast)))
         viable = []
         for bit in bits:
